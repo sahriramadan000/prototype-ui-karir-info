@@ -1,4 +1,147 @@
 (function () {
+  const AUTH_KEY = 'karirinfo_auth_v1';
+
+  function computeInitials(name, email) {
+    const src = (name || email || 'KI').trim();
+    const parts = src.split(/\s+/).filter(Boolean);
+    if (parts.length >= 2) {
+      return (parts[0][0] + parts[1][0]).toUpperCase();
+    }
+    return src.replace(/[^A-Za-z0-9]/g, '').slice(0, 2).toUpperCase() || 'KI';
+  }
+
+  function getAuth() {
+    try {
+      const raw = localStorage.getItem(AUTH_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (!parsed || !parsed.email) return null;
+      return {
+        name: parsed.name || parsed.email.split('@')[0],
+        email: parsed.email,
+        initials: parsed.initials || computeInitials(parsed.name, parsed.email),
+        points: typeof parsed.points === 'number' ? parsed.points : 30
+      };
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function setAuth(user) {
+    const cleanName = (user.name || '').trim() || (user.email ? user.email.split('@')[0] : 'Pengguna');
+    const cleanEmail = (user.email || '').trim() || 'pengguna@karirinfo.id';
+    const next = {
+      name: cleanName,
+      email: cleanEmail,
+      initials: computeInitials(cleanName, cleanEmail),
+      points: typeof user.points === 'number' ? user.points : 30
+    };
+    try {
+      localStorage.setItem(AUTH_KEY, JSON.stringify(next));
+    } catch (e) {}
+    updateHeaderAuth();
+    return next;
+  }
+
+  function clearAuth() {
+    try {
+      localStorage.removeItem(AUTH_KEY);
+    } catch (e) {}
+    updateHeaderAuth();
+  }
+
+  function escHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function updateHeaderAuth() {
+    const user = getAuth();
+    const navRight = document.querySelector('.dl-nav__right');
+    if (navRight) {
+      const savedBtn = navRight.querySelector('.dl-nav-saved');
+      const sepRight = navRight.querySelector('.dl-nav__sep--right');
+      const ctaBtn = navRight.querySelector('.dl-nav-cta');
+      const existingAuth = navRight.querySelector('.dl-nav-auth');
+      if (existingAuth) existingAuth.remove();
+
+      if (user) {
+        if (savedBtn) savedBtn.style.display = 'none';
+        if (sepRight) sepRight.style.display = 'none';
+        if (ctaBtn) ctaBtn.style.display = 'none';
+
+        const authWrap = document.createElement('div');
+        authWrap.className = 'dl-nav-auth';
+        authWrap.innerHTML =
+          '<span class="dl-nav-points" title="Saldo poin aktif untuk AI CV Review">' +
+            '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
+              '<path d="M12 2l2.2 5.4L20 9.6l-5.8 2.2L12 17.5l-2.2-5.7L4 9.6l5.8-2.2L12 2z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>' +
+            '</svg>' +
+            '<span class="tnum" id="dlNavPointsVal">' + escHtml(user.points) + ' Poin</span>' +
+          '</span>' +
+          '<a href="cv.html" class="dl-nav-profile" title="' + escHtml(user.email) + '">' +
+            '<span class="dl-nav-avatar">' + escHtml(user.initials) + '</span>' +
+            '<span class="dl-nav-uname">' + escHtml(user.name) + '</span>' +
+          '</a>' +
+          '<button type="button" class="dl-nav-logout" id="dlLogoutBtn" title="Keluar dari akun">' +
+            '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
+              '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>' +
+            '</svg>' +
+            '<span>Keluar</span>' +
+          '</button>';
+
+        const mobileToggleBtn = navRight.querySelector('.dl-mobile-toggle');
+        if (mobileToggleBtn) {
+          navRight.insertBefore(authWrap, mobileToggleBtn);
+        } else {
+          navRight.appendChild(authWrap);
+        }
+
+        const logoutBtn = authWrap.querySelector('#dlLogoutBtn');
+        if (logoutBtn) {
+          logoutBtn.addEventListener('click', () => {
+            clearAuth();
+            if (/\/cv\.html(?:[?#]|$)/i.test(window.location.pathname) || document.body.classList.contains('ki-cv-page')) {
+              window.location.href = 'index.html';
+            }
+          });
+        }
+      } else {
+        if (savedBtn) savedBtn.style.display = '';
+        if (sepRight) sepRight.style.display = '';
+        if (ctaBtn) ctaBtn.style.display = '';
+      }
+    }
+
+    const mobileCtaRow = document.querySelector('#mobileMenuDrawer .mobile-cta-row');
+    if (mobileCtaRow) {
+      if (user) {
+        mobileCtaRow.innerHTML =
+          '<div class="ki-mobile-user">' +
+            '<span><strong>' + escHtml(user.name) + '</strong> &middot; <span class="tnum">' + escHtml(user.points) + ' Poin</span></span>' +
+            '<button type="button" class="ki-mobile-logout" id="dlMobileLogoutBtn">Keluar</button>' +
+          '</div>';
+        const mLogout = mobileCtaRow.querySelector('#dlMobileLogoutBtn');
+        if (mLogout) {
+          mLogout.addEventListener('click', () => {
+            clearAuth();
+            if (/\/cv\.html(?:[?#]|$)/i.test(window.location.pathname) || document.body.classList.contains('ki-cv-page')) {
+              window.location.href = 'index.html';
+            }
+          });
+        }
+      } else {
+        mobileCtaRow.innerHTML =
+          '<a href="login.html" class="btn btn-lime" style="flex:1;justify-content:center;">Mulai Sekarang dengan Google</a>';
+      }
+    }
+  }
+
+  window.KarirAuth = { getAuth, setAuth, clearAuth, updateHeaderAuth };
+
   // Header scroll shadow state
   const landingNav = document.getElementById('landingNav');
   if (landingNav) {
@@ -9,7 +152,7 @@
     window.addEventListener('scroll', updateScrollState, { passive: true });
   }
 
-  // Mega-dropdown interactions
+  // Mega-dropdown interactions (if present)
   const dropdowns = document.querySelectorAll('[data-dropdown]');
   function closeAllDropdowns(except) {
     dropdowns.forEach(dd => {
@@ -24,7 +167,6 @@
   dropdowns.forEach(dd => {
     const trigger = dd.querySelector('.nav-dock-trigger');
     if (!trigger) return;
-
     trigger.addEventListener('click', (e) => {
       e.stopPropagation();
       const willOpen = !dd.classList.contains('is-open');
@@ -65,6 +207,16 @@
     if (!e.target.closest('[data-dropdown]')) {
       closeAllDropdowns(null);
     }
+
+    // Auth gate for Cek CV AI links when user is not signed in
+    const cvLink = e.target.closest('a[href]');
+    if (cvLink) {
+      const href = cvLink.getAttribute('href') || '';
+      if (/^cv\.html(?:[?#]|$)/i.test(href) && !getAuth()) {
+        e.preventDefault();
+        window.location.href = 'login.html?next=cv.html';
+      }
+    }
   });
 
   document.addEventListener('keydown', (e) => {
@@ -80,18 +232,22 @@
     }
   });
 
-  // Footer weekly digest subscription form
-  document.querySelectorAll('[data-footer-subscribe]').forEach(form => {
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const input = form.querySelector('input[type="email"]');
-      const msg = form.parentElement && form.parentElement.querySelector('.footer-sub-msg');
-      if (!input || !input.value.trim()) return;
-      if (msg) {
-        msg.textContent = 'Terdaftar (' + input.value.trim() + ')! Info loker pilihan dikirim tiap Senin.';
-        msg.hidden = false;
-      }
-      input.value = '';
+  // Footer Crimson Notch Back-to-Top button
+  const footerTopBtn = document.getElementById('dlFooterTopBtn');
+  if (footerTopBtn) {
+    footerTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     });
-  });
+  }
+
+  // Keep header saved counter synced across sub-pages
+  const headerSavedCount = document.getElementById('dlHeaderSavedCount');
+  if (headerSavedCount && !document.getElementById('dlJobsTop')) {
+    try {
+      const saved = JSON.parse(localStorage.getItem('karirinfo_saved_ids_v1') || '[]');
+      headerSavedCount.textContent = String(Array.isArray(saved) ? saved.length : 0);
+    } catch (e) {}
+  }
+
+  updateHeaderAuth();
 })();
