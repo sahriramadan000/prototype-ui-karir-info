@@ -67,6 +67,7 @@
             <span>Cek CV</span>
             <sup class="dl-link__sup">AI</sup>
           </a>
+          <a href="tracker.html" class="dl-link">Tracker</a>
           <a href="panduan.html" class="dl-link">Panduan</a>
           <a href="harga.html" class="dl-link">Harga</a>
         </nav>
@@ -110,6 +111,7 @@
         <div class="mobile-group">
           <div class="mobile-group__label">Persiapan Karier</div>
           <a href="cv.html" class="mobile-link" data-close-mobile>Cek CV AI</a>
+          <a href="tracker.html" class="mobile-link" data-close-mobile>Pelacak Lamaran (Tracker)</a>
           <a href="panduan.html" class="mobile-link" data-close-mobile>Panduan Wawancara HRD</a>
           <a href="harga.html" class="mobile-link" data-close-mobile>Harga &amp; Poin</a>
         </div>
@@ -127,12 +129,23 @@
       <div class="ki-cv-bar">
         <div class="ki-cv-bar__copy">
           <h1>AI CV Review</h1>
-          <p>Evaluasi kesiapan CV PDF dalam 4 pilar HRD &amp; temukan loker paling cocok.</p>
+          <p>Evaluasi kesiapan CV PDF dalam 4 pilar HRD, saran perbaikan kalimat &amp; loker paling cocok.</p>
         </div>
 
-        <div class="ki-cv-mode-tabs" role="tablist" aria-label="Mode Studio CV">
-          <button type="button" class="ki-cv-mode-tab is-active" id="cvTabReview" role="tab" aria-selected="true">Review CV PDF</button>
-          <button type="button" class="ki-cv-mode-tab" id="cvTabBuilder" role="tab" aria-selected="false">Buat CV ATS</button>
+        <div class="ki-cv-bar__actions">
+          <div class="ki-cv-mode-tabs" role="tablist" aria-label="Mode Studio CV">
+            <button type="button" class="ki-cv-mode-tab is-active" id="cvTabReview" role="tab" aria-selected="true">Review CV PDF</button>
+            <button type="button" class="ki-cv-mode-tab" id="cvTabBuilder" role="tab" aria-selected="false">Buat CV ATS</button>
+          </div>
+          <button type="button" class="ki-cv-top-share" id="cvTopShareBtn" hidden>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="18" cy="5" r="3" stroke="currentColor" stroke-width="2"/>
+              <circle cx="6" cy="12" r="3" stroke="currentColor" stroke-width="2"/>
+              <circle cx="18" cy="19" r="3" stroke="currentColor" stroke-width="2"/>
+              <path d="M8.6 13.5l6.8 3.9M15.4 6.6l-6.8 3.9" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            <span>Kartu Skor Sosmed</span>
+          </button>
         </div>
       </div>
 
@@ -140,17 +153,17 @@
       <div class="ki-cv-rail" aria-label="Alur Analisis CV">
         <div class="ki-cv-rail__step is-active" id="cvStep1">
           <span class="ki-cv-rail__num tnum">01</span>
-          <span class="ki-cv-rail__label">Unggah PDF</span>
+          <span class="ki-cv-rail__label">PDF &rarr; Teks Mentah</span>
         </div>
         <span class="ki-cv-rail__line" id="cvLine1" aria-hidden="true"></span>
         <div class="ki-cv-rail__step" id="cvStep2">
           <span class="ki-cv-rail__num tnum">02</span>
-          <span class="ki-cv-rail__label">Ekstrak Profil</span>
+          <span class="ki-cv-rail__label">Profil Terstruktur</span>
         </div>
         <span class="ki-cv-rail__line" id="cvLine2" aria-hidden="true"></span>
         <div class="ki-cv-rail__step" id="cvStep3">
           <span class="ki-cv-rail__num tnum">03</span>
-          <span class="ki-cv-rail__label">Skor &amp; Saran</span>
+          <span class="ki-cv-rail__label">Skor &amp; 30 Loker</span>
         </div>
       </div>
 
@@ -186,6 +199,7 @@
                 <button type="button" class="ki-cv-btn ki-cv-btn--outline" id="cvPickFileBtn">Pilih File PDF</button>
                 <button type="button" class="ki-cv-sample-link" id="cvSampleBtn">atau pakai CV contoh</button>
               </div>
+              <button type="button" class="ki-cv-sample-err" id="cvSampleErrorBtn">Simulasi PDF terkunci (uji refund poin)</button>
             </div>
 
             <div class="ki-cv-field">
@@ -217,147 +231,510 @@
           </div>
         </div>
 
-        <!-- Right: Beveled Crimson Score Card + Clean 2x2 Pillar Grid -->
+        <!-- Right: Processing / Error+Refund / Score + 4 Pillars + Extracted Profile & Matched Jobs -->
         <div class="ki-cv-right">
-          <div class="ki-cv-score-card">
-            <svg class="ki-cv-spotlight__bg" viewBox="0 0 700 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-              <circle cx="620" cy="40" r="135" stroke="rgba(255,255,255,0.14)" stroke-width="1" fill="none" />
-              <circle cx="620" cy="40" r="195" stroke="rgba(255,255,255,0.09)" stroke-width="1" fill="none" />
-              <path d="M480 0L700 0L700 220L390 220Z" fill="rgba(255,255,255,0.05)" />
-            </svg>
-
-            <div class="ki-cv-score-card__inner">
-              <!-- Circular Gauge Ring -->
-              <div class="ki-cv-ring" aria-label="Skor Kesiapan CV">
-                <svg viewBox="0 0 100 100" class="ki-cv-ring__svg">
-                  <circle cx="50" cy="50" r="42" class="ki-cv-ring__track" />
-                  <circle cx="50" cy="50" r="42" class="ki-cv-ring__fill" id="cvScoreRing" />
-                </svg>
-                <div class="ki-cv-ring__center">
-                  <strong class="tnum" id="cvScoreNum">&mdash;</strong>
-                  <span>/ 100</span>
-                </div>
+          <!-- STATE A: 3-Stage Animated Processing Panel -->
+          <div class="ki-cv-proc" id="cvProcessingPanel" hidden>
+            <div class="ki-cv-proc__head">
+              <div>
+                <strong>Memproses AI CV Review...</strong>
+                <p>Membaca isi PDF, mengecek kualitas tiap bagian, dan mencocokkan loker aktif.</p>
               </div>
+              <span class="ki-cv-proc__pct tnum" id="cvProcPct">0%</span>
+            </div>
 
-              <div class="ki-cv-score-card__copy">
-                <span class="ki-cv-spotlight__badge" id="cvResultBadge">Menunggu CV PDF</span>
-                <h2 class="ki-cv-score-card__title" id="cvResultTitle">Cek Skor Kesiapan CV-mu</h2>
-                <p class="ki-cv-score-card__sub" id="cvResultSub">
-                  Unggah file PDF di sebelah kiri untuk melihat evaluasi 4 pilar HRD dan kecocokan lowongan aktif.
-                </p>
-                <button type="button" class="ki-cv-spotlight__cta" id="cvShareScoreBtn" hidden>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M16 6l-4-4-4 4M12 2v13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
-                  <span>Unduh Kartu Skor</span>
-                </button>
+            <div class="ki-cv-proc__bar">
+              <span id="cvProcBar" style="width: 0%;"></span>
+            </div>
+
+            <div class="ki-cv-proc__stages">
+              <div class="ki-cv-proc__stage" id="cvProcStage1">
+                <div>
+                  <strong>Tahap 1 &middot; Ekstraksi PDF &rarr; Teks Mentah</strong>
+                  <span>Membaca struktur teks dokumen PDF secara bersih.</span>
+                </div>
+                <span class="ki-cv-proc__pill" data-proc-pill>Menunggu</span>
+              </div>
+              <div class="ki-cv-proc__stage" id="cvProcStage2">
+                <div>
+                  <strong>Tahap 2 &middot; Analisis Profil &amp; Penilaian 4 Pilar CV</strong>
+                  <span>Menilai Profil, Pengalaman Kerja, Pendidikan, Skill &amp; saran kalimat.</span>
+                </div>
+                <span class="ki-cv-proc__pill" data-proc-pill>Menunggu</span>
+              </div>
+              <div class="ki-cv-proc__stage" id="cvProcStage3">
+                <div>
+                  <strong>Tahap 3 &middot; Penyiapan Kartu Skor &amp; 30 Loker Cocok</strong>
+                  <span>Mencocokkan isi CV dengan ribuan lowongan aktif dari 9 portal.</span>
+                </div>
+                <span class="ki-cv-proc__pill" data-proc-pill>Menunggu</span>
               </div>
             </div>
           </div>
 
-          <div class="ki-cv-pillars-v2">
-            <article class="ki-cv-pillar" id="cvPillar1">
-              <div class="ki-cv-pillar__top">
-                <span class="ki-cv-pillar__icon" aria-hidden="true">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
-                    <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2"/>
-                    <path d="M4 20a8 8 0 0 1 16 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                  </svg>
-                </span>
-                <strong>Profil &amp; Kontak</strong>
-                <span class="ki-cv-pillar__score tnum" hidden>92</span>
+          <!-- STATE B: Failed Analysis + Automatic Refund Panel -->
+          <div class="ki-cv-err-wrap" id="cvErrorPanel" hidden>
+            <div class="ki-cv-err">
+              <div class="ki-cv-err__head">
+                <div class="ki-cv-err__title-wrap">
+                  <span class="ki-cv-err__icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                      <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
+                      <path d="M12 8v5M12 16h.01" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                    </svg>
+                  </span>
+                  <div>
+                    <h2>Gagal Memproses AI CV Review</h2>
+                    <p>25 poin otomatis dikembalikan (refund) ke saldo jika analisis gagal.</p>
+                  </div>
+                </div>
+                <span class="ki-cv-err__badge">Proses Gagal &middot; Saldo Aman</span>
               </div>
-              <p>Kelengkapan kontak aktif, tautan portofolio, dan ringkasan posisi target.</p>
-              <div class="ki-cv-pillar__bar"><span data-width="92%"></span></div>
-            </article>
 
-            <article class="ki-cv-pillar" id="cvPillar2">
-              <div class="ki-cv-pillar__top">
-                <span class="ki-cv-pillar__icon" aria-hidden="true">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
-                    <rect x="3" y="7" width="18" height="13" rx="2" stroke="currentColor" stroke-width="2"/>
-                    <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" stroke="currentColor" stroke-width="2"/>
-                  </svg>
-                </span>
-                <strong>Pengalaman &amp; Proyek</strong>
-                <span class="ki-cv-pillar__score tnum" hidden>81</span>
+              <div class="ki-cv-err__box">
+                <strong>PENYEBAB UMUM &amp; CARA MENGATASI</strong>
+                <ul>
+                  <li>File PDF terproteksi kata sandi atau rusak &rarr; ekspor ulang PDF bersih (maks. 3 MB).</li>
+                  <li>File bukan berisi CV / halaman kosong &rarr; pastikan memuat pengalaman atau skill.</li>
+                  <li>Layanan AI padat sementara &rarr; tunggu sebentar lalu klik Coba Proses Ulang.</li>
+                </ul>
               </div>
-              <p>Dampak pencapaian terukur, kata kerja aktif, dan kejelasan kontribusi.</p>
-              <div class="ki-cv-pillar__bar"><span data-width="81%"></span></div>
-            </article>
 
-            <article class="ki-cv-pillar" id="cvPillar3">
-              <div class="ki-cv-pillar__top">
-                <span class="ki-cv-pillar__icon" aria-hidden="true">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
-                    <path d="M22 10l-10-5-10 5 10 5 10-5zM6 12v5c3 2.5 9 2.5 12 0v-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
-                </span>
-                <strong>Pendidikan &amp; Prestasi</strong>
-                <span class="ki-cv-pillar__score tnum" hidden>88</span>
+              <div class="ki-cv-err__actions">
+                <button type="button" class="ki-cv-err__btn-primary" id="cvRetryBtn">Coba Proses Ulang</button>
+                <button type="button" class="ki-cv-err__btn-outline" id="cvErrorPickBtn">Unggah PDF Lain</button>
+                <a href="index.html#loker-terbaru" class="ki-cv-err__btn-soft">Jelajahi Katalog Loker</a>
               </div>
-              <p>Riwayat akademik, organisasi, penghargaan, dan sertifikasi relevan.</p>
-              <div class="ki-cv-pillar__bar"><span data-width="88%"></span></div>
-            </article>
+            </div>
 
-            <article class="ki-cv-pillar" id="cvPillar4">
-              <div class="ki-cv-pillar__top">
-                <span class="ki-cv-pillar__icon" aria-hidden="true">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
-                    <path d="M14.7 6.3a4 4 0 0 0-5.4 5.4l-5.8 5.8a1.5 1.5 0 0 0 2.1 2.1l5.8-5.8a4 4 0 0 0 5.4-5.4l-2.3 2.3-2.1-2.1 2.3-2.3z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-                  </svg>
-                </span>
-                <strong>Skill &amp; Target</strong>
-                <span class="ki-cv-pillar__score tnum" hidden>84</span>
+            <div class="ki-cv-err__backup">
+              <div>
+                <strong>Cadangan Teks PDF (Bila Tahap 1 Berhasil Terbaca)</strong>
+                <p>Jika teks CV sempat terbaca namun layanan sibuk, katalog lowongan tetap dapat digunakan normal.</p>
               </div>
-              <p>Kesesuaian keahlian teknis/non-teknis dengan kebutuhan peran target.</p>
-              <div class="ki-cv-pillar__bar"><span data-width="84%"></span></div>
-            </article>
+              <span class="ki-cv-err__refund-tag">Refund Otomatis &middot; Saldo Kembali</span>
+            </div>
+          </div>
+
+          <!-- STATE C: Score Gauge + 4 Pillars -->
+          <div id="cvScoreWrap">
+            <div class="ki-cv-score-card">
+              <svg class="ki-cv-spotlight__bg" viewBox="0 0 700 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <circle cx="620" cy="40" r="135" stroke="rgba(255,255,255,0.14)" stroke-width="1" fill="none" />
+                <circle cx="620" cy="40" r="195" stroke="rgba(255,255,255,0.09)" stroke-width="1" fill="none" />
+                <path d="M480 0L700 0L700 220L390 220Z" fill="rgba(255,255,255,0.05)" />
+              </svg>
+
+              <div class="ki-cv-score-card__inner">
+                <!-- Circular Gauge Ring -->
+                <div class="ki-cv-ring" aria-label="Skor Kesiapan CV">
+                  <svg viewBox="0 0 100 100" class="ki-cv-ring__svg">
+                    <circle cx="50" cy="50" r="42" class="ki-cv-ring__track" />
+                    <circle cx="50" cy="50" r="42" class="ki-cv-ring__fill" id="cvScoreRing" />
+                  </svg>
+                  <div class="ki-cv-ring__center">
+                    <strong class="tnum" id="cvScoreNum">&mdash;</strong>
+                    <span>/ 100</span>
+                  </div>
+                </div>
+
+                <div class="ki-cv-score-card__copy">
+                  <span class="ki-cv-spotlight__badge" id="cvResultBadge">Menunggu CV PDF</span>
+                  <h2 class="ki-cv-score-card__title" id="cvResultTitle">Cek Skor Kesiapan CV-mu</h2>
+                  <p class="ki-cv-score-card__sub" id="cvResultSub">
+                    Unggah file PDF di sebelah kiri untuk melihat evaluasi 4 pilar HRD dan kecocokan lowongan aktif.
+                  </p>
+                  <button type="button" class="ki-cv-spotlight__cta" id="cvShareScoreBtn" hidden>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M16 6l-4-4-4 4M12 2v13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span>Bagikan Kartu Skor PNG</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="ki-cv-pillars-v2">
+              <article class="ki-cv-pillar" id="cvPillar1">
+                <div class="ki-cv-pillar__top">
+                  <span class="ki-cv-pillar__icon" aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+                      <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2"/>
+                      <path d="M4 20a8 8 0 0 1 16 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                  </span>
+                  <strong>Profil &amp; Kontak</strong>
+                  <span class="ki-cv-pillar__score tnum" hidden>92</span>
+                </div>
+                <p>Kelengkapan kontak aktif, tautan portofolio, dan ringkasan posisi target.</p>
+                <div class="ki-cv-pillar__bar"><span data-width="92%"></span></div>
+              </article>
+
+              <article class="ki-cv-pillar" id="cvPillar2">
+                <div class="ki-cv-pillar__top">
+                  <span class="ki-cv-pillar__icon" aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+                      <rect x="3" y="7" width="18" height="13" rx="2" stroke="currentColor" stroke-width="2"/>
+                      <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                  </span>
+                  <strong>Pengalaman &amp; Proyek</strong>
+                  <span class="ki-cv-pillar__score tnum" hidden>81</span>
+                </div>
+                <p>Dampak pencapaian terukur, kata kerja aktif, dan kejelasan kontribusi.</p>
+                <div class="ki-cv-pillar__bar"><span data-width="81%"></span></div>
+              </article>
+
+              <article class="ki-cv-pillar" id="cvPillar3">
+                <div class="ki-cv-pillar__top">
+                  <span class="ki-cv-pillar__icon" aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+                      <path d="M22 10l-10-5-10 5 10 5 10-5zM6 12v5c3 2.5 9 2.5 12 0v-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </span>
+                  <strong>Pendidikan &amp; Prestasi</strong>
+                  <span class="ki-cv-pillar__score tnum" hidden>88</span>
+                </div>
+                <p>Riwayat akademik, organisasi, penghargaan, dan sertifikasi relevan.</p>
+                <div class="ki-cv-pillar__bar"><span data-width="88%"></span></div>
+              </article>
+
+              <article class="ki-cv-pillar" id="cvPillar4">
+                <div class="ki-cv-pillar__top">
+                  <span class="ki-cv-pillar__icon" aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+                      <path d="M14.7 6.3a4 4 0 0 0-5.4 5.4l-5.8 5.8a1.5 1.5 0 0 0 2.1 2.1l5.8-5.8a4 4 0 0 0 5.4-5.4l-2.3 2.3-2.1-2.1 2.3-2.3z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                    </svg>
+                  </span>
+                  <strong>Skill &amp; Target</strong>
+                  <span class="ki-cv-pillar__score tnum" hidden>84</span>
+                </div>
+                <p>Kesesuaian keahlian teknis/non-teknis dengan kebutuhan peran target.</p>
+                <div class="ki-cv-pillar__bar"><span data-width="84%"></span></div>
+              </article>
+            </div>
+
+            <!-- Detailed Extracted Profile + Sentence Rewrite + Matched Jobs (Visible After Review) -->
+            <div class="ki-cv-details" id="cvResultDetails" hidden>
+              <!-- Detail Card 1: Extracted Profile -->
+              <section class="ki-cv-detail-card" aria-label="Informasi Terekstrak dari CV">
+                <div class="ki-cv-detail-card__head">
+                  <h2>2. Informasi Terekstrak dari CV</h2>
+                  <div class="ki-cv-subtabs" role="tablist" aria-label="Tampilan profil terekstrak">
+                    <button type="button" class="ki-cv-subtab is-active" data-ext-tab="structured" role="tab" aria-selected="true">Profil Terstruktur</button>
+                    <button type="button" class="ki-cv-subtab" data-ext-tab="raw" role="tab" aria-selected="false">Teks Mentah PDF</button>
+                    <button type="button" class="ki-cv-subtab" data-ext-tab="edit" role="tab" aria-selected="false">Edit Profil</button>
+                  </div>
+                </div>
+
+                <!-- Subtab 1: Structured Profile -->
+                <div class="ki-cv-extracted-grid" data-ext-panel="structured">
+                  <div class="ki-cv-ext-box">
+                    <small>IDENTITAS &amp; KONTAK</small>
+                    <strong id="cvExtIdentity">Budi Santoso &middot; budi.santoso@email.com</strong>
+                    <p id="cvExtLoc">Jakarta Selatan &middot; Pengalaman: 1 Tahun</p>
+                    <div class="ki-cv-ext-skills" id="cvExtSkillChips"></div>
+                  </div>
+                  <div class="ki-cv-ext-box">
+                    <small>PENGALAMAN &amp; PENDIDIKAN</small>
+                    <strong id="cvExtRoleSummary">UI/UX &amp; Product Design Intern &middot; 2025</strong>
+                    <p id="cvExtEduSummary">S1 Sistem Informasi &middot; IPK 3,84 (2023&ndash;2027)</p>
+                  </div>
+                </div>
+
+                <!-- Subtab 2: Raw PDF Text -->
+                <div class="ki-cv-raw-wrap" data-ext-panel="raw" hidden>
+                  <pre class="ki-cv-raw-text" id="cvRawTextPreview"></pre>
+                </div>
+
+                <!-- Subtab 3: Inline Edit Profile -->
+                <div class="ki-cv-ext-edit" data-ext-panel="edit" hidden>
+                  <div class="ki-cv-two-col">
+                    <div class="ki-cv-field">
+                      <label for="cvEditName">Nama Lengkap</label>
+                      <input type="text" id="cvEditName" class="ki-cv-input" />
+                    </div>
+                    <div class="ki-cv-field">
+                      <label for="cvEditCity">Kota Domisili</label>
+                      <input type="text" id="cvEditCity" class="ki-cv-input" value="Jakarta Selatan" />
+                    </div>
+                  </div>
+                  <div class="ki-cv-field">
+                    <label for="cvEditSkills">Skill Utama (pisahkan koma)</label>
+                    <input type="text" id="cvEditSkills" class="ki-cv-input" value="Figma, Design System, React, SQL" />
+                  </div>
+                  <button type="button" class="ki-cv-err__btn-primary" id="cvSaveEditBtn">Simpan Perubahan Profil</button>
+                </div>
+              </section>
+
+              <!-- Detail Card 2: Before/After Sentence Rewrite & 30 Matched Jobs -->
+              <section class="ki-cv-detail-card" aria-label="Saran Kalimat AI dan Loker Cocok">
+                <div class="ki-cv-detail-card__head">
+                  <h2>3. Review per Bagian, Saran Kalimat &amp; Loker Cocok</h2>
+                  <span class="ki-cv-open-badge">30 Loker Cocok Terbuka</span>
+                </div>
+
+                <div class="ki-cv-rewrite-grid">
+                  <div class="ki-cv-rewrite-box ki-cv-rewrite-box--before">
+                    <small>KALIMAT SAAT INI</small>
+                    <p id="cvBeforeText">Membantu tim produk membuat tampilan aplikasi dan merapikan komponen desain agar konsisten.</p>
+                  </div>
+                  <div class="ki-cv-rewrite-box ki-cv-rewrite-box--after">
+                    <div class="ki-cv-rewrite-top">
+                      <small>SARAN UBAH KALIMAT AI</small>
+                      <button type="button" class="ki-cv-copy-rewrite" id="cvCopyRewriteBtn">Salin Saran</button>
+                    </div>
+                    <p id="cvAfterText">Merancang ulang 18 layar alur onboarding di Figma &amp; menyusun design system yang memangkas waktu handoff tim 35%.</p>
+                  </div>
+                </div>
+
+                <div class="ki-cv-matched-head">
+                  <strong>Loker Paling Cocok dengan CV-mu</strong>
+                  <a href="index.html#loker-terbaru">Lihat Semua 30 Loker Cocok &rarr;</a>
+                </div>
+                <div class="ki-cv-matched-jobs" id="cvMatchedJobsGrid"></div>
+              </section>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- PANEL B: BUAT CV ATS (HIDDEN BY DEFAULT UNTIL TAB CLICKED) -->
+      <!-- PANEL B: UPGRADED BUAT CV ATS (HIDDEN BY DEFAULT UNTIL TAB CLICKED) -->
       <section class="ki-cv-builder-grid" id="cvPanelBuilder" hidden aria-label="Panel Buat CV ATS dengan AI">
         <form class="ki-cv-card" id="cvBuilderForm">
-          <h2 class="ki-cv-card__title">Susun CV ATS Standar Rekruter</h2>
-          <p class="ki-cv-card__desc">Masukkan ringkasan fakta pengalamanmu, AI menyusun format ATS rapi siap ekspor PDF (35 Poin).</p>
+          <div class="ki-cv-builder-step">
+            <div class="ki-cv-builder-step__head">
+              <div>
+                <h2 class="ki-cv-card__title">1. Target Posisi &amp; Bahasa CV</h2>
+                <p class="ki-cv-card__desc">Menentukan bahasa judul CV, gaya kalimat AI, dan prioritas kata kunci ATS.</p>
+              </div>
+              <div class="ki-cv-seg-pills" role="group" aria-label="Bahasa CV ATS">
+                <button type="button" class="ki-cv-seg-pill is-active" data-cv-lang="id">Indonesia</button>
+                <button type="button" class="ki-cv-seg-pill" data-cv-lang="en">English</button>
+              </div>
+            </div>
 
-          <div class="ki-cv-field">
-            <label for="cvBuildRole">Posisi yang Dilamar</label>
-            <input type="text" id="cvBuildRole" class="ki-cv-input" placeholder="Contoh: Product Designer" required />
+            <div class="ki-cv-field">
+              <input type="text" id="cvBuildRole" class="ki-cv-input" placeholder="Contoh: Product Designer, Backend Engineer, Data Analyst..." required />
+              <div class="ki-cv-presets" id="cvBuildRoleChips">
+                <button type="button" class="ki-cv-preset" data-build-role="Backend Engineer">Backend Engineer</button>
+                <button type="button" class="ki-cv-preset" data-build-role="Frontend Developer">Frontend Developer</button>
+                <button type="button" class="ki-cv-preset" data-build-role="Data Analyst">Data Analyst</button>
+                <button type="button" class="ki-cv-preset is-active" data-build-role="Product Designer">UI/UX Designer</button>
+              </div>
+            </div>
           </div>
 
-          <div class="ki-cv-field">
-            <label for="cvBuildExp">Poin Pengalaman / Proyek Utama</label>
-            <textarea id="cvBuildExp" class="ki-cv-textarea" rows="4" placeholder="Contoh: Merancang ulang alur checkout aplikasi UMKM dan menaikkan konversi 24%..."></textarea>
+          <hr class="ki-detail-divider" />
+
+          <div class="ki-cv-builder-step">
+            <h2 class="ki-cv-card__title">2. Identitas &amp; Kontak</h2>
+            <div class="ki-cv-two-col">
+              <div class="ki-cv-field">
+                <label for="cvBuildName">Nama Lengkap</label>
+                <input type="text" id="cvBuildName" class="ki-cv-input" required />
+              </div>
+              <div class="ki-cv-field">
+                <label for="cvBuildEmail">Email Aktif</label>
+                <input type="email" id="cvBuildEmail" class="ki-cv-input" required />
+              </div>
+              <div class="ki-cv-field">
+                <label for="cvBuildPhone">No. HP / WhatsApp</label>
+                <input type="text" id="cvBuildPhone" class="ki-cv-input" value="0812-3456-7890" />
+              </div>
+              <div class="ki-cv-field">
+                <label for="cvBuildCity">Kota Domisili</label>
+                <input type="text" id="cvBuildCity" class="ki-cv-input" value="Jakarta Selatan" />
+              </div>
+            </div>
           </div>
 
-          <div class="ki-cv-field">
-            <label for="cvBuildSkills">Skill Utama</label>
-            <input type="text" id="cvBuildSkills" class="ki-cv-input" placeholder="Figma, Design System, User Research, Prototyping" />
+          <hr class="ki-detail-divider" />
+
+          <div class="ki-cv-builder-step">
+            <div class="ki-cv-builder-step__head">
+              <h2 class="ki-cv-card__title">3. Pengalaman Kerja, Magang &amp; Organisasi</h2>
+              <div class="ki-cv-seg-pills" role="group" aria-label="Jenis pengalaman">
+                <button type="button" class="ki-cv-seg-pill is-active" data-exp-type="Kerja">Kerja</button>
+                <button type="button" class="ki-cv-seg-pill" data-exp-type="Magang">Magang</button>
+                <button type="button" class="ki-cv-seg-pill" data-exp-type="Organisasi">Organisasi</button>
+              </div>
+            </div>
+
+            <div class="ki-cv-two-col">
+              <div class="ki-cv-field">
+                <label for="cvBuildTitle">Jabatan / Peran</label>
+                <input type="text" id="cvBuildTitle" class="ki-cv-input" value="Product Designer" />
+              </div>
+              <div class="ki-cv-field">
+                <label for="cvBuildCompany">Perusahaan / Organisasi</label>
+                <input type="text" id="cvBuildCompany" class="ki-cv-input" value="PT Karya Digital Nusantara" />
+              </div>
+            </div>
+
+            <div class="ki-cv-field">
+              <label for="cvBuildExp">Poin Pencapaian &amp; Proyek Utama</label>
+              <textarea id="cvBuildExp" class="ki-cv-textarea" rows="3" placeholder="Ceritakan hasil kerjamu dengan angka nyata...">Merancang ulang alur checkout aplikasi UMKM dan menaikkan penyelesaian transaksi sebesar 24%.</textarea>
+            </div>
+
+            <div class="ki-cv-field">
+              <label for="cvBuildSkills">Skill Utama</label>
+              <input type="text" id="cvBuildSkills" class="ki-cv-input" value="Figma, Design System, User Research, Prototyping" />
+            </div>
           </div>
 
-          <button type="submit" class="ki-cv-submit" id="cvBuilderSubmit">
-            <span>Susun CV ATS Sekarang (-35 Poin)</span>
-          </button>
+          <div class="ki-cv-builder-actions">
+            <button type="button" class="ki-cv-err__btn-outline" id="cvSaveDraftBtn">Simpan Draf (0 Poin)</button>
+            <button type="submit" class="ki-cv-submit" id="cvBuilderSubmit">
+              <span>Susun CV ATS dengan AI (-35 Poin)</span>
+            </button>
+          </div>
         </form>
 
-        <div class="ki-cv-ats-preview">
-          <div class="ki-cv-ats-preview__badge">Pratinjau Format ATS 1 Halaman</div>
-          <div class="ki-cv-ats-paper">
-            <strong id="cvPreviewName">Nadia Kusuma</strong>
-            <span id="cvPreviewRole">Product Designer &middot; Jakarta, Indonesia</span>
-            <hr />
-            <small>RINGKASAN PENGALAMAN</small>
-            <p id="cvPreviewExp">Merancang ulang alur checkout aplikasi UMKM dan meningkatkan penyelesaian transaksi sebesar 24% melalui riset kegunaan.</p>
-            <small>KEAHLIAN INTI</small>
-            <p id="cvPreviewSkills">Figma &middot; Design System &middot; User Research &middot; Wireframing</p>
+        <div class="ki-cv-builder-preview-col">
+          <!-- Real-Time ATS Readiness Checker -->
+          <div class="ki-cv-readiness">
+            <div class="ki-cv-readiness__head">
+              <div>
+                <small>PEMERIKSA KESIAPAN ATS (REAL-TIME &middot; 0 POIN)</small>
+                <strong>Skor Kesiapan: <span class="tnum" id="cvAtsReadinessScore">88</span> / 100</strong>
+              </div>
+              <span class="ki-cv-readiness__badge" id="cvAtsReadinessBadge">Siap ATS</span>
+            </div>
+            <div class="ki-cv-readiness__note" id="cvAtsReadinessNote">Format ATS 1-kolom siap unduh (estimasi 1 halaman).</div>
+          </div>
+
+          <!-- 3 Template Selector + Live Preview Paper -->
+          <div class="ki-cv-ats-preview">
+            <div class="ki-cv-ats-preview__top">
+              <strong>Pilih Template ATS &amp; Tata Letak (0 Poin)</strong>
+              <span>Est. 1 halaman</span>
+            </div>
+
+            <div class="ki-cv-templates" role="radiogroup" aria-label="Pilih template ATS">
+              <button type="button" class="ki-cv-tpl-btn is-active" data-cv-tpl="classic">
+                <strong>Klasik ATS</strong>
+                <span>Judul tengah formal</span>
+              </button>
+              <button type="button" class="ki-cv-tpl-btn" data-cv-tpl="freshgrad">
+                <strong>Fresh Grad Proyek</strong>
+                <span>Ideal lulusan baru</span>
+              </button>
+              <button type="button" class="ki-cv-tpl-btn" data-cv-tpl="minimal">
+                <strong>Minimalis Modern</strong>
+                <span>Aksen crimson tipis</span>
+              </button>
+            </div>
+
+            <div class="ki-cv-ats-paper is-classic" id="cvAtsPaper">
+              <strong id="cvPreviewName">Nadia Kusuma</strong>
+              <span id="cvPreviewMeta">budi.santoso@email.com &middot; 0812-3456-7890 &middot; Jakarta Selatan</span>
+              <span class="ki-cv-ats-role" id="cvPreviewRole">Target: Product Designer</span>
+              <hr />
+              <small id="cvPreviewExpHeading">PENGALAMAN &amp; PROYEK (KERJA)</small>
+              <div class="ki-cv-ats-jobline" id="cvPreviewJobLine">Product Designer &middot; PT Karya Digital Nusantara</div>
+              <p id="cvPreviewExp">Merancang ulang alur checkout aplikasi UMKM dan menaikkan penyelesaian transaksi sebesar 24%.</p>
+              <small id="cvPreviewSkillsHeading">KEAHLIAN INTI</small>
+              <p id="cvPreviewSkills">Figma &middot; Design System &middot; User Research &middot; Prototyping</p>
+            </div>
+
+            <button type="button" class="ki-cv-download-pdf" id="cvDownloadPdfBtn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Unduh PDF ATS (Gratis &middot; 0 Poin)</span>
+            </button>
           </div>
         </div>
       </section>
     </div>
   </main>
+
+  <!-- Shareable Score Card Modal (PNG 1:1 / 9:16 + Privacy Toggle) -->
+  <div class="ki-share-backdrop" id="cvShareModal" hidden>
+    <div class="ki-share-modal" role="dialog" aria-modal="true" aria-labelledby="cvShareModalTitle">
+      <div class="ki-share-modal__head">
+        <div>
+          <span class="ki-board-eyebrow">KARTU SKOR SIAP BAGIKAN</span>
+          <h2 id="cvShareModalTitle">Bagikan Kartu Skor CV</h2>
+        </div>
+        <button type="button" class="ki-modal__close" id="cvShareCloseBtn" aria-label="Tutup modal bagikan skor">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="ki-share-grid">
+        <!-- Left Card Preview -->
+        <div class="ki-share-preview-box">
+          <div class="ki-share-preview-top">
+            <strong>Pratinjau Kartu PNG</strong>
+            <span class="tnum" id="cvShareResLabel">1080&times;1080 px</span>
+          </div>
+
+          <div class="ki-share-card" id="cvShareCardCanvas">
+            <div class="ki-share-card__top">
+              <span>Karir Info &middot; AI CV Review</span>
+              <span class="ki-share-card__target" id="cvShareTargetPill">Target: Kandidat</span>
+            </div>
+
+            <div class="ki-share-card__score-row">
+              <div class="ki-share-card__num tnum"><strong id="cvShareScoreBig">86</strong><span>/100</span></div>
+              <span class="ki-share-card__tier">Siap Melamar &middot; Top 25%</span>
+            </div>
+
+            <div class="ki-share-card__bars">
+              <div><div class="ki-share-bar-lbl"><span>Profil &amp; Kontak</span><strong class="tnum">92</strong></div><div class="ki-share-bar"><span style="width:92%"></span></div></div>
+              <div><div class="ki-share-bar-lbl"><span>Pengalaman &amp; Proyek</span><strong class="tnum">81</strong></div><div class="ki-share-bar"><span style="width:81%"></span></div></div>
+              <div><div class="ki-share-bar-lbl"><span>Pendidikan &amp; Prestasi</span><strong class="tnum">88</strong></div><div class="ki-share-bar"><span style="width:88%"></span></div></div>
+              <div><div class="ki-share-bar-lbl"><span>Skill &amp; Target</span><strong class="tnum">84</strong></div><div class="ki-share-bar"><span style="width:84%"></span></div></div>
+            </div>
+
+            <div class="ki-share-card__foot">
+              <span id="cvSharePrivacyFoot">Info pribadi &amp; kontak disamarkan untuk privasi</span>
+              <strong>karirinfo.id/cv</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Format & Actions -->
+        <div class="ki-share-controls">
+          <h3>1. Sesuaikan Format &amp; Privasi</h3>
+          <div class="ki-share-formats">
+            <button type="button" class="ki-share-fmt is-active" data-share-fmt="square">
+              <strong>1:1 Square (1080&times;1080)</strong>
+              <span>Ideal untuk LinkedIn &amp; Feed</span>
+            </button>
+            <button type="button" class="ki-share-fmt" data-share-fmt="story">
+              <strong>9:16 Story (1080&times;1920)</strong>
+              <span>Ideal untuk IG Story &amp; WA</span>
+            </button>
+          </div>
+
+          <button type="button" class="ki-share-privacy is-active" id="cvSharePrivacyBtn" aria-pressed="true">
+            <div>
+              <strong>Sembunyikan Nama &amp; Kontak</strong>
+              <span>Email, HP &amp; nama lengkap disamarkan otomatis pada PNG.</span>
+            </div>
+            <span class="ki-share-privacy__pill" id="cvSharePrivacyPill">Aktif</span>
+          </button>
+
+          <div class="ki-share-actions">
+            <button type="button" class="ki-cv-err__btn-primary" id="cvDownloadPngBtn">Unduh PNG</button>
+            <a href="https://www.linkedin.com/feed/" target="_blank" rel="noopener noreferrer" class="ki-cv-err__btn-outline">LinkedIn</a>
+            <a href="https://x.com/intent/tweet" target="_blank" rel="noopener noreferrer" class="ki-cv-err__btn-outline">X / Twitter</a>
+            <button type="button" class="ki-cv-err__btn-soft" id="cvCopyShareTextBtn">Salin Teks</button>
+          </div>
+
+          <div class="ki-share-transparency">
+            <strong>2. Transparansi Ekstraksi PDF &rarr; Profil</strong>
+            <p>Teks mentah PDF dan seluruh data profil hasil ekstraksi dapat dilihat, diedit, atau dihapus permanen 1-klik.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Floating Toast Feedback -->
   <div class="page-toast" id="cvToast" role="status" aria-live="polite" hidden></div>
@@ -443,6 +820,8 @@
 
           <div class="ki-footer__col">
             <h5>Bantuan &amp; Layanan</h5>
+            <a href="status.html">Status 9 Portal</a>
+            <a href="masukan.html">Beri Masukan</a>
             <a href="harga.html#faq">Tanya Jawab (FAQ)</a>
             <a href="login.html">Masuk dengan Google</a>
             <a href="mailto:halo@karirinfo.id">halo@karirinfo.id</a>
@@ -480,6 +859,7 @@
   </footer>
 
   <script src="nav.js"></script>
+  <script src="jobs-data.js"></script>
   <script>
     (function () {
       const auth = window.KarirAuth ? window.KarirAuth.getAuth() : null;
@@ -488,11 +868,15 @@
         return;
       }
 
+      const K = window.KarirJobs;
+      const DRAFT_KEY = 'karirinfo_cv_draft_v1';
+
       const topbarSaldo = document.getElementById('cvTopbarSaldo');
       const tabReview = document.getElementById('cvTabReview');
       const tabBuilder = document.getElementById('cvTabBuilder');
       const panelReview = document.getElementById('cvPanelReview');
       const panelBuilder = document.getElementById('cvPanelBuilder');
+      const topShareBtn = document.getElementById('cvTopShareBtn');
 
       const step1 = document.getElementById('cvStep1');
       const step2 = document.getElementById('cvStep2');
@@ -510,6 +894,18 @@
       const runBtn = document.getElementById('cvRunReviewBtn');
       const targetInput = document.getElementById('cvTargetRole');
 
+      const procPanel = document.getElementById('cvProcessingPanel');
+      const procPct = document.getElementById('cvProcPct');
+      const procBar = document.getElementById('cvProcBar');
+      const procStages = [
+        document.getElementById('cvProcStage1'),
+        document.getElementById('cvProcStage2'),
+        document.getElementById('cvProcStage3')
+      ];
+      const errPanel = document.getElementById('cvErrorPanel');
+      const scoreWrap = document.getElementById('cvScoreWrap');
+      const resultDetails = document.getElementById('cvResultDetails');
+
       const scoreRing = document.getElementById('cvScoreRing');
       const scoreNum = document.getElementById('cvScoreNum');
       const resultBadge = document.getElementById('cvResultBadge');
@@ -518,9 +914,31 @@
       const shareBtn = document.getElementById('cvShareScoreBtn');
       const toastEl = document.getElementById('cvToast');
 
+      const shareModal = document.getElementById('cvShareModal');
+      const shareCardEl = document.getElementById('cvShareCardCanvas');
+      const shareTargetPill = document.getElementById('cvShareTargetPill');
+      const shareScoreBig = document.getElementById('cvShareScoreBig');
+      const sharePrivacyFoot = document.getElementById('cvSharePrivacyFoot');
+      const shareResLabel = document.getElementById('cvShareResLabel');
+      const sharePrivacyBtn = document.getElementById('cvSharePrivacyBtn');
+      const sharePrivacyPill = document.getElementById('cvSharePrivacyPill');
+
       let activeFileName = '';
+      let simulateFailure = false;
+      let isProcessing = false;
+      let procTimers = [];
       let toastTimer = null;
+      let shareFormat = 'square';
+      let shareHidePrivacy = true;
+      let lastReviewedRole = 'UI/UX Designer';
+      let lastReviewedScore = 86;
       const RING_CIRCUMFERENCE = 2 * Math.PI * 42;
+
+      function esc(str) {
+        return String(str).replace(/[&<>"']/g, function (s) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s];
+        });
+      }
 
       function showToast(msg) {
         if (!toastEl) return;
@@ -528,10 +946,21 @@
         toastEl.hidden = false;
         toastEl.classList.add('is-visible');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => {
+        toastTimer = setTimeout(function () {
           toastEl.classList.remove('is-visible');
           toastEl.hidden = true;
         }, 3200);
+      }
+
+      function showRightState(mode) {
+        if (procPanel) procPanel.hidden = mode !== 'processing';
+        if (errPanel) errPanel.hidden = mode !== 'error';
+        if (scoreWrap) scoreWrap.hidden = mode !== 'score';
+      }
+
+      function clearProcTimers() {
+        procTimers.forEach(function (t) { clearTimeout(t); });
+        procTimers = [];
       }
 
       function renderUserMeta() {
@@ -539,7 +968,13 @@
         if (!current) return;
         if (topbarSaldo) topbarSaldo.textContent = 'Saldo: ' + current.points + ' Poin';
         const previewName = document.getElementById('cvPreviewName');
-        if (previewName) previewName.textContent = current.name;
+        const bName = document.getElementById('cvBuildName');
+        const bEmail = document.getElementById('cvBuildEmail');
+        const editName = document.getElementById('cvEditName');
+        if (previewName && !bName.value) previewName.textContent = current.name;
+        if (bName && !bName.value) bName.value = current.name;
+        if (bEmail && !bEmail.value) bEmail.value = current.email;
+        if (editName && !editName.value) editName.value = current.name;
       }
       renderUserMeta();
 
@@ -562,17 +997,22 @@
         panelReview.hidden = !isReview;
         panelBuilder.hidden = isReview;
       }
-      tabReview.addEventListener('click', () => switchStudioMode('review'));
-      tabBuilder.addEventListener('click', () => switchStudioMode('builder'));
+      tabReview.addEventListener('click', function () { switchStudioMode('review'); });
+      tabBuilder.addEventListener('click', function () { switchStudioMode('builder'); });
+      if (window.location.hash === '#buat-cv') {
+        switchStudioMode('builder');
+      }
 
-      function setReadyFile(name, sizeLabel) {
+      function setReadyFile(name, sizeLabel, failFlag) {
         activeFileName = name;
+        simulateFailure = Boolean(failFlag);
         fileTitle.textContent = name;
         fileMeta.textContent = sizeLabel;
-        statusText.textContent = 'Siap dianalisis (' + name + ')';
+        statusText.textContent = (simulateFailure ? 'Siap uji: ' : 'Siap dianalisis: ') + name;
         statusBar.hidden = false;
         statusBar.classList.add('is-ready');
         runBtn.disabled = false;
+        showRightState('score');
         step1.classList.add('is-active');
         step2.classList.add('is-active');
         line1.classList.add('is-active');
@@ -581,13 +1021,19 @@
       }
 
       function clearCvData() {
+        clearProcTimers();
+        isProcessing = false;
         activeFileName = '';
+        simulateFailure = false;
         fileInput.value = '';
         fileTitle.textContent = 'Tarik file PDF ke sini atau pilih file';
         fileMeta.textContent = 'Mendukung PDF teks maupun ekspor Canva';
         statusBar.hidden = true;
         statusBar.classList.remove('is-ready');
         runBtn.disabled = true;
+        showRightState('score');
+        if (resultDetails) resultDetails.hidden = true;
+        if (topShareBtn) topShareBtn.hidden = true;
         step1.classList.add('is-active');
         step2.classList.remove('is-active');
         line1.classList.remove('is-active');
@@ -598,51 +1044,61 @@
         resultTitle.textContent = 'Cek Skor Kesiapan CV-mu';
         resultSub.textContent = 'Unggah file PDF di sebelah kiri untuk melihat evaluasi 4 pilar HRD dan kecocokan lowongan aktif.';
         shareBtn.hidden = true;
-        document.querySelectorAll('.ki-cv-pillar__score').forEach(el => { el.hidden = true; });
-        document.querySelectorAll('.ki-cv-pillar__bar span').forEach(el => { el.style.width = '0%'; });
+        document.querySelectorAll('.ki-cv-pillar__score').forEach(function (node) { node.hidden = true; });
+        document.querySelectorAll('.ki-cv-pillar__bar span').forEach(function (node) { node.style.width = '0%'; });
         showToast('Data CV berhasil dihapus permanen.');
       }
 
-      document.getElementById('cvPickFileBtn').addEventListener('click', (e) => {
+      document.getElementById('cvPickFileBtn').addEventListener('click', function (e) {
         e.stopPropagation();
         fileInput.click();
       });
-      dropzone.addEventListener('click', (e) => {
+      document.getElementById('cvErrorPickBtn').addEventListener('click', function () {
+        fileInput.click();
+      });
+      dropzone.addEventListener('click', function (e) {
         if (e.target.closest('button')) return;
         fileInput.click();
       });
 
-      fileInput.addEventListener('change', () => {
+      fileInput.addEventListener('change', function () {
         const file = fileInput.files && fileInput.files[0];
         if (!file) return;
         const sizeKb = Math.max(48, Math.round(file.size / 1024));
-        setReadyFile(file.name, sizeKb + ' KB · PDF Terverifikasi');
+        const looksLocked = /terkunci|locked|error/i.test(file.name);
+        setReadyFile(file.name, sizeKb + ' KB · PDF Terverifikasi', looksLocked);
       });
 
-      dropzone.addEventListener('dragover', (e) => {
+      dropzone.addEventListener('dragover', function (e) {
         e.preventDefault();
         dropzone.classList.add('is-drag');
       });
-      dropzone.addEventListener('dragleave', () => dropzone.classList.remove('is-drag'));
-      dropzone.addEventListener('drop', (e) => {
+      dropzone.addEventListener('dragleave', function () { dropzone.classList.remove('is-drag'); });
+      dropzone.addEventListener('drop', function (e) {
         e.preventDefault();
         dropzone.classList.remove('is-drag');
         const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
         if (file) {
           const sizeKb = Math.max(48, Math.round(file.size / 1024));
-          setReadyFile(file.name, sizeKb + ' KB · PDF Terverifikasi');
+          const looksLocked = /terkunci|locked|error/i.test(file.name);
+          setReadyFile(file.name, sizeKb + ' KB · PDF Terverifikasi', looksLocked);
         }
       });
 
-      document.getElementById('cvSampleBtn').addEventListener('click', (e) => {
+      document.getElementById('cvSampleBtn').addEventListener('click', function (e) {
         e.stopPropagation();
         const role = targetInput.value.trim() || 'UI/UX Designer';
-        setReadyFile('CV_' + role.replace(/[^A-Za-z0-9]+/g, '_') + '_2026.pdf', '412 KB · CV Contoh ATS');
+        setReadyFile('CV_' + role.replace(/[^A-Za-z0-9]+/g, '_') + '_2026.pdf', '412 KB · CV Contoh ATS', false);
       });
 
-      document.querySelectorAll('#cvRolePresets .ki-cv-preset').forEach(btn => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('#cvRolePresets .ki-cv-preset').forEach(b => b.classList.remove('is-active'));
+      document.getElementById('cvSampleErrorBtn').addEventListener('click', function (e) {
+        e.stopPropagation();
+        setReadyFile('CV_Canva_Terkunci.pdf', '248 KB · Simulasi PDF Terproteksi Sandi', true);
+      });
+
+      document.querySelectorAll('#cvRolePresets .ki-cv-preset').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('#cvRolePresets .ki-cv-preset').forEach(function (b) { b.classList.remove('is-active'); });
           btn.classList.add('is-active');
           targetInput.value = btn.getAttribute('data-role') || '';
         });
@@ -650,73 +1106,464 @@
 
       resetBtn.addEventListener('click', clearCvData);
 
-      runBtn.addEventListener('click', () => {
-        if (!activeFileName) return;
+      function setProcStageState(idx, stateName, label) {
+        const card = procStages[idx];
+        if (!card) return;
+        card.classList.remove('is-running', 'is-done');
+        if (stateName === 'running') card.classList.add('is-running');
+        if (stateName === 'done') card.classList.add('is-done');
+        const pill = card.querySelector('[data-proc-pill]');
+        if (pill) pill.textContent = label;
+      }
+
+      function populateExtractedAndMatched(roleLabel, currentUser) {
+        const extIdentity = document.getElementById('cvExtIdentity');
+        const extLoc = document.getElementById('cvExtLoc');
+        const extSkills = document.getElementById('cvExtSkillChips');
+        const extRoleSummary = document.getElementById('cvExtRoleSummary');
+        const extEduSummary = document.getElementById('cvExtEduSummary');
+        const rawPreview = document.getElementById('cvRawTextPreview');
+        const beforeText = document.getElementById('cvBeforeText');
+        const afterText = document.getElementById('cvAfterText');
+        const matchedGrid = document.getElementById('cvMatchedJobsGrid');
+
+        const editName = document.getElementById('cvEditName');
+        const editCity = document.getElementById('cvEditCity');
+        const editSkills = document.getElementById('cvEditSkills');
+
+        const name = (editName && editName.value.trim()) ? editName.value.trim() : currentUser.name;
+        const city = (editCity && editCity.value.trim()) ? editCity.value.trim() : 'Jakarta Selatan';
+        const skillsCsv = (editSkills && editSkills.value.trim()) ? editSkills.value.trim() : 'Figma, Design System, SQL, React';
+        const skillsArr = skillsCsv.split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+
+        if (extIdentity) extIdentity.textContent = name + ' · ' + currentUser.email;
+        if (extLoc) extLoc.textContent = city + ' · Pengalaman: 1–2 Tahun';
+        if (extSkills) {
+          extSkills.innerHTML = skillsArr.map(function (sk) {
+            return '<span class="ki-cv-ext-chip">' + esc(sk) + '</span>';
+          }).join('');
+        }
+        if (extRoleSummary) extRoleSummary.textContent = roleLabel + ' · Pengalaman Kerja & Proyek Aktif';
+        if (extEduSummary) extEduSummary.textContent = 'S1 Sistem Informasi · IPK 3,84 (2023–2027)';
+
+        if (rawPreview) {
+          rawPreview.textContent =
+            name.toUpperCase() + '\n' +
+            currentUser.email + ' | ' + city + '\n\n' +
+            'RINGKASAN & TARGET\n' +
+            'Fokus peran: ' + roleLabel + ' dengan keahlian inti di ' + skillsArr.join(', ') + '.\n\n' +
+            'PENGALAMAN UTAMA\n' +
+            '- Berkolaborasi merancang modul produk digital dan mengoptimalkan alur pengguna.\n' +
+            '- Mendokumentasikan komponen terstruktur untuk mempercepat rilis tim.';
+        }
+
+        if (/backend|go|node|tech/i.test(roleLabel)) {
+          if (beforeText) beforeText.textContent = 'Membantu tim backend membuat API dan memperbaiki kueri database.';
+          if (afterText) afterText.textContent = 'Merancang 14 endpoint REST API Golang & mengoptimasi indexing PostgreSQL hingga latensi turun 42%.';
+        } else if (/data|analyst/i.test(roleLabel)) {
+          if (beforeText) beforeText.textContent = 'Mengolah data harian menggunakan SQL dan membuat laporan untuk tim bisnis.';
+          if (afterText) afterText.textContent = 'Menyusun 8 dashboard Looker Studio berbasis kueri SQL otomatis yang memangkas waktu pelaporan 5 jam/minggu.';
+        } else {
+          if (beforeText) beforeText.textContent = 'Membantu tim produk membuat tampilan aplikasi dan merapikan komponen desain agar konsisten.';
+          if (afterText) afterText.textContent = 'Merancang ulang 18 layar alur onboarding di Figma & menyusun design system yang memangkas handoff tim 35%.';
+        }
+
+        if (matchedGrid && K && K.JOBS) {
+          const roleKey = roleLabel.toLowerCase();
+          const scored = K.JOBS.map(function (job) {
+            const hay = (job.title + ' ' + job.cat + ' ' + (job.skillsMatched || []).join(' ')).toLowerCase();
+            let boost = 0;
+            roleKey.split(/\s+/).forEach(function (w) {
+              if (w.length > 2 && hay.indexOf(w) !== -1) boost += 6;
+            });
+            return { job: job, rank: (job.aiMatch ? job.aiMatch.overall : 85) + boost };
+          });
+          scored.sort(function (a, b) { return b.rank - a.rank; });
+          matchedGrid.innerHTML = scored.slice(0, 3).map(function (entry) {
+            const j = entry.job;
+            const pct = Math.min(97, entry.rank);
+            return (
+              '<a href="loker-detail.html?id=' + encodeURIComponent(j.id) + '" class="ki-cv-mjob">' +
+                '<div class="ki-cv-mjob__top">' +
+                  '<span class="ki-cv-mjob__portal">' + esc(j.portal) + ' &middot; ' + esc(j.cityLabel) + '</span>' +
+                  '<span class="ki-cv-mjob__score tnum">' + pct + '% Cocok</span>' +
+                '</div>' +
+                '<strong>' + esc(j.title) + '</strong>' +
+                '<span>' + esc(j.company) + ' &middot; ' + esc(j.salary) + '</span>' +
+              '</a>'
+            );
+          }).join('');
+        }
+      }
+
+      function executeReviewFlow(forceSuccess) {
+        if (!activeFileName || isProcessing) return;
         const current = window.KarirAuth.getAuth();
         if (!current) return;
         if (current.points < 25) {
           showToast('Saldo poin tidak cukup (butuh 25 poin). Silakan top up di Harga.');
           return;
         }
+
+        isProcessing = true;
+        clearProcTimers();
+
+        // Deduct 25 points upfront; refunded if processing fails
+        const deductedPoints = current.points - 25;
         window.KarirAuth.setAuth({
           name: current.name,
           email: current.email,
-          points: current.points - 25
+          points: deductedPoints
         });
         renderUserMeta();
 
-        step1.classList.add('is-active');
-        step2.classList.add('is-active');
-        line1.classList.add('is-active');
-        step3.classList.add('is-active');
-        line2.classList.add('is-active');
+        showRightState('processing');
+        if (procPct) procPct.textContent = '24%';
+        if (procBar) procBar.style.width = '24%';
+        setProcStageState(0, 'running', 'Berjalan');
+        setProcStageState(1, 'wait', 'Menunggu');
+        setProcStageState(2, 'wait', 'Menunggu');
 
-        setRingScore(86);
-        const roleLabel = targetInput.value.trim() || 'Kandidat Siap Kerja';
-        resultBadge.textContent = 'Selesai · ' + activeFileName;
-        resultTitle.textContent = 'Cocok untuk 30 Loker ' + roleLabel;
-        resultSub.textContent = 'Struktur ATS sudah sangat baik. Tambahkan metrik hasil angka pada 2 pengalaman terakhir untuk skor maksimal.';
-        shareBtn.hidden = false;
+        procTimers.push(setTimeout(function () {
+          if (procPct) procPct.textContent = '68%';
+          if (procBar) procBar.style.width = '68%';
+          setProcStageState(0, 'done', 'Selesai');
+          setProcStageState(1, 'running', 'Berjalan');
+        }, 550));
 
-        const pillarData = [
-          ['cvPillar1', 92, 'Kontak aktif, tautan portofolio, dan ringkasan target sudah lengkap & mudah dibaca ATS.'],
-          ['cvPillar2', 81, 'Tambahkan metrik dampak kuantitatif (%, waktu, atau konversi) pada 2 proyek terakhir.'],
-          ['cvPillar3', 88, 'Riwayat pendidikan formal dan sertifikasi sudah tertata rapi dan kronologis.'],
-          ['cvPillar4', 84, 'Kata kunci skill utama sudah selaras dengan lowongan ' + roleLabel + ' aktif.']
-        ];
-        pillarData.forEach(([id, score, tip]) => {
-          const card = document.getElementById(id);
-          if (!card) return;
-          const badge = card.querySelector('.ki-cv-pillar__score');
-          const bar = card.querySelector('.ki-cv-pillar__bar span');
-          const p = card.querySelector('p');
-          if (badge) { badge.textContent = score + ' / 100'; badge.hidden = false; }
-          if (bar) bar.style.width = score + '%';
-          if (p) p.textContent = tip;
+        procTimers.push(setTimeout(function () {
+          if (!forceSuccess && simulateFailure) {
+            isProcessing = false;
+            // Automatic refund +25 points
+            const latest = window.KarirAuth.getAuth();
+            if (latest) {
+              window.KarirAuth.setAuth({
+                name: latest.name,
+                email: latest.email,
+                points: latest.points + 25
+              });
+              renderUserMeta();
+            }
+            showRightState('error');
+            showToast('Proses gagal. 25 poin dikembalikan otomatis ke saldomu.');
+            return;
+          }
+
+          if (procPct) procPct.textContent = '100%';
+          if (procBar) procBar.style.width = '100%';
+          setProcStageState(1, 'done', 'Selesai');
+          setProcStageState(2, 'done', 'Selesai');
+
+          procTimers.push(setTimeout(function () {
+            isProcessing = false;
+            showRightState('score');
+
+            step1.classList.add('is-active');
+            step2.classList.add('is-active');
+            line1.classList.add('is-active');
+            step3.classList.add('is-active');
+            line2.classList.add('is-active');
+
+            lastReviewedScore = 86;
+            lastReviewedRole = targetInput.value.trim() || 'UI/UX Designer';
+            setRingScore(lastReviewedScore);
+            resultBadge.textContent = 'Selesai · ' + activeFileName;
+            resultTitle.textContent = 'Cocok untuk 30 Loker ' + lastReviewedRole;
+            resultSub.textContent = 'Struktur ATS sudah sangat baik. Tambahkan metrik hasil angka pada 2 pengalaman terakhir untuk skor maksimal.';
+            shareBtn.hidden = false;
+            if (topShareBtn) topShareBtn.hidden = false;
+            if (resultDetails) resultDetails.hidden = false;
+
+            const pillarData = [
+              ['cvPillar1', 92, 'Kontak aktif, tautan portofolio, dan ringkasan target sudah lengkap & mudah dibaca ATS.'],
+              ['cvPillar2', 81, 'Tambahkan metrik dampak kuantitatif (%, waktu, atau konversi) pada 2 proyek terakhir.'],
+              ['cvPillar3', 88, 'Riwayat pendidikan formal dan sertifikasi sudah tertata rapi dan kronologis.'],
+              ['cvPillar4', 84, 'Kata kunci skill utama sudah selaras dengan lowongan ' + lastReviewedRole + ' aktif.']
+            ];
+            pillarData.forEach(function (item) {
+              const card = document.getElementById(item[0]);
+              if (!card) return;
+              const badge = card.querySelector('.ki-cv-pillar__score');
+              const bar = card.querySelector('.ki-cv-pillar__bar span');
+              const p = card.querySelector('p');
+              if (badge) { badge.textContent = item[1] + ' / 100'; badge.hidden = false; }
+              if (bar) bar.style.width = item[1] + '%';
+              if (p) p.textContent = item[2];
+            });
+
+            populateExtractedAndMatched(lastReviewedRole, current);
+            syncShareCardPreview();
+            showToast('AI CV Review selesai (-25 Poin). Skor: 86/100.');
+          }, 350));
+        }, 1250));
+      }
+
+      runBtn.addEventListener('click', function () { executeReviewFlow(false); });
+      document.getElementById('cvRetryBtn').addEventListener('click', function () {
+        simulateFailure = false;
+        executeReviewFlow(true);
+      });
+
+      // Extracted Profile Sub-tabs
+      const extTabs = document.querySelectorAll('.ki-cv-subtab[data-ext-tab]');
+      const extPanels = document.querySelectorAll('[data-ext-panel]');
+      extTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          const target = tab.getAttribute('data-ext-tab');
+          extTabs.forEach(function (t) {
+            const active = t === tab;
+            t.classList.toggle('is-active', active);
+            t.setAttribute('aria-selected', String(active));
+          });
+          extPanels.forEach(function (p) {
+            p.hidden = p.getAttribute('data-ext-panel') !== target;
+          });
         });
-
-        showToast('AI CV Review selesai (-25 Poin). Skor: 86/100.');
       });
 
-      shareBtn.addEventListener('click', () => {
-        showToast('Kartu Skor Sosmed (86/100) siap diunduh.');
+      document.getElementById('cvSaveEditBtn').addEventListener('click', function () {
+        const current = window.KarirAuth.getAuth();
+        if (current) populateExtractedAndMatched(lastReviewedRole, current);
+        extTabs[0].click();
+        showToast('Perubahan profil terekstrak berhasil disimpan.');
       });
 
-      // Live ATS builder preview
+      document.getElementById('cvCopyRewriteBtn').addEventListener('click', function () {
+        const afterEl = document.getElementById('cvAfterText');
+        const txt = afterEl ? afterEl.textContent : '';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(function () {
+            showToast('Saran kalimat AI berhasil disalin.');
+          }).catch(function () {
+            showToast('Saran kalimat siap disalin.');
+          });
+        } else {
+          showToast('Saran kalimat siap disalin.');
+        }
+      });
+
+      // Shareable Score Card Modal
+      function syncShareCardPreview() {
+        const current = window.KarirAuth.getAuth();
+        if (shareTargetPill) shareTargetPill.textContent = 'Target: ' + lastReviewedRole;
+        if (shareScoreBig) shareScoreBig.textContent = String(lastReviewedScore);
+        if (shareCardEl) shareCardEl.classList.toggle('is-story', shareFormat === 'story');
+        if (shareResLabel) shareResLabel.textContent = shareFormat === 'story' ? '1080×1920 px' : '1080×1080 px';
+        if (sharePrivacyFoot) {
+          sharePrivacyFoot.textContent = shareHidePrivacy
+            ? 'Info pribadi & kontak disamarkan untuk privasi'
+            : ((current ? current.name : 'Kandidat') + ' · Terverifikasi Karir Info');
+        }
+      }
+
+      function openShareModal() {
+        syncShareCardPreview();
+        if (shareModal) shareModal.hidden = false;
+      }
+      function closeShareModal() {
+        if (shareModal) shareModal.hidden = true;
+      }
+
+      shareBtn.addEventListener('click', openShareModal);
+      if (topShareBtn) topShareBtn.addEventListener('click', openShareModal);
+      document.getElementById('cvShareCloseBtn').addEventListener('click', closeShareModal);
+      if (shareModal) {
+        shareModal.addEventListener('click', function (e) {
+          if (e.target === shareModal) closeShareModal();
+        });
+      }
+
+      document.querySelectorAll('.ki-share-fmt[data-share-fmt]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          shareFormat = btn.getAttribute('data-share-fmt') || 'square';
+          document.querySelectorAll('.ki-share-fmt').forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+          syncShareCardPreview();
+        });
+      });
+
+      if (sharePrivacyBtn) {
+        sharePrivacyBtn.addEventListener('click', function () {
+          shareHidePrivacy = !shareHidePrivacy;
+          sharePrivacyBtn.classList.toggle('is-active', shareHidePrivacy);
+          sharePrivacyBtn.setAttribute('aria-pressed', String(shareHidePrivacy));
+          if (sharePrivacyPill) sharePrivacyPill.textContent = shareHidePrivacy ? 'Aktif' : 'Nonaktif';
+          syncShareCardPreview();
+        });
+      }
+
+      document.getElementById('cvCopyShareTextBtn').addEventListener('click', function () {
+        const msg = 'Baru cek kesiapan CV di Karir Info untuk target ' + lastReviewedRole + ' — skor ' + lastReviewedScore + '/100! Cek CV kamu di karirinfo.id/cv';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(msg).then(function () {
+            showToast('Teks unggahan sosial media disalin.');
+          }).catch(function () { showToast('Teks siap dibagikan.'); });
+        } else {
+          showToast('Teks siap dibagikan.');
+        }
+      });
+
+      document.getElementById('cvDownloadPngBtn').addEventListener('click', function () {
+        const canvas = document.createElement('canvas');
+        const isStory = shareFormat === 'story';
+        canvas.width = 1080;
+        canvas.height = isStory ? 1920 : 1080;
+        const ctx = canvas.getContext('2d');
+        if (ctx) {
+          const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+          grad.addColorStop(0, '#141414');
+          grad.addColorStop(1, '#7A0000');
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = 'bold 38px sans-serif';
+          ctx.fillText('Karir Info · AI CV Review', 84, 120);
+          ctx.font = 'bold 150px sans-serif';
+          ctx.fillText(String(lastReviewedScore) + '/100', 84, 340);
+          ctx.font = 'bold 34px sans-serif';
+          ctx.fillStyle = '#F3F4F6';
+          ctx.fillText('Target: ' + lastReviewedRole, 84, 420);
+          const link = document.createElement('a');
+          link.download = 'KarirInfo-Skor-CV-' + (isStory ? 'Story' : 'Square') + '.png';
+          link.href = canvas.toDataURL('image/png');
+          link.click();
+        }
+        showToast('Kartu Skor PNG (' + (isStory ? '9:16' : '1:1') + ') berhasil diunduh.');
+      });
+
+      // Upgraded ATS Builder Live Preview & Readiness Checker
+      let builderLang = 'id';
+      let builderExpType = 'Kerja';
+      let builderTpl = 'classic';
+
       const bRole = document.getElementById('cvBuildRole');
+      const bName = document.getElementById('cvBuildName');
+      const bEmail = document.getElementById('cvBuildEmail');
+      const bPhone = document.getElementById('cvBuildPhone');
+      const bCity = document.getElementById('cvBuildCity');
+      const bTitle = document.getElementById('cvBuildTitle');
+      const bCompany = document.getElementById('cvBuildCompany');
       const bExp = document.getElementById('cvBuildExp');
       const bSkills = document.getElementById('cvBuildSkills');
-      if (bRole) bRole.addEventListener('input', () => {
-        document.getElementById('cvPreviewRole').textContent = (bRole.value.trim() || 'Product Designer') + ' · Jakarta, Indonesia';
-      });
-      if (bExp) bExp.addEventListener('input', () => {
-        document.getElementById('cvPreviewExp').textContent = bExp.value.trim() || 'Merancang ulang alur checkout aplikasi UMKM...';
-      });
-      if (bSkills) bSkills.addEventListener('input', () => {
-        document.getElementById('cvPreviewSkills').textContent = bSkills.value.trim() || 'Figma · Design System · User Research';
+      const paperEl = document.getElementById('cvAtsPaper');
+
+      // Restore saved draft if present
+      try {
+        const savedDraft = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null');
+        if (savedDraft) {
+          if (savedDraft.role && bRole) bRole.value = savedDraft.role;
+          if (savedDraft.name && bName) bName.value = savedDraft.name;
+          if (savedDraft.email && bEmail) bEmail.value = savedDraft.email;
+          if (savedDraft.phone && bPhone) bPhone.value = savedDraft.phone;
+          if (savedDraft.city && bCity) bCity.value = savedDraft.city;
+          if (savedDraft.title && bTitle) bTitle.value = savedDraft.title;
+          if (savedDraft.company && bCompany) bCompany.value = savedDraft.company;
+          if (savedDraft.exp && bExp) bExp.value = savedDraft.exp;
+          if (savedDraft.skills && bSkills) bSkills.value = savedDraft.skills;
+        }
+      } catch (e) {}
+
+      function refreshBuilderPreview() {
+        const nameVal = (bName && bName.value.trim()) || (auth.name || 'Kandidat');
+        const emailVal = (bEmail && bEmail.value.trim()) || auth.email;
+        const phoneVal = (bPhone && bPhone.value.trim()) || '0812-3456-7890';
+        const cityVal = (bCity && bCity.value.trim()) || 'Jakarta Selatan';
+        const roleVal = (bRole && bRole.value.trim()) || 'Product Designer';
+        const titleVal = (bTitle && bTitle.value.trim()) || roleVal;
+        const compVal = (bCompany && bCompany.value.trim()) || 'PT Karya Digital Nusantara';
+        const expVal = (bExp && bExp.value.trim()) || 'Merancang ulang alur checkout aplikasi UMKM dan menaikkan konversi 24%.';
+        const skillsVal = (bSkills && bSkills.value.trim()) || 'Figma, Design System, User Research';
+
+        document.getElementById('cvPreviewName').textContent = nameVal;
+        document.getElementById('cvPreviewMeta').textContent = emailVal + ' · ' + phoneVal + ' · ' + cityVal;
+        document.getElementById('cvPreviewRole').textContent = (builderLang === 'en' ? 'Target Role: ' : 'Target: ') + roleVal;
+        document.getElementById('cvPreviewExpHeading').textContent = builderLang === 'en'
+          ? 'EXPERIENCE & PROJECTS (' + builderExpType.toUpperCase() + ')'
+          : 'PENGALAMAN & PROYEK (' + builderExpType.toUpperCase() + ')';
+        document.getElementById('cvPreviewJobLine').textContent = titleVal + ' · ' + compVal;
+        document.getElementById('cvPreviewExp').textContent = expVal;
+        document.getElementById('cvPreviewSkillsHeading').textContent = builderLang === 'en' ? 'CORE SKILLS' : 'KEAHLIAN INTI';
+        document.getElementById('cvPreviewSkills').textContent = skillsVal.split(',').map(function (s) { return s.trim(); }).filter(Boolean).join(' · ');
+
+        // Calculate dynamic readiness score
+        let score = 55;
+        if (nameVal.length > 3) score += 8;
+        if (roleVal.length > 3) score += 8;
+        if (expVal.length > 35) score += 12;
+        if (/\d|%/.test(expVal)) score += 7;
+        if (skillsVal.split(',').length >= 3) score += 6;
+        score = Math.min(98, score);
+
+        const rScore = document.getElementById('cvAtsReadinessScore');
+        const rBadge = document.getElementById('cvAtsReadinessBadge');
+        if (rScore) rScore.textContent = String(score);
+        if (rBadge) rBadge.textContent = score >= 80 ? 'Siap ATS' : 'Lengkapi Detail';
+      }
+
+      [bRole, bName, bEmail, bPhone, bCity, bTitle, bCompany, bExp, bSkills].forEach(function (inp) {
+        if (inp) inp.addEventListener('input', refreshBuilderPreview);
       });
 
-      document.getElementById('cvBuilderForm').addEventListener('submit', (e) => {
+      document.querySelectorAll('.ki-cv-seg-pill[data-cv-lang]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          builderLang = btn.getAttribute('data-cv-lang') || 'id';
+          document.querySelectorAll('.ki-cv-seg-pill[data-cv-lang]').forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+          refreshBuilderPreview();
+        });
+      });
+
+      document.querySelectorAll('.ki-cv-seg-pill[data-exp-type]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          builderExpType = btn.getAttribute('data-exp-type') || 'Kerja';
+          document.querySelectorAll('.ki-cv-seg-pill[data-exp-type]').forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+          refreshBuilderPreview();
+        });
+      });
+
+      document.querySelectorAll('#cvBuildRoleChips .ki-cv-preset').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('#cvBuildRoleChips .ki-cv-preset').forEach(function (b) { b.classList.remove('is-active'); });
+          btn.classList.add('is-active');
+          if (bRole) bRole.value = btn.getAttribute('data-build-role') || '';
+          refreshBuilderPreview();
+        });
+      });
+
+      document.querySelectorAll('.ki-cv-tpl-btn[data-cv-tpl]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          builderTpl = btn.getAttribute('data-cv-tpl') || 'classic';
+          document.querySelectorAll('.ki-cv-tpl-btn').forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+          if (paperEl) {
+            paperEl.classList.remove('is-classic', 'is-freshgrad', 'is-minimal');
+            paperEl.classList.add('is-' + builderTpl);
+          }
+        });
+      });
+
+      document.getElementById('cvSaveDraftBtn').addEventListener('click', function () {
+        try {
+          localStorage.setItem(DRAFT_KEY, JSON.stringify({
+            role: bRole ? bRole.value : '',
+            name: bName ? bName.value : '',
+            email: bEmail ? bEmail.value : '',
+            phone: bPhone ? bPhone.value : '',
+            city: bCity ? bCity.value : '',
+            title: bTitle ? bTitle.value : '',
+            company: bCompany ? bCompany.value : '',
+            exp: bExp ? bExp.value : '',
+            skills: bSkills ? bSkills.value : ''
+          }));
+        } catch (e) {}
+        showToast('Draf CV ATS disimpan lokal (0 poin).');
+      });
+
+      document.getElementById('cvDownloadPdfBtn').addEventListener('click', function () {
+        showToast('Menyiapkan dokumen CV ATS siap cetak PDF (0 poin)...');
+        setTimeout(function () {
+          window.print();
+        }, 250);
+      });
+
+      document.getElementById('cvBuilderForm').addEventListener('submit', function (e) {
         e.preventDefault();
         const current = window.KarirAuth.getAuth();
         if (!current) return;
@@ -730,8 +1577,14 @@
           points: current.points - 35
         });
         renderUserMeta();
-        showToast('Draf CV ATS berhasil disusun (-35 Poin).');
+        if (bExp && !/\d|%/.test(bExp.value)) {
+          bExp.value = bExp.value.trim() + ' (berhasil meningkatkan efisiensi alur kerja tim hingga 28%).';
+        }
+        refreshBuilderPreview();
+        showToast('CV ATS berhasil disempurnakan dengan AI (-35 Poin).');
       });
+
+      refreshBuilderPreview();
     })();
   </script>
 </body>

@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profil &amp; Pengaturan Akun — Karir Info</title>
+  <script>
+    (function () {
+      try {
+        var raw = localStorage.getItem('karirinfo_auth_v1');
+        var parsed = raw ? JSON.parse(raw) : null;
+        if (!parsed || !parsed.email) {
+          window.location.replace('login.html?next=profil.html');
+        }
+      } catch (e) {
+        window.location.replace('login.html?next=profil.html');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="ki-body ki-profil-page">
+
+  <!-- TOP ANNOUNCEMENT BAR -->
+  <div class="ki-topbar" role="region" aria-label="Informasi Profil &amp; Privasi">
+    <div class="container ki-topbar__inner">
+      <div class="ki-topbar__msg">
+        <span class="ki-topbar__tag">PENGATURAN AKUN</span>
+        <span>Kontrol penuh atas nama tampilan, preferensi lowongan, keamanan kata sandi, dan data CV lokal.</span>
+      </div>
+      <div class="ki-topbar__right">
+        <span class="ki-topbar__meta">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="10" rx="2" stroke="currentColor" stroke-width="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4" stroke="currentColor" stroke-width="2"/>
+          </svg>
+          <span>Hapus data 1-klik kapan saja</span>
+        </span>
+        <a href="poin.html" class="ki-topbar__cta">
+          <span>Buka Dompet Poin</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- EDITORIAL BOTTOM-RAIL CRIMSON HEADER -->
+  <header class="dl-nav" id="landingNav">
+    <div class="container dl-nav__inner">
+      <div class="dl-nav__left">
+        <a href="index.html" class="dl-brand">
+          <span class="dl-brand__mark" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
+              <path d="M5 17L15 7M15 7H8.5M15 7v6.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="18.5" cy="17.5" r="2.2" fill="currentColor"/>
+            </svg>
+          </span>
+          <span class="dl-brand__name">Karir Info</span>
+        </a>
+
+        <span class="dl-nav__sep" aria-hidden="true"></span>
+
+        <nav class="dl-links" aria-label="Navigasi Utama">
+          <a href="index.html#loker-terbaru" class="dl-link">Loker</a>
+          <a href="cv.html" class="dl-link">
+            <span>Cek CV</span>
+            <sup class="dl-link__sup">AI</sup>
+          </a>
+          <a href="tracker.html" class="dl-link">Tracker</a>
+          <a href="panduan.html" class="dl-link">Panduan</a>
+          <a href="harga.html" class="dl-link">Harga</a>
+        </nav>
+      </div>
+
+      <div class="dl-nav__right">
+        <a href="index.html?saved=1#loker-terbaru" class="dl-nav-saved" title="Lihat lowongan tersimpan">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          </svg>
+          <span>Tersimpan</span>
+          <span class="dl-nav-saved__count tnum" id="dlHeaderSavedCount">0</span>
+        </a>
+
+        <span class="dl-nav__sep dl-nav__sep--right" aria-hidden="true"></span>
+
+        <a href="login.html" class="dl-nav-cta">
+          <span>Mulai Sekarang</span>
+          <span class="dl-nav-cta__icon" aria-hidden="true">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
+              <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </a>
+
+        <button type="button" class="dl-mobile-toggle" id="mobileMenuToggle" aria-expanded="false" aria-controls="mobileMenuDrawer" aria-label="Buka Menu Navigasi">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div class="nav-mobile-drawer" id="mobileMenuDrawer" hidden>
+      <div class="container nav-mobile-drawer__inner">
+        <div class="mobile-group">
+          <div class="mobile-group__label">Cari Lowongan</div>
+          <a href="index.html#loker-terbaru" class="mobile-link" data-close-mobile>Semua Loker Aktif (16.912+)</a>
+        </div>
+        <div class="mobile-group">
+          <div class="mobile-group__label">Persiapan Karier</div>
+          <a href="cv.html" class="mobile-link" data-close-mobile>Cek CV AI</a>
+          <a href="tracker.html" class="mobile-link" data-close-mobile>Pelacak Lamaran (Tracker)</a>
+          <a href="poin.html" class="mobile-link" data-close-mobile>Dompet Poin &amp; Check-In</a>
+          <a href="profil.html" class="mobile-link" data-close-mobile>Profil &amp; Pengaturan</a>
+          <a href="panduan.html" class="mobile-link" data-close-mobile>Panduan Wawancara HRD</a>
+          <a href="harga.html" class="mobile-link" data-close-mobile>Harga &amp; Poin</a>
+        </div>
+        <div class="mobile-cta-row">
+          <a href="login.html" class="btn btn-lime" style="flex:1;justify-content:center;">Mulai Sekarang dengan Google</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- PROFIL & PENGATURAN AKUN WORKSPACE -->
+  <main class="ki-prof-page">
+    <div class="container">
+      <!-- Top Profile Header Bar -->
+      <div class="ki-prof-head">
+        <div class="ki-prof-head__left">
+          <span class="ki-prof-avatar" id="profAvatar">KI</span>
+          <div>
+            <div class="ki-prof-head__title-row">
+              <h1 id="profNameTitle">Nadia Kusuma</h1>
+              <span class="ki-prof-verified">Email Terverifikasi</span>
+            </div>
+            <p class="ki-prof-head__meta" id="profEmailMeta">nadia.kusuma@gmail.com &middot; Bergabung Desember 2026</p>
+          </div>
+        </div>
+
+        <div class="ki-prof-head__actions">
+          <a href="cv.html" class="ki-cv-err__btn-outline">AI CV Review</a>
+          <a href="index.html#loker-terbaru" class="ki-detail-apply">
+            <span>Jelajahi Lowongan</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- 2-Column Profile Layout -->
+      <div class="ki-prof-grid">
+        <!-- Left Navigation Rail & Summary Cards -->
+        <aside class="ki-prof-rail" aria-label="Navigasi Pengaturan Akun">
+          <nav class="ki-prof-nav" role="tablist" aria-label="Menu Profil">
+            <button type="button" class="ki-prof-nav-btn is-active" data-prof-tab="account" role="tab" aria-selected="true">
+              <strong>Profil &amp; Akun</strong>
+              <span>Nama tampilan dan email masuk</span>
+            </button>
+            <button type="button" class="ki-prof-nav-btn" data-prof-tab="prefs" role="tab" aria-selected="false">
+              <strong>Preferensi Lowongan</strong>
+              <span>Posisi, tipe kerja, kota, gaji, dan bidang</span>
+            </button>
+            <button type="button" class="ki-prof-nav-btn" data-prof-tab="security" role="tab" aria-selected="false">
+              <strong>Keamanan &amp; Kata Sandi</strong>
+              <span>Ubah kata sandi dan kelola sesi</span>
+            </button>
+            <button type="button" class="ki-prof-nav-btn" data-prof-tab="privacy" role="tab" aria-selected="false">
+              <strong>Privasi &amp; Data CV</strong>
+              <span>Arsip CV tersimpan dan kontrol hapus</span>
+            </button>
+          </nav>
+
+          <section class="ki-prof-side-card">
+            <div class="ki-prof-side-card__top">
+              <strong>Status CV Aktif</strong>
+              <span class="ki-prof-side-pill" id="profCvStatusBadge">Belum Ada</span>
+            </div>
+            <p id="profCvStatusDesc">Unggah file CV PDF untuk membuka skor kesiapan kerja dan kecocokan otomatis.</p>
+            <a href="cv.html#cek-cv" class="ki-prof-side-cta">Unggah CV Sekarang</a>
+          </section>
+
+          <section class="ki-prof-side-card">
+            <div class="ki-prof-side-card__top">
+              <strong>Dompet Poin AI</strong>
+              <span class="ki-prof-side-pill ki-prof-side-pill--red tnum" id="profPointsBadge">30 Poin</span>
+            </div>
+            <p>AI CV Review (25) &middot; AI CV Builder (35) &middot; AI Search (3) &middot; Saran Taktis (2)</p>
+            <a href="poin.html" class="ki-prof-side-cta">Klaim Misi Gratis &amp; Top Up &rarr;</a>
+          </section>
+        </aside>
+
+        <!-- Right Content Panels -->
+        <div class="ki-prof-content">
+          <!-- TAB 1: PROFIL & AKUN -->
+          <div class="ki-prof-panel" data-prof-panel="account">
+            <form class="ki-prof-card" id="profNameForm">
+              <h2>Informasi Profil</h2>
+              <p>Atur nama tampilan yang muncul di bilah navigasi dan draf surat lamaranmu.</p>
+              <div class="ki-cv-field">
+                <label for="profNameInput">Nama Lengkap</label>
+                <input type="text" id="profNameInput" class="ki-cv-input" required />
+              </div>
+              <button type="submit" class="ki-cv-err__btn-primary">Simpan Profil</button>
+            </form>
+
+            <form class="ki-prof-card" id="profEmailForm">
+              <div class="ki-prof-card__head">
+                <div>
+                  <h2>Alamat Email Akun</h2>
+                  <p>Digunakan untuk masuk, notifikasi verifikasi, dan pemulihan kata sandi.</p>
+                </div>
+                <span class="ki-prof-verified">Terverifikasi</span>
+              </div>
+
+              <div class="ki-prof-email-box">
+                <small>Email Aktif</small>
+                <strong id="profActiveEmailBox">nadia.kusuma@gmail.com</strong>
+              </div>
+
+              <div class="ki-cv-field">
+                <label for="profNewEmail">Alamat Email Baru</label>
+                <input type="email" id="profNewEmail" class="ki-cv-input" placeholder="nama.baru@email.com" required />
+              </div>
+
+              <button type="submit" class="ki-cv-err__btn-outline">Kirim Konfirmasi Ganti Email</button>
+            </form>
+          </div>
+
+          <!-- TAB 2: PREFERENSI LOWONGAN -->
+          <div class="ki-prof-panel" data-prof-panel="prefs" hidden>
+            <form class="ki-prof-card" id="profPrefsForm">
+              <h2>Preferensi Lowongan Kerja</h2>
+              <p>Sesuaikan filter bawaan agar rekomendasi lowongan dari 9 portal lebih tepat sasaran.</p>
+
+              <div class="ki-cv-two-col">
+                <div class="ki-cv-field">
+                  <label for="profPrefRole">Posisi Target</label>
+                  <input type="text" id="profPrefRole" class="ki-cv-input" placeholder="Misal: UI/UX Designer" />
+                </div>
+                <div class="ki-cv-field">
+                  <label for="profPrefCat">Bidang Pekerjaan</label>
+                  <select id="profPrefCat" class="ki-cv-input">
+                    <option value="all">Semua Bidang</option>
+                    <option value="design">UI/UX &amp; Desain</option>
+                    <option value="tech">Tech &amp; IT</option>
+                    <option value="data">Data &amp; Analytics</option>
+                    <option value="marketing">Digital Marketing</option>
+                    <option value="finance">Finance</option>
+                    <option value="ops">Admin &amp; Ops</option>
+                    <option value="sales">Business &amp; Sales</option>
+                  </select>
+                </div>
+                <div class="ki-cv-field">
+                  <label for="profPrefCity">Kota Prioritas</label>
+                  <select id="profPrefCity" class="ki-cv-input">
+                    <option value="Jakarta">Jakarta</option>
+                    <option value="Tangerang">Tangerang</option>
+                    <option value="Bandung">Bandung</option>
+                    <option value="Surabaya">Surabaya</option>
+                    <option value="Medan">Medan</option>
+                    <option value="Remote">Full Remote</option>
+                  </select>
+                </div>
+                <div class="ki-cv-field">
+                  <label for="profPrefMode">Sistem Kerja</label>
+                  <select id="profPrefMode" class="ki-cv-input">
+                    <option value="all">Semua Sistem</option>
+                    <option value="Hybrid">Hybrid</option>
+                    <option value="Remote">Remote</option>
+                    <option value="On-site">On-site</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="ki-cv-field">
+                <label for="profPrefSalary">Ekspektasi Gaji Minimal</label>
+                <input type="text" id="profPrefSalary" class="ki-cv-input" placeholder="Contoh: Rp 7.000.000 / bulan" />
+              </div>
+
+              <button type="submit" class="ki-cv-err__btn-primary">Simpan Preferensi Lowongan</button>
+            </form>
+          </div>
+
+          <!-- TAB 3: KEAMANAN & KATA SANDI -->
+          <div class="ki-prof-panel" data-prof-panel="security" hidden>
+            <form class="ki-prof-card" id="profPassForm">
+              <h2>Ubah Kata Sandi</h2>
+              <p>Jika akun dibuat dengan Google, kamu tetap bisa login 1-klik tanpa mengatur sandi.</p>
+
+              <div class="ki-cv-field">
+                <label for="profOldPass">Kata Sandi Saat Ini</label>
+                <input type="password" id="profOldPass" class="ki-cv-input" placeholder="Masukkan sandi saat ini" required />
+              </div>
+
+              <div class="ki-cv-two-col">
+                <div class="ki-cv-field">
+                  <label for="profNewPass">Kata Sandi Baru</label>
+                  <input type="password" id="profNewPass" class="ki-cv-input" placeholder="Minimal 8 karakter" required />
+                </div>
+                <div class="ki-cv-field">
+                  <label for="profConfPass">Konfirmasi Sandi Baru</label>
+                  <input type="password" id="profConfPass" class="ki-cv-input" placeholder="Ulangi sandi baru" required />
+                </div>
+              </div>
+
+              <button type="submit" class="ki-cv-err__btn-primary">Perbarui Kata Sandi</button>
+            </form>
+
+            <section class="ki-prof-card">
+              <h2>Sesi Aktif Saat Ini</h2>
+              <p>Perangkat yang sedang terhubung dengan akun Karir Info milikmu.</p>
+              <div class="ki-prof-session-row">
+                <div>
+                  <strong>Browser Saat Ini (Windows)</strong>
+                  <span>Aktif sekarang &middot; Indonesia</span>
+                </div>
+                <button type="button" class="ki-cv-err__btn-outline" id="profLogoutBtn">Keluar dari Akun</button>
+              </div>
+            </section>
+          </div>
+
+          <!-- TAB 4: PRIVASI & DATA CV -->
+          <div class="ki-prof-panel" data-prof-panel="privacy" hidden>
+            <section class="ki-prof-card">
+              <h2>Kontrol Privasi &amp; Data Lokal</h2>
+              <p>Seluruh draf CV ATS, daftar lowongan tersimpan, dan catatan Tracker dapat kamu bersihkan kapan saja dalam 1 klik.</p>
+
+              <div class="ki-prof-danger-list">
+                <div class="ki-prof-danger-row">
+                  <div>
+                    <strong>Hapus Draf &amp; Data CV Lokal</strong>
+                    <span>Menghapus seluruh draf CV ATS yang tersimpan di browser ini.</span>
+                  </div>
+                  <button type="button" class="ki-cv-err__btn-outline" id="profClearCvBtn">Hapus Data CV</button>
+                </div>
+
+                <div class="ki-prof-danger-row">
+                  <div>
+                    <strong>Reset Lowongan Tersimpan &amp; Tracker</strong>
+                    <span>Mengosongkan daftar lowongan tersimpan serta catatan papan Kanban.</span>
+                  </div>
+                  <button type="button" class="ki-cv-err__btn-outline" id="profClearTrackerBtn">Reset Tracker</button>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="ki-toast" id="profToast" role="status" aria-live="polite" hidden></div>
+
+  <!-- ARCHITECTURAL CRIMSON BOOKEND FOOTER -->
+  <footer class="ki-footer ki-footer--crimson">
+    <div class="ki-footer__wrap">
+      <div class="ki-footer__surface">
+        <div class="ki-footer__notch">
+          <svg class="ki-footer__notch-svg" viewBox="0 0 236 44" fill="none" aria-hidden="true">
+            <path d="M0 0H236C206 0 198 44 168 44H68C38 44 30 0 0 0Z" fill="#F3F4F6"/>
+          </svg>
+          <button type="button" class="ki-footer__top-btn" id="dlFooterTopBtn" aria-label="Kembali ke atas">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 19V5M6 11l6-6 6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Ke Atas</span>
+          </button>
+        </div>
+
+        <svg class="ki-footer__backdrop" viewBox="0 0 1440 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g stroke="rgba(255, 255, 255, 0.09)" stroke-width="1" fill="none">
+            <line x1="-80" y1="460" x2="380" y2="0" />
+            <line x1="200" y1="460" x2="660" y2="0" />
+            <line x1="480" y1="460" x2="940" y2="0" />
+            <line x1="760" y1="460" x2="1220" y2="0" />
+            <line x1="1040" y1="460" x2="1500" y2="0" />
+            <circle cx="140" cy="350" r="120" />
+            <circle cx="140" cy="350" r="200" />
+            <circle cx="140" cy="350" r="290" />
+            <circle cx="1290" cy="120" r="130" />
+            <circle cx="1290" cy="120" r="210" />
+            <circle cx="1290" cy="120" r="300" />
+          </g>
+          <path d="M0 0L420 0L240 240L0 330Z" fill="rgba(255, 255, 255, 0.045)" />
+          <path d="M920 0L1440 0L1440 310L1140 460L760 460Z" fill="rgba(255, 255, 255, 0.05)" />
+          <path d="M0 300C260 250 520 360 820 460L0 460Z" fill="rgba(20, 20, 20, 0.14)" />
+        </svg>
+
+        <div class="container ki-footer__inner">
+          <div class="ki-footer__top">
+            <div class="ki-footer__brand-wrap">
+              <a href="index.html" class="ki-footer__brand-link">
+                <span class="ki-footer__mark" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
+                    <path d="M5 17L15 7M15 7H8.5M15 7v6.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="18.5" cy="17.5" r="2.2" fill="currentColor"/>
+                  </svg>
+                </span>
+                <span>Karir Info</span>
+              </a>
+              <p class="ki-footer__tagline">Portal agregator lowongan kerja resmi dari 9 sumber terverifikasi di Indonesia.</p>
+            </div>
+
+            <div class="ki-footer__social">
+              <a href="index.html#loker-terbaru" aria-label="Instagram Karir Info">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/></svg>
+              </a>
+              <a href="index.html#loker-terbaru" aria-label="LinkedIn Karir Info">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" stroke="currentColor" stroke-width="2"/><rect x="2" y="9" width="4" height="12" stroke="currentColor" stroke-width="2"/><circle cx="4" cy="4" r="2" stroke="currentColor" stroke-width="2"/></svg>
+              </a>
+              <a href="mailto:halo@karirinfo.id" aria-label="Email Karir Info">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="2"/><path d="M3 7l9 6 9-6" stroke="currentColor" stroke-width="2"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="ki-footer__grid">
+            <div class="ki-footer__col">
+              <h5>Loker</h5>
+              <a href="index.html#loker-terbaru">Semua Pekerjaan</a>
+              <a href="index.html#loker-terbaru">Loker Fresh Graduate</a>
+              <a href="index.html#loker-terbaru">Program Magang</a>
+              <a href="index.html#loker-terbaru">Perusahaan Hiring</a>
+            </div>
+
+            <div class="ki-footer__col">
+              <h5>Fitur Karier</h5>
+              <a href="cv.html#cek-cv">Cek Kesiapan CV AI</a>
+              <a href="cv.html#buat-cv">Buat CV Siap HRD (0 Poin)</a>
+              <a href="tracker.html">Pelacak Lamaran (Tracker)</a>
+              <a href="panduan.html">Panduan Wawancara HRD</a>
+            </div>
+
+            <div class="ki-footer__col">
+              <h5>Akun &amp; Bantuan</h5>
+              <a href="profil.html">Profil &amp; Pengaturan</a>
+              <a href="poin.html">Dompet Poin &amp; Check-In</a>
+              <a href="status.html">Status 9 Portal</a>
+              <a href="masukan.html">Beri Masukan</a>
+              <a href="harga.html#faq">Tanya Jawab (FAQ)</a>
+            </div>
+
+            <div class="ki-footer__panel">
+              <span class="ki-footer__status">
+                <span class="ki-live-dot" aria-hidden="true"></span>
+                <span>9 Portal Resmi Aktif</span>
+              </span>
+              <p>Akses katalog lowongan resmi &amp; pantau seluruh progres lamaranmu dalam satu workspace rapi.</p>
+              <a href="tracker.html" class="ki-footer__cta">
+                <span>Buka Papan Tracker</span>
+                <span class="ki-footer__cta-arrow" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
+                    <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </a>
+            </div>
+          </div>
+
+          <div class="ki-footer__watermark" aria-hidden="true">KARIR INFO</div>
+
+          <div class="ki-footer__bottom">
+            <span>&copy; 2026 Karir Info. Seluruh hak cipta dilindungi.</span>
+            <div class="ki-footer__legal">
+              <a href="harga.html#faq">Syarat &amp; Ketentuan</a>
+              <a href="harga.html#faq">Kebijakan Privasi</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="nav.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var PREFS_KEY = 'karirinfo_prefs_v1';
+      var auth = window.KarirAuth ? window.KarirAuth.getAuth() : null;
+      if (!auth) {
+        window.location.replace('login.html?next=profil.html');
+        return;
+      }
+
+      var toastEl = document.getElementById('profToast');
+      var toastTimer = null;
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toastEl.hidden = true; }, 2600);
+      }
+
+      function renderProfileMeta() {
+        var cur = window.KarirAuth.getAuth();
+        if (!cur) return;
+        var avatarEl = document.getElementById('profAvatar');
+        var nameTitleEl = document.getElementById('profNameTitle');
+        var emailMetaEl = document.getElementById('profEmailMeta');
+        var nameInput = document.getElementById('profNameInput');
+        var emailBox = document.getElementById('profActiveEmailBox');
+        var pointsBadge = document.getElementById('profPointsBadge');
+        var cvBadge = document.getElementById('profCvStatusBadge');
+        var cvDesc = document.getElementById('profCvStatusDesc');
+
+        if (avatarEl) avatarEl.textContent = cur.initials || 'KI';
+        if (nameTitleEl) nameTitleEl.textContent = cur.name;
+        if (emailMetaEl) emailMetaEl.textContent = cur.email + ' · Bergabung Desember 2026';
+        if (nameInput) nameInput.value = cur.name;
+        if (emailBox) emailBox.textContent = cur.email;
+        if (pointsBadge) pointsBadge.textContent = cur.points + ' Poin';
+
+        try {
+          var hasDraft = Boolean(localStorage.getItem('karirinfo_cv_draft_v1'));
+          if (cvBadge) {
+            cvBadge.textContent = hasDraft ? 'Draf Tersimpan' : 'Belum Ada';
+            cvBadge.classList.toggle('is-ready', hasDraft);
+          }
+          if (cvDesc && hasDraft) {
+            cvDesc.textContent = 'Draf CV ATS kamu tersimpan rapi. Buka AI CV Review untuk mengecek skor 4 pilar HRD.';
+          }
+        } catch (e) {}
+      }
+
+      // Sidebar 4-Tab Switcher
+      var navBtns = document.querySelectorAll('.ki-prof-nav-btn[data-prof-tab]');
+      var panels = document.querySelectorAll('.ki-prof-panel[data-prof-panel]');
+      navBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var target = btn.getAttribute('data-prof-tab');
+          navBtns.forEach(function (b) {
+            var active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-selected', String(active));
+          });
+          panels.forEach(function (p) {
+            p.hidden = p.getAttribute('data-prof-panel') !== target;
+          });
+        });
+      });
+
+      // Save Name
+      document.getElementById('profNameForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var nextName = (document.getElementById('profNameInput').value || '').trim();
+        if (!nextName) {
+          showToast('Nama lengkap tidak boleh kosong.');
+          return;
+        }
+        var cur = window.KarirAuth.getAuth();
+        window.KarirAuth.setAuth({ name: nextName, email: cur.email, points: cur.points });
+        renderProfileMeta();
+        showToast('Nama profil berhasil diperbarui.');
+      });
+
+      // Confirm Email Change
+      document.getElementById('profEmailForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var nextEmail = (document.getElementById('profNewEmail').value || '').trim();
+        if (!nextEmail || nextEmail.indexOf('@') === -1) {
+          showToast('Masukkan alamat email baru yang valid.');
+          return;
+        }
+        var cur = window.KarirAuth.getAuth();
+        window.KarirAuth.setAuth({ name: cur.name, email: nextEmail, points: cur.points });
+        document.getElementById('profNewEmail').value = '';
+        renderProfileMeta();
+        showToast('Email akun diperbarui menjadi ' + nextEmail + '.');
+      });
+
+      // Load & Save Job Preferences
+      try {
+        var savedPrefs = JSON.parse(localStorage.getItem(PREFS_KEY) || 'null');
+        if (savedPrefs) {
+          if (savedPrefs.role) document.getElementById('profPrefRole').value = savedPrefs.role;
+          if (savedPrefs.cat) document.getElementById('profPrefCat').value = savedPrefs.cat;
+          if (savedPrefs.city) document.getElementById('profPrefCity').value = savedPrefs.city;
+          if (savedPrefs.mode) document.getElementById('profPrefMode').value = savedPrefs.mode;
+          if (savedPrefs.salary) document.getElementById('profPrefSalary').value = savedPrefs.salary;
+        }
+      } catch (e) {}
+
+      document.getElementById('profPrefsForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        try {
+          localStorage.setItem(PREFS_KEY, JSON.stringify({
+            role: document.getElementById('profPrefRole').value.trim(),
+            cat: document.getElementById('profPrefCat').value,
+            city: document.getElementById('profPrefCity').value,
+            mode: document.getElementById('profPrefMode').value,
+            salary: document.getElementById('profPrefSalary').value.trim()
+          }));
+        } catch (err) {}
+        showToast('Preferensi lowongan kerja berhasil disimpan.');
+      });
+
+      // Password form
+      document.getElementById('profPassForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var p1 = document.getElementById('profNewPass').value || '';
+        var p2 = document.getElementById('profConfPass').value || '';
+        if (p1.length < 8) {
+          showToast('Kata sandi baru minimal 8 karakter.');
+          return;
+        }
+        if (p1 !== p2) {
+          showToast('Konfirmasi kata sandi baru tidak cocok.');
+          return;
+        }
+        document.getElementById('profPassForm').reset();
+        showToast('Kata sandi akun berhasil diperbarui.');
+      });
+
+      // Logout button
+      document.getElementById('profLogoutBtn').addEventListener('click', function () {
+        if (window.KarirAuth) window.KarirAuth.clearAuth();
+        window.location.href = 'index.html';
+      });
+
+      // Privacy 1-click delete buttons
+      document.getElementById('profClearCvBtn').addEventListener('click', function () {
+        try { localStorage.removeItem('karirinfo_cv_draft_v1'); } catch (e) {}
+        renderProfileMeta();
+        showToast('Seluruh draf data CV lokal berhasil dihapus.');
+      });
+
+      document.getElementById('profClearTrackerBtn').addEventListener('click', function () {
+        try {
+          localStorage.removeItem('karirinfo_tracker_v1');
+          localStorage.removeItem('karirinfo_saved_ids_v1');
+          localStorage.setItem('karirinfo_tracker_seeded_v1', '1');
+        } catch (e) {}
+        var hSaved = document.getElementById('dlHeaderSavedCount');
+        if (hSaved) hSaved.textContent = '0';
+        showToast('Data lowongan tersimpan & Tracker berhasil direset.');
+      });
+
+      renderProfileMeta();
+    })();
+  </script>
+</body>
+</html>

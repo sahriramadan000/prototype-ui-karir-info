@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Executive Control Center Admin — Karir Info</title>
+  <script>
+    (function () {
+      try {
+        var raw = localStorage.getItem('karirinfo_auth_v1');
+        var parsed = raw ? JSON.parse(raw) : null;
+        if (!parsed || !parsed.email) {
+          window.location.replace('login.html?next=admin.html');
+        }
+      } catch (e) {
+        window.location.replace('login.html?next=admin.html');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="ki-body ki-admin-page">
+
+  <!-- TOP ANNOUNCEMENT BAR -->
+  <div class="ki-topbar" role="region" aria-label="Status Sistem Operasional">
+    <div class="container ki-topbar__inner">
+      <div class="ki-topbar__msg">
+        <span class="ki-topbar__tag">CONTROL CENTER</span>
+        <span>Pemantauan metrik produk, moderasi misi poin, kualitas AI CV Review &amp; sinkronisasi 9 portal sumber.</span>
+      </div>
+      <div class="ki-topbar__right">
+        <span class="ki-topbar__meta">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
+            <path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>9/9 Scraper Sehat</span>
+        </span>
+        <a href="status.html" class="ki-topbar__cta">
+          <span>Status Publik</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- EDITORIAL BOTTOM-RAIL CRIMSON HEADER -->
+  <header class="dl-nav" id="landingNav">
+    <div class="container dl-nav__inner">
+      <div class="dl-nav__left">
+        <a href="index.html" class="dl-brand">
+          <span class="dl-brand__mark" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
+              <path d="M5 17L15 7M15 7H8.5M15 7v6.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="18.5" cy="17.5" r="2.2" fill="currentColor"/>
+            </svg>
+          </span>
+          <span class="dl-brand__name">Karir Info</span>
+        </a>
+
+        <span class="dl-nav__sep" aria-hidden="true"></span>
+
+        <nav class="dl-links" aria-label="Navigasi Utama">
+          <a href="index.html#loker-terbaru" class="dl-link">Loker</a>
+          <a href="cv.html" class="dl-link">
+            <span>Cek CV</span>
+            <sup class="dl-link__sup">AI</sup>
+          </a>
+          <a href="tracker.html" class="dl-link">Tracker</a>
+          <a href="panduan.html" class="dl-link">Panduan</a>
+          <a href="harga.html" class="dl-link">Harga</a>
+        </nav>
+      </div>
+
+      <div class="dl-nav__right">
+        <a href="index.html?saved=1#loker-terbaru" class="dl-nav-saved" title="Lihat lowongan tersimpan">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          </svg>
+          <span>Tersimpan</span>
+          <span class="dl-nav-saved__count tnum" id="dlHeaderSavedCount">0</span>
+        </a>
+
+        <span class="dl-nav__sep dl-nav__sep--right" aria-hidden="true"></span>
+
+        <a href="login.html" class="dl-nav-cta">
+          <span>Mulai Sekarang</span>
+          <span class="dl-nav-cta__icon" aria-hidden="true">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
+              <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </a>
+
+        <button type="button" class="dl-mobile-toggle" id="mobileMenuToggle" aria-expanded="false" aria-controls="mobileMenuDrawer" aria-label="Buka Menu Navigasi">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div class="nav-mobile-drawer" id="mobileMenuDrawer" hidden>
+      <div class="container nav-mobile-drawer__inner">
+        <div class="mobile-group">
+          <div class="mobile-group__label">Cari Lowongan</div>
+          <a href="index.html#loker-terbaru" class="mobile-link" data-close-mobile>Semua Loker Aktif (16.912+)</a>
+        </div>
+        <div class="mobile-group">
+          <div class="mobile-group__label">Persiapan Karier</div>
+          <a href="cv.html" class="mobile-link" data-close-mobile>Cek CV AI</a>
+          <a href="tracker.html" class="mobile-link" data-close-mobile>Pelacak Lamaran (Tracker)</a>
+          <a href="admin.html" class="mobile-link" data-close-mobile>Admin Control Center</a>
+          <a href="panduan.html" class="mobile-link" data-close-mobile>Panduan Wawancara HRD</a>
+          <a href="harga.html" class="mobile-link" data-close-mobile>Harga &amp; Poin</a>
+        </div>
+        <div class="mobile-cta-row">
+          <a href="login.html" class="btn btn-lime" style="flex:1;justify-content:center;">Mulai Sekarang dengan Google</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- EXECUTIVE CONTROL CENTER WORKSPACE -->
+  <main class="ki-adm-page">
+    <div class="container">
+      <!-- Top Header & Period Switcher -->
+      <div class="ki-adm-head">
+        <div>
+          <span class="ki-board-eyebrow">EXECUTIVE CONTROL CENTER</span>
+          <h1 class="ki-adm-title">Dashboard Analitik &amp; Operasional Karir Info</h1>
+          <p class="ki-adm-sub">Pantau pertumbuhan pengguna, kesehatan katalog lowongan, funnel AI &amp; CV, ekonomi poin, dan sinkronisasi 9 portal.</p>
+        </div>
+
+        <div class="ki-adm-controls">
+          <div class="ki-cv-seg-pills" role="group" aria-label="Rentang waktu analitik">
+            <button type="button" class="ki-cv-seg-pill" data-adm-range="7">7 Hari</button>
+            <button type="button" class="ki-cv-seg-pill is-active" data-adm-range="30">30 Hari</button>
+          </div>
+          <button type="button" class="ki-cv-err__btn-outline" id="admRefreshBtn">
+            <span>Muat Ulang</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 8 Navigation Tabs -->
+      <nav class="ki-adm-tabs" role="tablist" aria-label="Menu Dashboard Admin">
+        <button type="button" class="ki-adm-tab is-active" data-adm-tab="overview" role="tab" aria-selected="true">Overview</button>
+        <button type="button" class="ki-adm-tab" data-adm-tab="jobs" role="tab" aria-selected="false">Kelola Loker</button>
+        <button type="button" class="ki-adm-tab" data-adm-tab="users" role="tab" aria-selected="false">Pengguna</button>
+        <button type="button" class="ki-adm-tab" data-adm-tab="orders" role="tab" aria-selected="false">Poin &amp; Order</button>
+        <button type="button" class="ki-adm-tab" data-adm-tab="scraper" role="tab" aria-selected="false">Scraper</button>
+        <button type="button" class="ki-adm-tab" data-adm-tab="ai" role="tab" aria-selected="false">AI &amp; Kuota</button>
+        <button type="button" class="ki-adm-tab" data-adm-tab="feedback" role="tab" aria-selected="false">Masukan</button>
+        <button type="button" class="ki-adm-tab" data-adm-tab="audit" role="tab" aria-selected="false">Audit Log</button>
+      </nav>
+
+      <!-- TAB 1: OVERVIEW -->
+      <section class="ki-adm-panel" data-adm-panel="overview">
+        <!-- 3 Operational Alerts -->
+        <div class="ki-adm-alerts" id="admAlertsRow">
+          <article class="ki-adm-alert ki-adm-alert--amber" data-alert-id="a1">
+            <strong>1 Bukti Misi Menunggu Review</strong>
+            <p>Pengguna menunggu verifikasi bukti misi profil &amp; CV (+15 poin).</p>
+            <div class="ki-adm-alert__actions">
+              <button type="button" class="ki-adm-alert__btn" data-jump-tab="orders">Review Misi &rarr;</button>
+              <button type="button" class="ki-adm-alert__ack" data-ack-alert="a1">Ack</button>
+            </div>
+          </article>
+
+          <article class="ki-adm-alert ki-adm-alert--rose" data-alert-id="a2">
+            <strong>1 Sinkronisasi Scraper Perlu Cek (24j)</strong>
+            <p>Cek log eksekusi portal untuk menjaga suplai lowongan tetap segar.</p>
+            <div class="ki-adm-alert__actions">
+              <button type="button" class="ki-adm-alert__btn" data-jump-tab="scraper">Lihat Scraper &rarr;</button>
+              <button type="button" class="ki-adm-alert__ack" data-ack-alert="a2">Ack</button>
+            </div>
+          </article>
+
+          <article class="ki-adm-alert ki-adm-alert--info" data-alert-id="a3">
+            <strong>1 Akun Belum Verifikasi Email</strong>
+            <p>Pantau pengguna baru yang tertahan di gerbang verifikasi email.</p>
+            <div class="ki-adm-alert__actions">
+              <button type="button" class="ki-adm-alert__btn" data-jump-tab="users">Lihat Pengguna &rarr;</button>
+              <button type="button" class="ki-adm-alert__ack" data-ack-alert="a3">Ack</button>
+            </div>
+          </article>
+        </div>
+
+        <!-- 6 Executive KPIs -->
+        <div class="ki-adm-kpis">
+          <article class="ki-adm-kpi">
+            <span>Total Pengguna</span>
+            <strong class="tnum" id="admKpiUsers">1.248</strong>
+            <small id="admKpiUsersSub">87,5% terverifikasi &middot; +84 (30h)</small>
+          </article>
+          <article class="ki-adm-kpi">
+            <span>Lowongan Aktif</span>
+            <strong class="tnum">16.912</strong>
+            <small>100% terindeks &middot; 9 portal</small>
+          </article>
+          <article class="ki-adm-kpi">
+            <span>Pendapatan Top-Up</span>
+            <strong class="tnum" id="admKpiRev">Rp 4.820.000</strong>
+            <small id="admKpiRevSub">164 order lunas Midtrans</small>
+          </article>
+          <article class="ki-adm-kpi">
+            <span>Poin Beredar</span>
+            <strong class="tnum" id="admKpiPts">18.450</strong>
+            <small id="admKpiPtsSub">Diperoleh 29.100 &middot; Terpakai 10.650</small>
+          </article>
+          <article class="ki-adm-kpi">
+            <span>Aktivitas AI (24j)</span>
+            <strong class="tnum" id="admKpiAi">342</strong>
+            <small>99,4% sukses &middot; refund otomatis</small>
+          </article>
+          <article class="ki-adm-kpi">
+            <span>Pipeline &amp; CV</span>
+            <strong class="tnum" id="admKpiPipe">894</strong>
+            <small>612 CV direview &middot; 1.480 draf surat</small>
+          </article>
+        </div>
+
+        <!-- Daily Trend Chart + Product Adoption Funnel -->
+        <div class="ki-adm-analytics">
+          <article class="ki-adm-chart-card">
+            <div class="ki-adm-chart-card__head">
+              <div>
+                <h2 id="admChartTitle">Tren Harian (30 Hari Terakhir)</h2>
+                <p id="admChartSub">Ringkasan pemakaian AI CV Review &amp; Tracker lamaran per periode.</p>
+              </div>
+              <div class="ki-cv-seg-pills" role="group" aria-label="Metrik grafik tren">
+                <button type="button" class="ki-cv-seg-pill is-active" data-chart-metric="ai">AI &amp; Tracker</button>
+                <button type="button" class="ki-cv-seg-pill" data-chart-metric="users">User &amp; CV</button>
+                <button type="button" class="ki-cv-seg-pill" data-chart-metric="rev">Pendapatan</button>
+              </div>
+            </div>
+
+            <div class="ki-adm-svg-wrap">
+              <svg id="admTrendSvg" viewBox="0 0 640 190" preserveAspectRatio="none" aria-label="Grafik tren harian">
+                <line x1="20" y1="35" x2="620" y2="35" stroke="#EEF0F3" stroke-width="1" />
+                <line x1="20" y1="85" x2="620" y2="85" stroke="#EEF0F3" stroke-width="1" />
+                <line x1="20" y1="135" x2="620" y2="135" stroke="#EEF0F3" stroke-width="1" />
+                <line x1="20" y1="170" x2="620" y2="170" stroke="#E4E6EB" stroke-width="1.2" />
+                <polygon id="admChartArea" fill="rgba(197, 0, 0, 0.1)" points="" />
+                <polyline id="admChartLine" fill="none" stroke="#C50000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="" />
+                <g id="admChartDots"></g>
+              </svg>
+            </div>
+            <div class="ki-adm-chart-axis">
+              <span>H-30</span>
+              <span>H-20</span>
+              <span>H-10</span>
+              <span>Hari Ini</span>
+            </div>
+          </article>
+
+          <aside class="ki-adm-funnel" aria-label="Funnel Adopsi Produk">
+            <div class="ki-adm-funnel__top">
+              <div>
+                <span>FUNNEL ADOPSI PRODUK</span>
+                <h2>Perjalanan Pencari Kerja</h2>
+              </div>
+              <div class="ki-adm-score-pill">
+                <small>Rata-rata Skor CV</small>
+                <strong class="tnum">86.9</strong>
+              </div>
+            </div>
+
+            <div class="ki-adm-funnel-bars">
+              <div class="ki-adm-fbar">
+                <div class="ki-adm-fbar__lbl"><span>Total Akun Terdaftar</span><strong class="tnum">1.248 (100%)</strong></div>
+                <div class="ki-match-bar"><span style="width:100%"></span></div>
+              </div>
+              <div class="ki-adm-fbar">
+                <div class="ki-adm-fbar__lbl"><span>Email Terverifikasi</span><strong class="tnum">1.092 (87,5%)</strong></div>
+                <div class="ki-match-bar"><span style="width:87.5%"></span></div>
+              </div>
+              <div class="ki-adm-fbar">
+                <div class="ki-adm-fbar__lbl"><span>Atur Preferensi Loker</span><strong class="tnum">984 (78,8%)</strong></div>
+                <div class="ki-match-bar"><span style="width:78.8%"></span></div>
+              </div>
+              <div class="ki-adm-fbar">
+                <div class="ki-adm-fbar__lbl"><span>Upload &amp; Review CV AI</span><strong class="tnum">712 (57,1%)</strong></div>
+                <div class="ki-match-bar"><span style="width:57.1%"></span></div>
+              </div>
+              <div class="ki-adm-fbar">
+                <div class="ki-adm-fbar__lbl"><span>Simpan Loker ke Tracker</span><strong class="tnum">624 (50,0%)</strong></div>
+                <div class="ki-match-bar"><span style="width:50%"></span></div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- TAB 2: SCRAPER MONITOR (06) -->
+      <section class="ki-adm-panel" data-adm-panel="scraper" hidden>
+        <div class="ki-adm-scraper-bar">
+          <div>
+            <h2>Status &amp; Sinkronisasi Scraper 9 Portal</h2>
+            <p>Pantau kesehatan 9 portal lowongan, picu sinkronisasi manual, dan tinjau hasil indeks.</p>
+          </div>
+          <div class="ki-adm-scraper-actions">
+            <select id="admScraperPortalSelect" class="ki-tr-pill-select" aria-label="Pilih portal untuk sinkronisasi">
+              <option value="all">Semua Portal (9)</option>
+              <option value="Glints">Glints</option>
+              <option value="Karirhub">Karirhub</option>
+              <option value="Tech in Asia">Tech in Asia</option>
+              <option value="Kalibrr">Kalibrr</option>
+              <option value="Dealls">Dealls</option>
+              <option value="Foundit">Foundit</option>
+              <option value="Pintarnya">Pintarnya</option>
+              <option value="KitaLulus">KitaLulus</option>
+              <option value="JobStreet">JobStreet</option>
+            </select>
+            <button type="button" class="ki-cv-err__btn-primary" id="admRunSyncBtn">Jalankan Sinkronisasi</button>
+            <a href="status.html" class="ki-cv-err__btn-outline">Status Publik &rarr;</a>
+          </div>
+        </div>
+
+        <div class="ki-adm-scraper-kpis">
+          <article class="ki-adm-skpi ki-adm-skpi--dark">
+            <span>LOWONGAN AKTIF</span>
+            <strong class="tnum" id="admScraperTotal">16.912</strong>
+            <small>Tersebar di 9 portal karier Indonesia</small>
+          </article>
+          <article class="ki-adm-skpi">
+            <span>SIAP PENCARIAN PINTAR</span>
+            <strong class="tnum" id="admScraperIndexed">16.912</strong>
+            <small>Lowongan telah terindeks untuk AI Search</small>
+          </article>
+          <article class="ki-adm-skpi">
+            <span>SINKRONISASI TERAKHIR</span>
+            <strong class="tnum" id="admLastSync">12 menit lalu</strong>
+            <small>Jadwal otomatis aktif tiap jam</small>
+          </article>
+        </div>
+
+        <div class="ki-status-grid" id="admScraperGrid"></div>
+      </section>
+
+      <!-- TAB 3: KELOLA LOKER -->
+      <section class="ki-adm-panel" data-adm-panel="jobs" hidden>
+        <div class="ki-adm-card">
+          <div class="ki-adm-card__head">
+            <div>
+              <h2>Katalog Lowongan Terindeks</h2>
+              <p>Daftar lowongan aktif dari 9 portal yang terhubung dengan halaman detail dan Tracker.</p>
+            </div>
+            <label class="ki-tr-search ki-status-search">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
+                <path d="M20 20l-3.8-3.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <input type="text" id="admJobsSearch" placeholder="Cari posisi / perusahaan..." aria-label="Cari loker admin" />
+            </label>
+          </div>
+          <div class="ki-adm-table-wrap">
+            <table class="ki-adm-table">
+              <thead>
+                <tr>
+                  <th>Posisi</th>
+                  <th>Perusahaan</th>
+                  <th>Portal</th>
+                  <th>Sistem &amp; Kota</th>
+                  <th>Gaji</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="admJobsTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: PENGGUNA -->
+      <section class="ki-adm-panel" data-adm-panel="users" hidden>
+        <div class="ki-adm-card">
+          <div class="ki-adm-card__head">
+            <div>
+              <h2>Daftar Pengguna Terdaftar</h2>
+              <p>Monitoring verifikasi email dan saldo poin aktif pengguna.</p>
+            </div>
+          </div>
+          <div class="ki-adm-table-wrap">
+            <table class="ki-adm-table">
+              <thead>
+                <tr>
+                  <th>Nama</th>
+                  <th>Email</th>
+                  <th>Status</th>
+                  <th>Saldo Poin</th>
+                  <th>Peran</th>
+                </tr>
+              </thead>
+              <tbody id="admUsersTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: POIN & ORDER -->
+      <section class="ki-adm-panel" data-adm-panel="orders" hidden>
+        <div class="ki-adm-card" id="admMissionReviewCard">
+          <div class="ki-adm-card__head">
+            <div>
+              <h2>Moderasi Bukti Misi (+15 Poin)</h2>
+              <p id="admMissionReviewDesc">Nadia Kusuma mengajukan bukti review profil &amp; bagikan kartu skor CV.</p>
+            </div>
+            <div class="ki-adm-alert__actions" id="admMissionActions">
+              <button type="button" class="ki-cv-err__btn-primary" id="admApproveMissionBtn">Setujui (+15 Poin)</button>
+              <button type="button" class="ki-cv-err__btn-outline" id="admRejectMissionBtn">Tolak</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="ki-adm-card">
+          <div class="ki-adm-card__head">
+            <div>
+              <h2>Riwayat Order Top-Up Midtrans</h2>
+              <p>Transaksi paket poin terbaru yang terverifikasi lunas.</p>
+            </div>
+          </div>
+          <div class="ki-adm-table-wrap">
+            <table class="ki-adm-table">
+              <thead>
+                <tr>
+                  <th>ID Order</th>
+                  <th>Pengguna</th>
+                  <th>Paket</th>
+                  <th>Nominal</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td class="tnum">INV-2026-104</td><td>Nadia Kusuma</td><td>Paket Pejuang (70 Poin)</td><td class="tnum">Rp 29.000</td><td><span class="ki-portal-card__live">Lunas</span></td></tr>
+                <tr><td class="tnum">INV-2026-103</td><td>Budi Santoso</td><td>Paket Starter (30 Poin)</td><td class="tnum">Rp 15.000</td><td><span class="ki-portal-card__live">Lunas</span></td></tr>
+                <tr><td class="tnum">INV-2026-102</td><td>Rani Putri</td><td>Paket Mini (18 Poin)</td><td class="tnum">Rp 10.000</td><td><span class="ki-portal-card__live">Lunas</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 6: AI & KUOTA -->
+      <section class="ki-adm-panel" data-adm-panel="ai" hidden>
+        <div class="ki-adm-kpis ki-adm-kpis--4">
+          <article class="ki-adm-kpi"><span>AI CV Review (25 Poin)</span><strong class="tnum">612x</strong><small>Rata-rata proses 3,8 detik</small></article>
+          <article class="ki-adm-kpi"><span>AI CV Builder (35 Poin)</span><strong class="tnum">248x</strong><small>3 template ATS aktif</small></article>
+          <article class="ki-adm-kpi"><span>Pencarian Pintar AI (3 Poin)</span><strong class="tnum">1.940x</strong><small>Akurasi deteksi filter 94%</small></article>
+          <article class="ki-adm-kpi"><span>Refund Otomatis Error</span><strong class="tnum">100%</strong><small>0 poin hangus saat AI padat</small></article>
+        </div>
+      </section>
+
+      <!-- TAB 7: MASUKAN PENGGUNA -->
+      <section class="ki-adm-panel" data-adm-panel="feedback" hidden>
+        <div class="ki-adm-card">
+          <div class="ki-adm-card__head">
+            <div>
+              <h2>Rekap Masukan &amp; Evaluasi Pengunjung</h2>
+              <p>Data masuk dari halaman <a href="masukan.html" style="color:#C50000;font-weight:800;">masukan.html</a> otomatis tampil di sini.</p>
+            </div>
+          </div>
+          <div id="admFeedbackList" class="ki-adm-feedback-list"></div>
+        </div>
+      </section>
+
+      <!-- TAB 8: AUDIT LOG -->
+      <section class="ki-adm-panel" data-adm-panel="audit" hidden>
+        <div class="ki-adm-card">
+          <div class="ki-adm-card__head">
+            <div>
+              <h2>Log Aktivitas &amp; Operasi Sistem</h2>
+              <p>Rekam jejak sinkronisasi scraper, moderasi misi, dan verifikasi akun terbaru.</p>
+            </div>
+          </div>
+          <div class="ki-adm-table-wrap">
+            <table class="ki-adm-table">
+              <thead>
+                <tr>
+                  <th>Waktu (WIB)</th>
+                  <th>Operator</th>
+                  <th>Aksi</th>
+                  <th>Keterangan</th>
+                </tr>
+              </thead>
+              <tbody id="admAuditTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="ki-toast" id="admToast" role="status" aria-live="polite" hidden></div>
+
+  <!-- ARCHITECTURAL CRIMSON BOOKEND FOOTER -->
+  <footer class="ki-footer ki-footer--crimson">
+    <div class="ki-footer__wrap">
+      <div class="ki-footer__surface">
+        <div class="ki-footer__notch">
+          <svg class="ki-footer__notch-svg" viewBox="0 0 236 44" fill="none" aria-hidden="true">
+            <path d="M0 0H236C206 0 198 44 168 44H68C38 44 30 0 0 0Z" fill="#F3F4F6"/>
+          </svg>
+          <button type="button" class="ki-footer__top-btn" id="dlFooterTopBtn" aria-label="Kembali ke atas">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 19V5M6 11l6-6 6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Ke Atas</span>
+          </button>
+        </div>
+
+        <svg class="ki-footer__backdrop" viewBox="0 0 1440 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g stroke="rgba(255, 255, 255, 0.09)" stroke-width="1" fill="none">
+            <line x1="-80" y1="460" x2="380" y2="0" />
+            <line x1="200" y1="460" x2="660" y2="0" />
+            <line x1="480" y1="460" x2="940" y2="0" />
+            <line x1="760" y1="460" x2="1220" y2="0" />
+            <line x1="1040" y1="460" x2="1500" y2="0" />
+            <circle cx="140" cy="350" r="120" />
+            <circle cx="140" cy="350" r="200" />
+            <circle cx="140" cy="350" r="290" />
+            <circle cx="1290" cy="120" r="130" />
+            <circle cx="1290" cy="120" r="210" />
+            <circle cx="1290" cy="120" r="300" />
+          </g>
+          <path d="M0 0L420 0L240 240L0 330Z" fill="rgba(255, 255, 255, 0.045)" />
+          <path d="M920 0L1440 0L1440 310L1140 460L760 460Z" fill="rgba(255, 255, 255, 0.05)" />
+          <path d="M0 300C260 250 520 360 820 460L0 460Z" fill="rgba(20, 20, 20, 0.14)" />
+        </svg>
+
+        <div class="container ki-footer__inner">
+          <div class="ki-footer__top">
+            <div class="ki-footer__brand-wrap">
+              <a href="index.html" class="ki-footer__brand-link">
+                <span class="ki-footer__mark" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
+                    <path d="M5 17L15 7M15 7H8.5M15 7v6.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="18.5" cy="17.5" r="2.2" fill="currentColor"/>
+                  </svg>
+                </span>
+                <span>Karir Info</span>
+              </a>
+              <p class="ki-footer__tagline">Portal agregator lowongan kerja resmi dari 9 sumber terverifikasi di Indonesia.</p>
+            </div>
+
+            <div class="ki-footer__social">
+              <a href="index.html#loker-terbaru" aria-label="Instagram Karir Info">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/></svg>
+              </a>
+              <a href="index.html#loker-terbaru" aria-label="LinkedIn Karir Info">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" stroke="currentColor" stroke-width="2"/><rect x="2" y="9" width="4" height="12" stroke="currentColor" stroke-width="2"/><circle cx="4" cy="4" r="2" stroke="currentColor" stroke-width="2"/></svg>
+              </a>
+              <a href="mailto:halo@karirinfo.id" aria-label="Email Karir Info">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="2"/><path d="M3 7l9 6 9-6" stroke="currentColor" stroke-width="2"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="ki-footer__grid">
+            <div class="ki-footer__col">
+              <h5>Loker</h5>
+              <a href="index.html#loker-terbaru">Semua Pekerjaan</a>
+              <a href="index.html#loker-terbaru">Loker Fresh Graduate</a>
+              <a href="index.html#loker-terbaru">Program Magang</a>
+              <a href="index.html#loker-terbaru">Perusahaan Hiring</a>
+            </div>
+
+            <div class="ki-footer__col">
+              <h5>Fitur Karier</h5>
+              <a href="cv.html#cek-cv">Cek Kesiapan CV AI</a>
+              <a href="cv.html#buat-cv">Buat CV Siap HRD (0 Poin)</a>
+              <a href="tracker.html">Pelacak Lamaran (Tracker)</a>
+              <a href="panduan.html">Panduan Wawancara HRD</a>
+            </div>
+
+            <div class="ki-footer__col">
+              <h5>Bantuan &amp; Layanan</h5>
+              <a href="status.html">Status 9 Portal</a>
+              <a href="masukan.html">Beri Masukan</a>
+              <a href="harga.html#faq">Tanya Jawab (FAQ)</a>
+              <a href="mailto:halo@karirinfo.id">halo@karirinfo.id</a>
+            </div>
+
+            <div class="ki-footer__panel">
+              <span class="ki-footer__status">
+                <span class="ki-live-dot" aria-hidden="true"></span>
+                <span>9 Portal Resmi Aktif</span>
+              </span>
+              <p>Akses katalog lowongan resmi &amp; pantau seluruh progres lamaranmu dalam satu workspace rapi.</p>
+              <a href="index.html#loker-terbaru" class="ki-footer__cta">
+                <span>Lihat Katalog Publik</span>
+                <span class="ki-footer__cta-arrow" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
+                    <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </a>
+            </div>
+          </div>
+
+          <div class="ki-footer__watermark" aria-hidden="true">KARIR INFO</div>
+
+          <div class="ki-footer__bottom">
+            <span>&copy; 2026 Karir Info. Seluruh hak cipta dilindungi.</span>
+            <div class="ki-footer__legal">
+              <a href="harga.html#faq">Syarat &amp; Ketentuan</a>
+              <a href="harga.html#faq">Kebijakan Privasi</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="nav.js"></script>
+  <script src="jobs-data.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var auth = window.KarirAuth ? window.KarirAuth.getAuth() : null;
+      if (!auth) {
+        window.location.replace('login.html?next=admin.html');
+        return;
+      }
+
+      var K = window.KarirJobs;
+      var activeRange = '30';
+      var activeMetric = 'ai';
+
+      var SCRAPER_PORTALS = [
+        { name: 'Glints', logo: 'assets/portals/glints.png', active: 4628, found: 1044, fresh: 233, status: 'Sukses' },
+        { name: 'Karirhub', logo: 'assets/portals/karirhub.png', active: 5810, found: 1420, fresh: 185, status: 'Sukses' },
+        { name: 'Tech in Asia', logo: 'assets/portals/techinasia.png', active: 412, found: 196, fresh: 14, status: 'Sukses' },
+        { name: 'Kalibrr', logo: 'assets/portals/kalibrr.png', active: 890, found: 574, fresh: 26, status: 'Sukses' },
+        { name: 'Dealls', logo: 'assets/portals/dealls.png', active: 1218, found: 713, fresh: 42, status: 'Sukses' },
+        { name: 'Foundit', logo: 'assets/portals/foundit.png', active: 1420, found: 980, fresh: 51, status: 'Sukses' },
+        { name: 'Pintarnya', logo: 'assets/portals/pintarnya.png', active: 840, found: 610, fresh: 28, status: 'Sukses' },
+        { name: 'KitaLulus', logo: 'assets/portals/kitalulus.png', active: 798, found: 540, fresh: 19, status: 'Sukses' },
+        { name: 'JobStreet', logo: 'assets/portals/jobstreet.png', active: 896, found: 640, fresh: 22, status: 'Sukses' }
+      ];
+
+      var AUDIT_LOGS = [
+        { time: '12 menit lalu', actor: 'Sistem Scheduler', action: 'Sync 9 Portal', detail: '16.912 lowongan terindeks normal tanpa galat.' },
+        { time: '1 jam lalu', actor: 'Midtrans Webhook', action: 'Order Lunas', detail: 'INV-2026-104 Paket Pejuang Kerja (70 Poin).' },
+        { time: '3 jam lalu', actor: auth.name, action: 'Login Admin', detail: 'Sesi Control Center terautentikasi.' }
+      ];
+
+      var toastEl = document.getElementById('admToast');
+      var toastTimer = null;
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toastEl.hidden = true; }, 2600);
+      }
+
+      function esc(str) {
+        return String(str).replace(/[&<>"']/g, function (s) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s];
+        });
+      }
+
+      function pushAudit(action, detail) {
+        AUDIT_LOGS.unshift({ time: 'Baru saja', actor: auth.name, action: action, detail: detail });
+        renderAudit();
+      }
+
+      // 8-Tab Switcher
+      var tabs = document.querySelectorAll('.ki-adm-tab[data-adm-tab]');
+      var panels = document.querySelectorAll('.ki-adm-panel[data-adm-panel]');
+      function switchTab(name) {
+        tabs.forEach(function (t) {
+          var active = t.getAttribute('data-adm-tab') === name;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-selected', String(active));
+        });
+        panels.forEach(function (p) {
+          p.hidden = p.getAttribute('data-adm-panel') !== name;
+        });
+      }
+      tabs.forEach(function (t) {
+        t.addEventListener('click', function () {
+          switchTab(t.getAttribute('data-adm-tab') || 'overview');
+        });
+      });
+
+      document.querySelectorAll('[data-jump-tab]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          switchTab(btn.getAttribute('data-jump-tab') || 'overview');
+        });
+      });
+
+      document.querySelectorAll('[data-ack-alert]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var id = btn.getAttribute('data-ack-alert');
+          var card = document.querySelector('.ki-adm-alert[data-alert-id="' + id + '"]');
+          if (card) card.hidden = true;
+          pushAudit('Ack Peringatan', 'Menandai alert operasional #' + id + ' telah ditinjau.');
+          showToast('Peringatan ditandai selesai (Ack).');
+        });
+      });
+
+      // Trend SVG Renderer
+      function renderTrendChart() {
+        var seriesMap = {
+          ai: activeRange === '7' ? [38, 44, 41, 56, 62, 58, 74] : [18, 22, 20, 31, 44, 38, 56, 72, 69, 82],
+          users: activeRange === '7' ? [12, 16, 15, 21, 24, 29, 32] : [10, 14, 18, 17, 25, 30, 34, 41, 46, 52],
+          rev: activeRange === '7' ? [18, 24, 22, 35, 42, 48, 54] : [12, 18, 26, 24, 38, 46, 52, 64, 70, 86]
+        };
+        var vals = seriesMap[activeMetric] || seriesMap.ai;
+        var minX = 24, maxX = 616, minY = 28, maxY = 160;
+        var pts = vals.map(function (v, idx) {
+          var x = minX + (idx / (vals.length - 1)) * (maxX - minX);
+          var y = maxY - (v / 100) * (maxY - minY);
+          return Math.round(x) + ',' + Math.round(y);
+        });
+        var poly = document.getElementById('admChartLine');
+        var area = document.getElementById('admChartArea');
+        var dots = document.getElementById('admChartDots');
+        if (poly) poly.setAttribute('points', pts.join(' '));
+        if (area) area.setAttribute('points', minX + ',170 ' + pts.join(' ') + ' ' + maxX + ',170');
+        if (dots) {
+          dots.innerHTML = pts.map(function (pair) {
+            var xy = pair.split(',');
+            return '<circle cx="' + xy[0] + '" cy="' + xy[1] + '" r="4" fill="#FFFFFF" stroke="#C50000" stroke-width="2.2" />';
+          }).join('');
+        }
+        var titleEl = document.getElementById('admChartTitle');
+        if (titleEl) titleEl.textContent = 'Tren Harian (' + activeRange + ' Hari Terakhir)';
+      }
+
+      document.querySelectorAll('[data-adm-range]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeRange = btn.getAttribute('data-adm-range') || '30';
+          document.querySelectorAll('[data-adm-range]').forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+          var is7 = activeRange === '7';
+          document.getElementById('admKpiUsers').textContent = is7 ? '1.248' : '1.248';
+          document.getElementById('admKpiUsersSub').textContent = is7 ? '87,5% terverifikasi · +24 (7h)' : '87,5% terverifikasi · +84 (30h)';
+          document.getElementById('admKpiRev').textContent = is7 ? 'Rp 1.380.000' : 'Rp 4.820.000';
+          document.getElementById('admKpiRevSub').textContent = is7 ? '46 order lunas Midtrans' : '164 order lunas Midtrans';
+          renderTrendChart();
+        });
+      });
+
+      document.querySelectorAll('[data-chart-metric]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeMetric = btn.getAttribute('data-chart-metric') || 'ai';
+          document.querySelectorAll('[data-chart-metric]').forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+          renderTrendChart();
+        });
+      });
+
+      document.getElementById('admRefreshBtn').addEventListener('click', function () {
+        renderAll();
+        showToast('Metrik Control Center diperbarui.');
+      });
+
+      // Render Scraper Grid
+      function renderScraper() {
+        var grid = document.getElementById('admScraperGrid');
+        if (!grid) return;
+        var sum = 0;
+        SCRAPER_PORTALS.forEach(function (p) { sum += p.active; });
+        var totEl = document.getElementById('admScraperTotal');
+        var idxEl = document.getElementById('admScraperIndexed');
+        if (totEl) totEl.textContent = sum.toLocaleString('id-ID');
+        if (idxEl) idxEl.textContent = sum.toLocaleString('id-ID');
+
+        grid.innerHTML = SCRAPER_PORTALS.map(function (p) {
+          return (
+            '<article class="ki-portal-card">' +
+              '<div class="ki-portal-card__top">' +
+                '<div class="ki-portal-card__brand">' +
+                  '<span class="ki-portal-card__logo"><img src="' + esc(p.logo) + '" alt="' + esc(p.name) + '" /></span>' +
+                  '<div>' +
+                    '<strong>' + esc(p.name) + '</strong>' +
+                    '<span>' + esc(p.name.toLowerCase().replace(/\s+/g, '')) + '</span>' +
+                  '</div>' +
+                '</div>' +
+                '<span class="ki-portal-card__live">' + esc(p.status) + '</span>' +
+              '</div>' +
+              '<div class="ki-portal-card__metrics">' +
+                '<div><small>Aktif</small><strong class="tnum">' + p.active.toLocaleString('id-ID') + '</strong></div>' +
+                '<div><small>Ditemukan</small><strong class="tnum">' + p.found.toLocaleString('id-ID') + '</strong></div>' +
+                '<div><small>Baru</small><strong class="tnum is-red">+' + p.fresh + '</strong></div>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      document.getElementById('admRunSyncBtn').addEventListener('click', function () {
+        var target = document.getElementById('admScraperPortalSelect').value || 'all';
+        SCRAPER_PORTALS.forEach(function (p) {
+          if (target === 'all' || p.name === target) {
+            p.fresh += 6;
+            p.active += 6;
+          }
+        });
+        document.getElementById('admLastSync').textContent = 'Baru saja';
+        renderScraper();
+        pushAudit('Sinkronisasi Manual', 'Menarik pembaruan lowongan untuk: ' + (target === 'all' ? 'Semua 9 Portal' : target) + '.');
+        showToast('Sinkronisasi ' + (target === 'all' ? '9 portal' : target) + ' selesai.');
+      });
+
+      // Render Jobs Table
+      function renderJobsTable(kw) {
+        var tbody = document.getElementById('admJobsTbody');
+        if (!tbody || !K || !K.JOBS) return;
+        var q = (kw || '').trim().toLowerCase();
+        var list = K.JOBS.filter(function (j) {
+          return !q || (j.title + ' ' + j.company + ' ' + j.portal).toLowerCase().indexOf(q) !== -1;
+        });
+        tbody.innerHTML = list.map(function (j) {
+          return (
+            '<tr>' +
+              '<td><strong>' + esc(j.title) + '</strong></td>' +
+              '<td>' + esc(j.company) + '</td>' +
+              '<td>' + esc(j.portal) + '</td>' +
+              '<td>' + esc(j.mode + ' · ' + j.cityLabel) + '</td>' +
+              '<td class="tnum">' + esc(j.salary) + '</td>' +
+              '<td><a href="loker-detail.html?id=' + encodeURIComponent(j.id) + '" style="color:#C50000;font-weight:800;">Detail &rarr;</a></td>' +
+            '</tr>'
+          );
+        }).join('');
+      }
+
+      document.getElementById('admJobsSearch').addEventListener('input', function (e) {
+        renderJobsTable(e.target.value);
+      });
+
+      // Render Users
+      function renderUsers() {
+        var tbody = document.getElementById('admUsersTbody');
+        if (!tbody) return;
+        var rows = [
+          { name: auth.name, email: auth.email, status: 'Terverifikasi', pts: auth.points, role: 'Admin / Pemilik Sesi' },
+          { name: 'Budi Santoso', email: 'budi.santoso@email.com', status: 'Terverifikasi', pts: 45, role: 'Pencari Kerja' },
+          { name: 'Rani Putri', email: 'rani.putri@email.com', status: 'Terverifikasi', pts: 82, role: 'Pencari Kerja' },
+          { name: 'Dimas Pratama', email: 'dimas.p@email.com', status: 'Menunggu Verifikasi', pts: 30, role: 'Pendaftar Baru' }
+        ];
+        tbody.innerHTML = rows.map(function (u) {
+          var isOk = u.status === 'Terverifikasi';
+          return (
+            '<tr>' +
+              '<td><strong>' + esc(u.name) + '</strong></td>' +
+              '<td>' + esc(u.email) + '</td>' +
+              '<td><span class="' + (isOk ? 'ki-portal-card__live' : 'ki-adm-badge-warn') + '">' + esc(u.status) + '</span></td>' +
+              '<td class="tnum">' + esc(u.pts) + ' Poin</td>' +
+              '<td>' + esc(u.role) + '</td>' +
+            '</tr>'
+          );
+        }).join('');
+      }
+
+      // Mission Moderation
+      document.getElementById('admApproveMissionBtn').addEventListener('click', function () {
+        document.getElementById('admMissionReviewDesc').textContent = 'Disetujui · +15 Poin sudah dikirim ke akun Nadia Kusuma.';
+        document.getElementById('admMissionActions').innerHTML = '<span class="ki-portal-card__live">Disetujui (+15 Poin)</span>';
+        pushAudit('Setujui Misi', 'Menyetujui bukti misi Nadia Kusuma (+15 Poin).');
+        showToast('Bukti misi disetujui (+15 Poin).');
+      });
+      document.getElementById('admRejectMissionBtn').addEventListener('click', function () {
+        document.getElementById('admMissionReviewDesc').textContent = 'Ditolak · Pengguna diminta mengunggah tangkapan layar ulang.';
+        document.getElementById('admMissionActions').innerHTML = '<span class="ki-adm-badge-warn">Ditolak</span>';
+        pushAudit('Tolak Misi', 'Menolak bukti misi tidak valid.');
+        showToast('Bukti misi ditolak.');
+      });
+
+      // Render Feedback
+      function renderFeedback() {
+        var box = document.getElementById('admFeedbackList');
+        if (!box) return;
+        var items = [];
+        try {
+          var stored = JSON.parse(localStorage.getItem('karirinfo_feedback_v1') || '[]');
+          if (Array.isArray(stored)) items = stored;
+        } catch (e) {}
+        if (items.length === 0) {
+          items = [
+            { role: 'Fresh Graduate', usability: 5, uiux: 5, value: 5, comment: 'Tampilan bersih dan gampang filter loker magang tanpa harus buka banyak portal.' },
+            { role: 'Pencari Kerja / Profesional', usability: 5, uiux: 4, value: 5, comment: 'Saran ubah kalimat AI CV Review sangat membantu rapikan poin pencapaian.' }
+          ];
+        }
+        box.innerHTML = items.map(function (fb) {
+          return (
+            '<div class="ki-adm-fb-row">' +
+              '<div class="ki-adm-fb-row__top">' +
+                '<strong>' + esc(fb.role) + '</strong>' +
+                '<span class="tnum">Usability: ' + esc(fb.usability) + '/5 &middot; UI/UX: ' + esc(fb.uiux) + '/5 &middot; Manfaat: ' + esc(fb.value) + '/5</span>' +
+              '</div>' +
+              '<p>' + esc(fb.comment || 'Tidak ada catatan tambahan.') + '</p>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      // Render Audit Log
+      function renderAudit() {
+        var tbody = document.getElementById('admAuditTbody');
+        if (!tbody) return;
+        tbody.innerHTML = AUDIT_LOGS.map(function (log) {
+          return (
+            '<tr>' +
+              '<td class="tnum">' + esc(log.time) + '</td>' +
+              '<td><strong>' + esc(log.actor) + '</strong></td>' +
+              '<td>' + esc(log.action) + '</td>' +
+              '<td>' + esc(log.detail) + '</td>' +
+            '</tr>'
+          );
+        }).join('');
+      }
+
+      function renderAll() {
+        renderTrendChart();
+        renderScraper();
+        renderJobsTable('');
+        renderUsers();
+        renderFeedback();
+        renderAudit();
+      }
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>

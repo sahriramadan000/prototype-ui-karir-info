@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Status Portal &amp; Kesehatan Katalog — Karir Info</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="ki-body ki-status-body">
+
+  <!-- TOP ANNOUNCEMENT BAR -->
+  <div class="ki-topbar" role="region" aria-label="Informasi Pembaruan 9 Portal">
+    <div class="container ki-topbar__inner">
+      <div class="ki-topbar__msg">
+        <span class="ki-topbar__tag">TRANSPARANSI KATALOG</span>
+        <span>Seluruh lowongan berasal dari 9 portal karier resmi Indonesia yang diperbarui secara berkala tiap jam.</span>
+      </div>
+      <div class="ki-topbar__right">
+        <span class="ki-topbar__meta">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
+            <path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>9/9 Portal Aktif Normal</span>
+        </span>
+        <a href="index.html#loker-terbaru" class="ki-topbar__cta">
+          <span>Jelajahi Loker</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- EDITORIAL BOTTOM-RAIL CRIMSON HEADER -->
+  <header class="dl-nav" id="landingNav">
+    <div class="container dl-nav__inner">
+      <div class="dl-nav__left">
+        <a href="index.html" class="dl-brand">
+          <span class="dl-brand__mark" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
+              <path d="M5 17L15 7M15 7H8.5M15 7v6.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="18.5" cy="17.5" r="2.2" fill="currentColor"/>
+            </svg>
+          </span>
+          <span class="dl-brand__name">Karir Info</span>
+        </a>
+
+        <span class="dl-nav__sep" aria-hidden="true"></span>
+
+        <nav class="dl-links" aria-label="Navigasi Utama">
+          <a href="index.html#loker-terbaru" class="dl-link">Loker</a>
+          <a href="cv.html" class="dl-link">
+            <span>Cek CV</span>
+            <sup class="dl-link__sup">AI</sup>
+          </a>
+          <a href="tracker.html" class="dl-link">Tracker</a>
+          <a href="panduan.html" class="dl-link">Panduan</a>
+          <a href="harga.html" class="dl-link">Harga</a>
+        </nav>
+      </div>
+
+      <div class="dl-nav__right">
+        <a href="index.html?saved=1#loker-terbaru" class="dl-nav-saved" title="Lihat lowongan tersimpan">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          </svg>
+          <span>Tersimpan</span>
+          <span class="dl-nav-saved__count tnum" id="dlHeaderSavedCount">0</span>
+        </a>
+
+        <span class="dl-nav__sep dl-nav__sep--right" aria-hidden="true"></span>
+
+        <a href="login.html" class="dl-nav-cta">
+          <span>Mulai Sekarang</span>
+          <span class="dl-nav-cta__icon" aria-hidden="true">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
+              <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </a>
+
+        <button type="button" class="dl-mobile-toggle" id="mobileMenuToggle" aria-expanded="false" aria-controls="mobileMenuDrawer" aria-label="Buka Menu Navigasi">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div class="nav-mobile-drawer" id="mobileMenuDrawer" hidden>
+      <div class="container nav-mobile-drawer__inner">
+        <div class="mobile-group">
+          <div class="mobile-group__label">Cari Lowongan</div>
+          <a href="index.html#loker-terbaru" class="mobile-link" data-close-mobile>Semua Loker Aktif (16.912+)</a>
+        </div>
+        <div class="mobile-group">
+          <div class="mobile-group__label">Persiapan Karier</div>
+          <a href="cv.html" class="mobile-link" data-close-mobile>Cek CV AI</a>
+          <a href="tracker.html" class="mobile-link" data-close-mobile>Pelacak Lamaran (Tracker)</a>
+          <a href="panduan.html" class="mobile-link" data-close-mobile>Panduan Wawancara HRD</a>
+          <a href="harga.html" class="mobile-link" data-close-mobile>Harga &amp; Poin</a>
+          <a href="status.html" class="mobile-link" data-close-mobile>Status 9 Portal</a>
+          <a href="masukan.html" class="mobile-link" data-close-mobile>Beri Masukan</a>
+        </div>
+        <div class="mobile-cta-row">
+          <a href="login.html" class="btn btn-lime" style="flex:1;justify-content:center;">Mulai Sekarang dengan Google</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- STATUS PORTAL WORKSPACE -->
+  <main class="ki-status-page">
+    <div class="container">
+      <div class="ki-status-head">
+        <div>
+          <span class="ki-board-eyebrow">TRANSPARANSI KATALOG &amp; SUMBER PORTAL</span>
+          <h1>Status Portal &amp; Kesehatan Katalog</h1>
+          <p>Pantau ketersediaan 9 portal karier resmi Indonesia, sebaran lowongan aktif, dan riwayat sinkronisasi terbaru.</p>
+        </div>
+        <a href="index.html#loker-terbaru" class="ki-detail-apply">
+          <span>Jelajahi Lowongan</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+
+      <!-- 3 KPI Cards -->
+      <section class="ki-status-kpis" aria-label="Ringkasan Kesehatan Katalog">
+        <article class="ki-status-kpi">
+          <span>Lowongan Aktif</span>
+          <strong class="tnum">16.912+</strong>
+          <small class="is-good">Siap pencocokan AI &amp; filter cepat</small>
+        </article>
+        <article class="ki-status-kpi">
+          <span>Portal Terhubung</span>
+          <strong class="tnum">9 / 9</strong>
+          <small class="is-good">Semua portal beroperasi normal</small>
+        </article>
+        <article class="ki-status-kpi">
+          <span>Sinkronisasi Terakhir</span>
+          <strong class="tnum">12 menit lalu</strong>
+          <small>Pembaruan katalog berkala tiap jam</small>
+        </article>
+      </section>
+
+      <!-- Filter Bar -->
+      <div class="ki-status-bar">
+        <h2>Kesehatan 9 Sumber Portal Resmi</h2>
+        <div class="ki-status-controls">
+          <label class="ki-tr-search ki-status-search">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
+              <path d="M20 20l-3.8-3.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <input type="text" id="stSearchInput" placeholder="Cari portal..." aria-label="Cari portal sumber" />
+          </label>
+          <div class="ki-status-pills" role="group" aria-label="Filter status portal">
+            <button type="button" class="ki-status-pill is-active" data-st-filter="all">Semua (9)</button>
+            <button type="button" class="ki-status-pill" data-st-filter="active">Aktif Normal</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 9 Portal Cards Grid -->
+      <section class="ki-status-grid" id="stPortalGrid" aria-label="Daftar 9 Portal Sumber"></section>
+    </div>
+  </main>
+
+  <!-- ARCHITECTURAL CRIMSON BOOKEND FOOTER -->
+  <footer class="ki-footer ki-footer--crimson">
+    <div class="ki-footer__wrap">
+      <div class="ki-footer__surface">
+        <div class="ki-footer__notch">
+          <svg class="ki-footer__notch-svg" viewBox="0 0 236 44" fill="none" aria-hidden="true">
+            <path d="M0 0H236C206 0 198 44 168 44H68C38 44 30 0 0 0Z" fill="#F3F4F6"/>
+          </svg>
+          <button type="button" class="ki-footer__top-btn" id="dlFooterTopBtn" aria-label="Kembali ke atas">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 19V5M6 11l6-6 6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Ke Atas</span>
+          </button>
+        </div>
+
+        <svg class="ki-footer__backdrop" viewBox="0 0 1440 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g stroke="rgba(255, 255, 255, 0.09)" stroke-width="1" fill="none">
+            <line x1="-80" y1="460" x2="380" y2="0" />
+            <line x1="200" y1="460" x2="660" y2="0" />
+            <line x1="480" y1="460" x2="940" y2="0" />
+            <line x1="760" y1="460" x2="1220" y2="0" />
+            <line x1="1040" y1="460" x2="1500" y2="0" />
+            <circle cx="140" cy="350" r="120" />
+            <circle cx="140" cy="350" r="200" />
+            <circle cx="140" cy="350" r="290" />
+            <circle cx="1290" cy="120" r="130" />
+            <circle cx="1290" cy="120" r="210" />
+            <circle cx="1290" cy="120" r="300" />
+          </g>
+          <path d="M0 0L420 0L240 240L0 330Z" fill="rgba(255, 255, 255, 0.045)" />
+          <path d="M920 0L1440 0L1440 310L1140 460L760 460Z" fill="rgba(255, 255, 255, 0.05)" />
+          <path d="M0 300C260 250 520 360 820 460L0 460Z" fill="rgba(20, 20, 20, 0.14)" />
+        </svg>
+
+        <div class="container ki-footer__inner">
+          <div class="ki-footer__top">
+            <div class="ki-footer__brand-wrap">
+              <a href="index.html" class="ki-footer__brand-link">
+                <span class="ki-footer__mark" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
+                    <path d="M5 17L15 7M15 7H8.5M15 7v6.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="18.5" cy="17.5" r="2.2" fill="currentColor"/>
+                  </svg>
+                </span>
+                <span>Karir Info</span>
+              </a>
+              <p class="ki-footer__tagline">Portal agregator lowongan kerja resmi dari 9 sumber terverifikasi di Indonesia.</p>
+            </div>
+
+            <div class="ki-footer__social">
+              <a href="index.html#loker-terbaru" aria-label="Instagram Karir Info">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/></svg>
+              </a>
+              <a href="index.html#loker-terbaru" aria-label="LinkedIn Karir Info">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" stroke="currentColor" stroke-width="2"/><rect x="2" y="9" width="4" height="12" stroke="currentColor" stroke-width="2"/><circle cx="4" cy="4" r="2" stroke="currentColor" stroke-width="2"/></svg>
+              </a>
+              <a href="mailto:halo@karirinfo.id" aria-label="Email Karir Info">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="2"/><path d="M3 7l9 6 9-6" stroke="currentColor" stroke-width="2"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="ki-footer__grid">
+            <div class="ki-footer__col">
+              <h5>Loker</h5>
+              <a href="index.html#loker-terbaru">Semua Pekerjaan</a>
+              <a href="index.html#loker-terbaru">Loker Fresh Graduate</a>
+              <a href="index.html#loker-terbaru">Program Magang</a>
+              <a href="index.html#loker-terbaru">Perusahaan Hiring</a>
+            </div>
+
+            <div class="ki-footer__col">
+              <h5>Fitur Karier</h5>
+              <a href="cv.html#cek-cv">Cek Kesiapan CV AI</a>
+              <a href="cv.html#buat-cv">Buat CV Siap HRD (0 Poin)</a>
+              <a href="tracker.html">Pelacak Lamaran (Tracker)</a>
+              <a href="panduan.html">Panduan Wawancara HRD</a>
+            </div>
+
+            <div class="ki-footer__col">
+              <h5>Bantuan &amp; Layanan</h5>
+              <a href="status.html">Status 9 Portal</a>
+              <a href="masukan.html">Beri Masukan</a>
+              <a href="harga.html#faq">Tanya Jawab (FAQ)</a>
+              <a href="mailto:halo@karirinfo.id">halo@karirinfo.id</a>
+            </div>
+
+            <div class="ki-footer__panel">
+              <span class="ki-footer__status">
+                <span class="ki-live-dot" aria-hidden="true"></span>
+                <span>9 Portal Resmi Aktif</span>
+              </span>
+              <p>Akses katalog lowongan resmi &amp; pantau seluruh progres lamaranmu dalam satu workspace rapi.</p>
+              <a href="index.html#loker-terbaru" class="ki-footer__cta">
+                <span>Jelajahi Loker Aktif</span>
+                <span class="ki-footer__cta-arrow" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
+                    <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </a>
+            </div>
+          </div>
+
+          <div class="ki-footer__watermark" aria-hidden="true">KARIR INFO</div>
+
+          <div class="ki-footer__bottom">
+            <span>&copy; 2026 Karir Info. Seluruh hak cipta dilindungi.</span>
+            <div class="ki-footer__legal">
+              <a href="harga.html#faq">Syarat &amp; Ketentuan</a>
+              <a href="harga.html#faq">Kebijakan Privasi</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="nav.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var PORTAL_STATS = [
+        { name: 'Glints', logo: 'assets/portals/glints.png', active: 4628, found: 1044, changed: '233 / 782', sync: '12 menit lalu', status: 'Aktif' },
+        { name: 'Karirhub', logo: 'assets/portals/karirhub.png', active: 5810, found: 1420, changed: '185 / 640', sync: '18 menit lalu', status: 'Aktif' },
+        { name: 'Tech in Asia', logo: 'assets/portals/techinasia.png', active: 412, found: 196, changed: '14 / 166', sync: '24 menit lalu', status: 'Aktif' },
+        { name: 'Kalibrr', logo: 'assets/portals/kalibrr.png', active: 890, found: 574, changed: '26 / 512', sync: '15 menit lalu', status: 'Aktif' },
+        { name: 'Dealls', logo: 'assets/portals/dealls.png', active: 1218, found: 713, changed: '42 / 696', sync: '10 menit lalu', status: 'Aktif' },
+        { name: 'Foundit', logo: 'assets/portals/foundit.png', active: 1420, found: 980, changed: '51 / 825', sync: '29 menit lalu', status: 'Aktif' },
+        { name: 'Pintarnya', logo: 'assets/portals/pintarnya.png', active: 840, found: 610, changed: '28 / 412', sync: '21 menit lalu', status: 'Aktif' },
+        { name: 'KitaLulus', logo: 'assets/portals/kitalulus.png', active: 798, found: 540, changed: '19 / 390', sync: '19 menit lalu', status: 'Aktif' },
+        { name: 'JobStreet', logo: 'assets/portals/jobstreet.png', active: 896, found: 640, changed: '22 / 318', sync: '14 menit lalu', status: 'Aktif' }
+      ];
+
+      var grid = document.getElementById('stPortalGrid');
+      var searchInp = document.getElementById('stSearchInput');
+      var filterBtns = document.querySelectorAll('.ki-status-pill[data-st-filter]');
+      var query = '';
+
+      function esc(str) {
+        return String(str).replace(/[&<>"']/g, function (s) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s];
+        });
+      }
+
+      function renderPortals() {
+        if (!grid) return;
+        var kw = query.trim().toLowerCase();
+        var list = PORTAL_STATS.filter(function (p) {
+          return !kw || p.name.toLowerCase().indexOf(kw) !== -1;
+        });
+
+        grid.innerHTML = list.map(function (p) {
+          return (
+            '<article class="ki-portal-card">' +
+              '<div class="ki-portal-card__top">' +
+                '<div class="ki-portal-card__brand">' +
+                  '<span class="ki-portal-card__logo"><img src="' + esc(p.logo) + '" alt="' + esc(p.name) + '" /></span>' +
+                  '<div>' +
+                    '<strong>' + esc(p.name) + '</strong>' +
+                    '<span>Diperbarui ' + esc(p.sync) + '</span>' +
+                  '</div>' +
+                '</div>' +
+                '<span class="ki-portal-card__live">' + esc(p.status) + '</span>' +
+              '</div>' +
+              '<div class="ki-portal-card__metrics">' +
+                '<div><small>Aktif</small><strong class="tnum">' + p.active.toLocaleString('id-ID') + '</strong></div>' +
+                '<div><small>Ditemukan</small><strong class="tnum">' + p.found.toLocaleString('id-ID') + '</strong></div>' +
+                '<div><small>Baru / Ubah</small><strong class="tnum is-red">' + esc(p.changed) + '</strong></div>' +
+              '</div>' +
+              '<a href="index.html?portal=' + encodeURIComponent(p.name) + '#loker-terbaru" class="ki-portal-card__link">Lihat lowongan ' + esc(p.name) + ' &rarr;</a>' +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      if (searchInp) {
+        searchInp.addEventListener('input', function () {
+          query = searchInp.value || '';
+          renderPortals();
+        });
+      }
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          filterBtns.forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+          renderPortals();
+        });
+      });
+
+      renderPortals();
+    })();
+  </script>
+</body>
+</html>

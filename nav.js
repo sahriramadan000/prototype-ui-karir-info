@@ -76,13 +76,14 @@
         const authWrap = document.createElement('div');
         authWrap.className = 'dl-nav-auth';
         authWrap.innerHTML =
-          '<span class="dl-nav-points" title="Saldo poin aktif untuk AI CV Review">' +
+          '<a href="poin.html" class="dl-nav-points" title="Buka Dompet Poin &amp; Check-In Harian">' +
             '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
               '<path d="M12 2l2.2 5.4L20 9.6l-5.8 2.2L12 17.5l-2.2-5.7L4 9.6l5.8-2.2L12 2z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>' +
             '</svg>' +
             '<span class="tnum" id="dlNavPointsVal">' + escHtml(user.points) + ' Poin</span>' +
-          '</span>' +
-          '<a href="cv.html" class="dl-nav-profile" title="' + escHtml(user.email) + '">' +
+          '</a>' +
+          '<a href="admin.html" class="dl-nav-admin" title="Executive Control Center Admin">Admin</a>' +
+          '<a href="profil.html" class="dl-nav-profile" title="Profil &amp; Pengaturan Akun (' + escHtml(user.email) + ')">' +
             '<span class="dl-nav-avatar">' + escHtml(user.initials) + '</span>' +
             '<span class="dl-nav-uname">' + escHtml(user.name) + '</span>' +
           '</a>' +
@@ -104,7 +105,7 @@
         if (logoutBtn) {
           logoutBtn.addEventListener('click', () => {
             clearAuth();
-            if (/\/cv\.html(?:[?#]|$)/i.test(window.location.pathname) || document.body.classList.contains('ki-cv-page')) {
+            if (/(?:cv|tracker|poin|profil|admin)\.html(?:[?#]|$)/i.test(window.location.pathname) || document.body.classList.contains('ki-cv-page') || document.body.classList.contains('ki-tracker-page') || document.body.classList.contains('ki-poin-page') || document.body.classList.contains('ki-profil-page') || document.body.classList.contains('ki-admin-page')) {
               window.location.href = 'index.html';
             }
           });
@@ -121,14 +122,14 @@
       if (user) {
         mobileCtaRow.innerHTML =
           '<div class="ki-mobile-user">' +
-            '<span><strong>' + escHtml(user.name) + '</strong> &middot; <span class="tnum">' + escHtml(user.points) + ' Poin</span></span>' +
+            '<span><a href="profil.html" style="font-weight:800;text-decoration:underline;text-underline-offset:2px;">' + escHtml(user.name) + '</a> &middot; <a href="poin.html" class="tnum" style="color:#C50000;font-weight:800;">' + escHtml(user.points) + ' Poin</a> &middot; <a href="admin.html" style="font-weight:800;color:#141414;">Admin</a></span>' +
             '<button type="button" class="ki-mobile-logout" id="dlMobileLogoutBtn">Keluar</button>' +
           '</div>';
         const mLogout = mobileCtaRow.querySelector('#dlMobileLogoutBtn');
         if (mLogout) {
           mLogout.addEventListener('click', () => {
             clearAuth();
-            if (/\/cv\.html(?:[?#]|$)/i.test(window.location.pathname) || document.body.classList.contains('ki-cv-page')) {
+            if (/(?:cv|tracker|poin|profil|admin)\.html(?:[?#]|$)/i.test(window.location.pathname) || document.body.classList.contains('ki-cv-page') || document.body.classList.contains('ki-tracker-page') || document.body.classList.contains('ki-poin-page') || document.body.classList.contains('ki-profil-page') || document.body.classList.contains('ki-admin-page')) {
               window.location.href = 'index.html';
             }
           });
@@ -208,13 +209,27 @@
       closeAllDropdowns(null);
     }
 
-    // Auth gate for Cek CV AI links when user is not signed in
+    // Auth gate for Cek CV AI, Tracker, Poin, Profil, and Admin links when user is not signed in
     const cvLink = e.target.closest('a[href]');
     if (cvLink) {
       const href = cvLink.getAttribute('href') || '';
-      if (/^cv\.html(?:[?#]|$)/i.test(href) && !getAuth()) {
-        e.preventDefault();
-        window.location.href = 'login.html?next=cv.html';
+      if (!getAuth()) {
+        if (/^cv\.html(?:[?#]|$)/i.test(href)) {
+          e.preventDefault();
+          window.location.href = 'login.html?next=cv.html';
+        } else if (/^tracker\.html(?:[?#]|$)/i.test(href)) {
+          e.preventDefault();
+          window.location.href = 'login.html?next=tracker.html';
+        } else if (/^poin\.html(?:[?#]|$)/i.test(href)) {
+          e.preventDefault();
+          window.location.href = 'login.html?next=poin.html';
+        } else if (/^profil\.html(?:[?#]|$)/i.test(href)) {
+          e.preventDefault();
+          window.location.href = 'login.html?next=profil.html';
+        } else if (/^admin\.html(?:[?#]|$)/i.test(href)) {
+          e.preventDefault();
+          window.location.href = 'login.html?next=admin.html';
+        }
       }
     }
   });

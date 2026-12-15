@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dompet Poin &amp; Check-In Harian — Karir Info</title>
+  <script>
+    (function () {
+      try {
+        var raw = localStorage.getItem('karirinfo_auth_v1');
+        var parsed = raw ? JSON.parse(raw) : null;
+        if (!parsed || !parsed.email) {
+          window.location.replace('login.html?next=poin.html');
+        }
+      } catch (e) {
+        window.location.replace('login.html?next=poin.html');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="ki-body ki-poin-page">
+
+  <!-- TOP ANNOUNCEMENT BAR -->
+  <div class="ki-topbar" role="region" aria-label="Informasi Dompet Poin">
+    <div class="container ki-topbar__inner">
+      <div class="ki-topbar__msg">
+        <span class="ki-topbar__tag">DOMPET POIN AI</span>
+        <span>Katalog lowongan, Pelacak Lamaran (Tracker) &amp; draf surat lamaran tetap gratis 0 poin selamanya.</span>
+      </div>
+      <div class="ki-topbar__right">
+        <span class="ki-topbar__meta">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 2l2.2 5.4L20 9.6l-5.8 2.2L12 17.5l-2.2-5.7L4 9.6l5.8-2.2L12 2z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          </svg>
+          <span>Check-in harian +2 poin</span>
+        </span>
+        <a href="cv.html" class="ki-topbar__cta">
+          <span>Gunakan di Cek CV</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- EDITORIAL BOTTOM-RAIL CRIMSON HEADER -->
+  <header class="dl-nav" id="landingNav">
+    <div class="container dl-nav__inner">
+      <div class="dl-nav__left">
+        <a href="index.html" class="dl-brand">
+          <span class="dl-brand__mark" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
+              <path d="M5 17L15 7M15 7H8.5M15 7v6.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="18.5" cy="17.5" r="2.2" fill="currentColor"/>
+            </svg>
+          </span>
+          <span class="dl-brand__name">Karir Info</span>
+        </a>
+
+        <span class="dl-nav__sep" aria-hidden="true"></span>
+
+        <nav class="dl-links" aria-label="Navigasi Utama">
+          <a href="index.html#loker-terbaru" class="dl-link">Loker</a>
+          <a href="cv.html" class="dl-link">
+            <span>Cek CV</span>
+            <sup class="dl-link__sup">AI</sup>
+          </a>
+          <a href="tracker.html" class="dl-link">Tracker</a>
+          <a href="panduan.html" class="dl-link">Panduan</a>
+          <a href="harga.html" class="dl-link">Harga</a>
+        </nav>
+      </div>
+
+      <div class="dl-nav__right">
+        <a href="index.html?saved=1#loker-terbaru" class="dl-nav-saved" title="Lihat lowongan tersimpan">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          </svg>
+          <span>Tersimpan</span>
+          <span class="dl-nav-saved__count tnum" id="dlHeaderSavedCount">0</span>
+        </a>
+
+        <span class="dl-nav__sep dl-nav__sep--right" aria-hidden="true"></span>
+
+        <a href="login.html" class="dl-nav-cta">
+          <span>Mulai Sekarang</span>
+          <span class="dl-nav-cta__icon" aria-hidden="true">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
+              <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </a>
+
+        <button type="button" class="dl-mobile-toggle" id="mobileMenuToggle" aria-expanded="false" aria-controls="mobileMenuDrawer" aria-label="Buka Menu Navigasi">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div class="nav-mobile-drawer" id="mobileMenuDrawer" hidden>
+      <div class="container nav-mobile-drawer__inner">
+        <div class="mobile-group">
+          <div class="mobile-group__label">Cari Lowongan</div>
+          <a href="index.html#loker-terbaru" class="mobile-link" data-close-mobile>Semua Loker Aktif (16.912+)</a>
+        </div>
+        <div class="mobile-group">
+          <div class="mobile-group__label">Persiapan Karier</div>
+          <a href="cv.html" class="mobile-link" data-close-mobile>Cek CV AI</a>
+          <a href="tracker.html" class="mobile-link" data-close-mobile>Pelacak Lamaran (Tracker)</a>
+          <a href="poin.html" class="mobile-link" data-close-mobile>Dompet Poin &amp; Check-In</a>
+          <a href="profil.html" class="mobile-link" data-close-mobile>Profil &amp; Pengaturan</a>
+          <a href="panduan.html" class="mobile-link" data-close-mobile>Panduan Wawancara HRD</a>
+          <a href="harga.html" class="mobile-link" data-close-mobile>Harga &amp; Poin</a>
+        </div>
+        <div class="mobile-cta-row">
+          <a href="login.html" class="btn btn-lime" style="flex:1;justify-content:center;">Mulai Sekarang dengan Google</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- DOMPET POIN & CHECK-IN HARIAN WORKSPACE -->
+  <main class="ki-wallet-page">
+    <div class="container">
+      <!-- Dark Obsidian Wallet Hero Card -->
+      <section class="ki-wallet-hero" aria-label="Ringkasan Saldo Dompet Poin dan Check-In Harian">
+        <div class="ki-wallet-left">
+          <div class="ki-wallet-badges">
+            <span class="ki-wallet-pill">Dompet Poin AI</span>
+            <span class="ki-wallet-pill ki-wallet-pill--soft">Katalog, Tracker &amp; Cover Letter 100% Gratis</span>
+          </div>
+
+          <div class="ki-wallet-bal-row">
+            <div class="ki-wallet-bal">
+              <strong class="tnum" id="poinSaldoBig">30</strong>
+              <span>Poin Tersedia</span>
+            </div>
+            <button type="button" class="ki-wallet-refresh" id="poinRefreshBtn">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M23 4v6h-6M1 20v-6h6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Segarkan Saldo</span>
+            </button>
+          </div>
+
+          <p class="ki-wallet-sub">Berlaku selamanya &middot; Refund otomatis jika proses AI gagal</p>
+
+          <div class="ki-wallet-readiness">
+            <div class="ki-wallet-readiness__head">
+              <span>Kesiapan Saldo untuk AI CV Review (25 Poin)</span>
+              <strong id="poinReadyStatus" class="tnum">Siap Analisis</strong>
+            </div>
+            <div class="ki-wallet-bar"><span id="poinReadyBar" style="width: 100%;"></span></div>
+
+            <div class="ki-wallet-caps">
+              <div class="ki-wallet-cap">
+                <span>AI CV Review</span>
+                <strong class="tnum" id="poinCapReview">1x (25 Poin)</strong>
+              </div>
+              <div class="ki-wallet-cap">
+                <span>AI CV Builder</span>
+                <strong class="tnum" id="poinCapBuilder">0x (35 Poin)</strong>
+              </div>
+              <div class="ki-wallet-cap">
+                <span>AI Search</span>
+                <strong class="tnum" id="poinCapSearch">10x (3 Poin)</strong>
+              </div>
+              <div class="ki-wallet-cap">
+                <span>Saran Taktis</span>
+                <strong class="tnum" id="poinCapTactical">15x (2 Poin)</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="ki-wallet-foot">
+            <div class="ki-wallet-totals tnum">
+              Total diperoleh: <strong id="poinTotalEarned">+30</strong> &middot; Total terpakai: <strong id="poinTotalSpent">0</strong>
+            </div>
+            <div class="ki-wallet-cta-row">
+              <button type="button" class="ki-wallet-btn-ghost" id="poinGoMissionBtn">Klaim Misi Gratis</button>
+              <button type="button" class="ki-wallet-btn-red" id="poinGoTopupBtn">Top Up Paket</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Daily Check-In Widget -->
+        <aside class="ki-wallet-right" aria-label="Check-In Harian WIB">
+          <div class="ki-checkin-head">
+            <span>CHECK-IN HARIAN (WIB)</span>
+            <span class="ki-checkin-streak tnum" id="poinStreakBadge">0 hari</span>
+          </div>
+          <h2>Klaim +2 Poin Hari Ini</h2>
+
+          <div class="ki-checkin-grid" id="poinCheckinGrid">
+            <div class="ki-checkin-day" data-day="1"><small>H1</small><strong>+2</strong></div>
+            <div class="ki-checkin-day" data-day="2"><small>H2</small><strong>+2</strong></div>
+            <div class="ki-checkin-day" data-day="3"><small>H3</small><strong>+2</strong></div>
+            <div class="ki-checkin-day" data-day="4"><small>H4</small><strong>+2</strong></div>
+            <div class="ki-checkin-day" data-day="5"><small>H5</small><strong>+2</strong></div>
+            <div class="ki-checkin-day" data-day="6"><small>H6</small><strong>+2</strong></div>
+            <div class="ki-checkin-day is-bonus" data-day="7"><small>H7</small><strong>+8</strong></div>
+          </div>
+
+          <button type="button" class="ki-checkin-btn" id="poinCheckinBtn">Check-In Sekarang (+2 Poin)</button>
+          <p class="ki-checkin-note">Reset 00:00 WIB &middot; Hari ke-7 beruntun bonus +8 poin</p>
+        </aside>
+      </section>
+
+      <!-- 4 Sub-Tabs -->
+      <div class="ki-wallet-tabs" role="tablist" aria-label="Menu Dompet Poin">
+        <button type="button" class="ki-wallet-tab is-active" data-wtab="packages" role="tab" aria-selected="true">Paket Poin &middot; Mulai 10rb</button>
+        <button type="button" class="ki-wallet-tab" data-wtab="missions" role="tab" aria-selected="false">Misi Gratis (<span class="tnum" id="poinMissionTabCount">0/3</span>)</button>
+        <button type="button" class="ki-wallet-tab" data-wtab="referral" role="tab" aria-selected="false">Referral (<span class="tnum" id="poinRefTabCount">0/10</span>)</button>
+        <button type="button" class="ki-wallet-tab" data-wtab="history" role="tab" aria-selected="false">Mutasi (<span class="tnum" id="poinHistoryTabCount">1</span>)</button>
+      </div>
+
+      <!-- TAB 1: PAKET POIN MIDTRANS -->
+      <section class="ki-wallet-panel" data-wpanel="packages">
+        <h2 class="ki-wallet-sec-title">Pilih Paket Poin (Pembayaran Resmi via Midtrans)</h2>
+        <div class="ki-pkg-grid">
+          <article class="ki-pkg-card">
+            <span class="ki-pkg-tag">Tambah saldo cepat</span>
+            <h3>Paket Mini</h3>
+            <div class="ki-pkg-pts tnum"><strong>18</strong> <span>Poin</span></div>
+            <div class="ki-pkg-price tnum">Rp 10.000</div>
+            <button type="button" class="ki-pkg-btn" data-buy-pkg="Paket Mini" data-buy-pts="18" data-buy-price="Rp 10.000">Beli Paket Mini &rarr;</button>
+          </article>
+
+          <article class="ki-pkg-card">
+            <span class="ki-pkg-tag">Siap bedah CV pertama</span>
+            <h3>Paket Starter</h3>
+            <div class="ki-pkg-pts tnum"><strong>30</strong> <span>Poin</span></div>
+            <div class="ki-pkg-price tnum">Rp 15.000</div>
+            <button type="button" class="ki-pkg-btn" data-buy-pkg="Paket Starter" data-buy-pts="30" data-buy-price="Rp 15.000">Beli Paket Starter &rarr;</button>
+          </article>
+
+          <article class="ki-pkg-card is-popular">
+            <div class="ki-pkg-top">
+              <span class="ki-pkg-tag">Pilihan paling populer</span>
+              <span class="ki-pkg-badge">Paling Hemat</span>
+            </div>
+            <h3>Paket Pejuang Kerja</h3>
+            <div class="ki-pkg-pts tnum"><strong>70</strong> <span>Poin</span></div>
+            <div class="ki-pkg-price tnum">Rp 29.000</div>
+            <button type="button" class="ki-pkg-btn is-primary" data-buy-pkg="Paket Pejuang Kerja" data-buy-pts="70" data-buy-price="Rp 29.000">Pilih Paket Pejuang &rarr;</button>
+          </article>
+
+          <article class="ki-pkg-card">
+            <span class="ki-pkg-tag">Pencarian karier intensif</span>
+            <h3>Paket All-Out Karier</h3>
+            <div class="ki-pkg-pts tnum"><strong>160</strong> <span>Poin</span></div>
+            <div class="ki-pkg-price tnum">Rp 59.000</div>
+            <button type="button" class="ki-pkg-btn" data-buy-pkg="Paket All-Out Karier" data-buy-pts="160" data-buy-price="Rp 59.000">Beli All-Out Karier &rarr;</button>
+          </article>
+        </div>
+      </section>
+
+      <!-- TAB 2: MISI GRATIS -->
+      <section class="ki-wallet-panel" data-wpanel="missions" hidden>
+        <h2 class="ki-wallet-sec-title">Klaim Misi Gratis Penambah Poin</h2>
+        <div class="ki-mission-list" id="poinMissionList"></div>
+      </section>
+
+      <!-- TAB 3: REFERRAL -->
+      <section class="ki-wallet-panel" data-wpanel="referral" hidden>
+        <h2 class="ki-wallet-sec-title">Undang Teman &amp; Dapatkan Bonus Poin</h2>
+        <div class="ki-ref-card">
+          <div>
+            <span class="ki-board-eyebrow">KODE REFERRAL PRIBADI</span>
+            <strong class="ki-ref-code tnum" id="poinRefCode">KRI-KARIR26</strong>
+            <p>Teman yang mendaftar memakai kodemu mendapat tambahan +5 poin awal, dan kamu otomatis menerima +5 poin setelah review CV pertama temanmu (maks. 10 teman).</p>
+          </div>
+          <div class="ki-ref-actions">
+            <button type="button" class="ki-cv-err__btn-primary" id="poinCopyRefBtn">Salin Kode Referral</button>
+            <button type="button" class="ki-cv-err__btn-outline" id="poinCopyRefUrlBtn">Salin Tautan Daftar</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: MUTASI POIN -->
+      <section class="ki-wallet-panel" data-wpanel="history" hidden>
+        <h2 class="ki-wallet-sec-title">Riwayat Mutasi Poin</h2>
+        <div class="ki-mutasi-list" id="poinMutasiList"></div>
+      </section>
+    </div>
+  </main>
+
+  <div class="ki-toast" id="poinToast" role="status" aria-live="polite" hidden></div>
+
+  <!-- ARCHITECTURAL CRIMSON BOOKEND FOOTER -->
+  <footer class="ki-footer ki-footer--crimson">
+    <div class="ki-footer__wrap">
+      <div class="ki-footer__surface">
+        <div class="ki-footer__notch">
+          <svg class="ki-footer__notch-svg" viewBox="0 0 236 44" fill="none" aria-hidden="true">
+            <path d="M0 0H236C206 0 198 44 168 44H68C38 44 30 0 0 0Z" fill="#F3F4F6"/>
+          </svg>
+          <button type="button" class="ki-footer__top-btn" id="dlFooterTopBtn" aria-label="Kembali ke atas">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 19V5M6 11l6-6 6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Ke Atas</span>
+          </button>
+        </div>
+
+        <svg class="ki-footer__backdrop" viewBox="0 0 1440 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g stroke="rgba(255, 255, 255, 0.09)" stroke-width="1" fill="none">
+            <line x1="-80" y1="460" x2="380" y2="0" />
+            <line x1="200" y1="460" x2="660" y2="0" />
+            <line x1="480" y1="460" x2="940" y2="0" />
+            <line x1="760" y1="460" x2="1220" y2="0" />
+            <line x1="1040" y1="460" x2="1500" y2="0" />
+            <circle cx="140" cy="350" r="120" />
+            <circle cx="140" cy="350" r="200" />
+            <circle cx="140" cy="350" r="290" />
+            <circle cx="1290" cy="120" r="130" />
+            <circle cx="1290" cy="120" r="210" />
+            <circle cx="1290" cy="120" r="300" />
+          </g>
+          <path d="M0 0L420 0L240 240L0 330Z" fill="rgba(255, 255, 255, 0.045)" />
+          <path d="M920 0L1440 0L1440 310L1140 460L760 460Z" fill="rgba(255, 255, 255, 0.05)" />
+          <path d="M0 300C260 250 520 360 820 460L0 460Z" fill="rgba(20, 20, 20, 0.14)" />
+        </svg>
+
+        <div class="container ki-footer__inner">
+          <div class="ki-footer__top">
+            <div class="ki-footer__brand-wrap">
+              <a href="index.html" class="ki-footer__brand-link">
+                <span class="ki-footer__mark" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
+                    <path d="M5 17L15 7M15 7H8.5M15 7v6.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="18.5" cy="17.5" r="2.2" fill="currentColor"/>
+                  </svg>
+                </span>
+                <span>Karir Info</span>
+              </a>
+              <p class="ki-footer__tagline">Portal agregator lowongan kerja resmi dari 9 sumber terverifikasi di Indonesia.</p>
+            </div>
+
+            <div class="ki-footer__social">
+              <a href="index.html#loker-terbaru" aria-label="Instagram Karir Info">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/></svg>
+              </a>
+              <a href="index.html#loker-terbaru" aria-label="LinkedIn Karir Info">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" stroke="currentColor" stroke-width="2"/><rect x="2" y="9" width="4" height="12" stroke="currentColor" stroke-width="2"/><circle cx="4" cy="4" r="2" stroke="currentColor" stroke-width="2"/></svg>
+              </a>
+              <a href="mailto:halo@karirinfo.id" aria-label="Email Karir Info">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="2"/><path d="M3 7l9 6 9-6" stroke="currentColor" stroke-width="2"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="ki-footer__grid">
+            <div class="ki-footer__col">
+              <h5>Loker</h5>
+              <a href="index.html#loker-terbaru">Semua Pekerjaan</a>
+              <a href="index.html#loker-terbaru">Loker Fresh Graduate</a>
+              <a href="index.html#loker-terbaru">Program Magang</a>
+              <a href="index.html#loker-terbaru">Perusahaan Hiring</a>
+            </div>
+
+            <div class="ki-footer__col">
+              <h5>Fitur Karier</h5>
+              <a href="cv.html#cek-cv">Cek Kesiapan CV AI</a>
+              <a href="cv.html#buat-cv">Buat CV Siap HRD (0 Poin)</a>
+              <a href="tracker.html">Pelacak Lamaran (Tracker)</a>
+              <a href="panduan.html">Panduan Wawancara HRD</a>
+            </div>
+
+            <div class="ki-footer__col">
+              <h5>Akun &amp; Bantuan</h5>
+              <a href="profil.html">Profil &amp; Pengaturan</a>
+              <a href="poin.html">Dompet Poin &amp; Check-In</a>
+              <a href="status.html">Status 9 Portal</a>
+              <a href="masukan.html">Beri Masukan</a>
+              <a href="harga.html#faq">Tanya Jawab (FAQ)</a>
+            </div>
+
+            <div class="ki-footer__panel">
+              <span class="ki-footer__status">
+                <span class="ki-live-dot" aria-hidden="true"></span>
+                <span>9 Portal Resmi Aktif</span>
+              </span>
+              <p>Akses katalog lowongan resmi &amp; pantau seluruh progres lamaranmu dalam satu workspace rapi.</p>
+              <a href="cv.html" class="ki-footer__cta">
+                <span>Buka AI CV Review</span>
+                <span class="ki-footer__cta-arrow" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
+                    <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </a>
+            </div>
+          </div>
+
+          <div class="ki-footer__watermark" aria-hidden="true">KARIR INFO</div>
+
+          <div class="ki-footer__bottom">
+            <span>&copy; 2026 Karir Info. Seluruh hak cipta dilindungi.</span>
+            <div class="ki-footer__legal">
+              <a href="harga.html#faq">Syarat &amp; Ketentuan</a>
+              <a href="harga.html#faq">Kebijakan Privasi</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="nav.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var auth = window.KarirAuth ? window.KarirAuth.getAuth() : null;
+      if (!auth) {
+        window.location.replace('login.html?next=poin.html');
+        return;
+      }
+
+      var WALLET_KEY = 'karirinfo_wallet_v1';
+      var MISSIONS = [
+        { id: 'm1', title: 'Lengkapi Profil & Preferensi Lowongan', desc: 'Isi nama tampilan dan posisi impian di halaman Profil.', reward: 10 },
+        { id: 'm2', title: 'Simpan 1 Lowongan ke Tracker', desc: 'Simpan lowongan incaran untuk mulai memantau progres lamaran.', reward: 5 },
+        { id: 'm3', title: 'Bagikan Kartu Skor AI CV Review', desc: 'Unduh atau bagikan kartu skor kesiapan CV tanpa menampilkan kontak.', reward: 5 }
+      ];
+
+      function todayWibStr() {
+        return new Date(Date.now() + 7 * 3600000).toISOString().slice(0, 10);
+      }
+
+      function loadWallet() {
+        try {
+          var raw = JSON.parse(localStorage.getItem(WALLET_KEY) || 'null');
+          if (raw && typeof raw === 'object') return raw;
+        } catch (e) {}
+        return {
+          streak: 0,
+          lastCheckin: '',
+          claimedMissions: [],
+          totalEarned: 30,
+          totalSpent: 0,
+          history: [
+            { date: 'Hari Ini', label: 'Bonus Pendaftaran Akun Baru', delta: '+30', bal: auth.points }
+          ]
+        };
+      }
+
+      function saveWallet(w) {
+        try {
+          localStorage.setItem(WALLET_KEY, JSON.stringify(w));
+        } catch (e) {}
+      }
+
+      var toastEl = document.getElementById('poinToast');
+      var toastTimer = null;
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toastEl.hidden = true; }, 2600);
+      }
+
+      function esc(str) {
+        return String(str).replace(/[&<>"']/g, function (s) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s];
+        });
+      }
+
+      function renderAll() {
+        var user = window.KarirAuth.getAuth();
+        if (!user) return;
+        var w = loadWallet();
+
+        var saldoBig = document.getElementById('poinSaldoBig');
+        var readyStatus = document.getElementById('poinReadyStatus');
+        var readyBar = document.getElementById('poinReadyBar');
+        var capRev = document.getElementById('poinCapReview');
+        var capBld = document.getElementById('poinCapBuilder');
+        var capSrch = document.getElementById('poinCapSearch');
+        var capTact = document.getElementById('poinCapTactical');
+        var totalEarnedEl = document.getElementById('poinTotalEarned');
+        var totalSpentEl = document.getElementById('poinTotalSpent');
+
+        if (saldoBig) saldoBig.textContent = String(user.points);
+        if (readyStatus) {
+          readyStatus.textContent = user.points >= 25 ? 'Siap Analisis' : ('Kurang ' + (25 - user.points) + ' poin lagi');
+        }
+        if (readyBar) {
+          readyBar.style.width = Math.min(100, Math.round((user.points / 25) * 100)) + '%';
+        }
+        if (capRev) capRev.textContent = Math.floor(user.points / 25) + 'x (25 Poin)';
+        if (capBld) capBld.textContent = Math.floor(user.points / 35) + 'x (35 Poin)';
+        if (capSrch) capSrch.textContent = Math.floor(user.points / 3) + 'x (3 Poin)';
+        if (capTact) capTact.textContent = Math.floor(user.points / 2) + 'x (2 Poin)';
+        if (totalEarnedEl) totalEarnedEl.textContent = '+' + (w.totalEarned || 30);
+        if (totalSpentEl) totalSpentEl.textContent = String(w.totalSpent || 0);
+
+        // Check-in UI
+        var today = todayWibStr();
+        var checkedToday = w.lastCheckin === today;
+        var streakBadge = document.getElementById('poinStreakBadge');
+        var checkinBtn = document.getElementById('poinCheckinBtn');
+        if (streakBadge) streakBadge.textContent = (w.streak || 0) + ' hari';
+        document.querySelectorAll('#poinCheckinGrid .ki-checkin-day').forEach(function (box) {
+          var d = Number(box.getAttribute('data-day') || 0);
+          box.classList.toggle('is-claimed', d <= (w.streak || 0));
+          box.classList.toggle('is-today', !checkedToday && d === ((w.streak || 0) % 7) + 1);
+        });
+        if (checkinBtn) {
+          var nextBonus = ((w.streak || 0) % 7) + 1 === 7 ? 8 : 2;
+          checkinBtn.disabled = checkedToday;
+          checkinBtn.textContent = checkedToday
+            ? 'Sudah Check-In Hari Ini'
+            : ('Check-In Sekarang (+' + nextBonus + ' Poin)');
+        }
+
+        // Referral code
+        var refEl = document.getElementById('poinRefCode');
+        if (refEl) {
+          var slug = (user.name || 'KARIR').replace(/[^A-Za-z0-9]/g, '').toUpperCase().slice(0, 6) || 'KARIR';
+          refEl.textContent = 'KRI-' + slug + '26';
+        }
+
+        // Missions
+        var claimed = Array.isArray(w.claimedMissions) ? w.claimedMissions : [];
+        var mCount = document.getElementById('poinMissionTabCount');
+        if (mCount) mCount.textContent = claimed.length + '/' + MISSIONS.length;
+
+        var mListEl = document.getElementById('poinMissionList');
+        if (mListEl) {
+          mListEl.innerHTML = MISSIONS.map(function (m) {
+            var isDone = claimed.indexOf(m.id) !== -1;
+            return (
+              '<article class="ki-mission-item">' +
+                '<div>' +
+                  '<strong>' + esc(m.title) + '</strong>' +
+                  '<p>' + esc(m.desc) + '</p>' +
+                '</div>' +
+                '<div class="ki-mission-right">' +
+                  '<span class="ki-mission-reward tnum">+' + m.reward + ' Poin</span>' +
+                  '<button type="button" class="' + (isDone ? 'ki-cv-err__btn-soft' : 'ki-cv-err__btn-primary') + '" data-claim-mission="' + esc(m.id) + '"' + (isDone ? ' disabled' : '') + '>' +
+                    (isDone ? 'Sudah Diklaim' : 'Klaim Poin') +
+                  '</button>' +
+                '</div>' +
+              '</article>'
+            );
+          }).join('');
+
+          mListEl.querySelectorAll('[data-claim-mission]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              var id = btn.getAttribute('data-claim-mission');
+              var mission = MISSIONS.find(function (x) { return x.id === id; });
+              if (!mission) return;
+              var curW = loadWallet();
+              curW.claimedMissions = Array.isArray(curW.claimedMissions) ? curW.claimedMissions : [];
+              if (curW.claimedMissions.indexOf(id) !== -1) return;
+              curW.claimedMissions.push(id);
+              addPoints(mission.reward, 'Klaim Misi: ' + mission.title, curW);
+              showToast('Misi selesai! +' + mission.reward + ' poin ditambahkan.');
+            });
+          });
+        }
+
+        // Mutasi
+        var history = Array.isArray(w.history) ? w.history : [];
+        var hCount = document.getElementById('poinHistoryTabCount');
+        if (hCount) hCount.textContent = String(history.length);
+        var mutEl = document.getElementById('poinMutasiList');
+        if (mutEl) {
+          mutEl.innerHTML = history.map(function (row) {
+            var isPlus = String(row.delta).indexOf('+') === 0;
+            return (
+              '<div class="ki-mutasi-row">' +
+                '<div>' +
+                  '<strong>' + esc(row.label) + '</strong>' +
+                  '<span>' + esc(row.date) + '</span>' +
+                '</div>' +
+                '<div class="ki-mutasi-nums tnum">' +
+                  '<strong class="' + (isPlus ? 'is-plus' : 'is-minus') + '">' + esc(row.delta) + ' Poin</strong>' +
+                  '<span>Saldo: ' + esc(row.bal) + '</span>' +
+                '</div>' +
+              '</div>'
+            );
+          }).join('');
+        }
+      }
+
+      function addPoints(delta, label, walletOverride) {
+        var curUser = window.KarirAuth.getAuth();
+        if (!curUser) return;
+        var nextPts = Math.max(0, curUser.points + delta);
+        window.KarirAuth.setAuth({ name: curUser.name, email: curUser.email, points: nextPts });
+
+        var w = walletOverride || loadWallet();
+        if (delta > 0) w.totalEarned = (w.totalEarned || 30) + delta;
+        else w.totalSpent = (w.totalSpent || 0) + Math.abs(delta);
+        w.history = Array.isArray(w.history) ? w.history : [];
+        w.history.unshift({
+          date: todayWibStr() + ' WIB',
+          label: label,
+          delta: (delta > 0 ? '+' : '') + delta,
+          bal: nextPts
+        });
+        saveWallet(w);
+        renderAll();
+      }
+
+      // Tabs
+      var tabBtns = document.querySelectorAll('.ki-wallet-tab[data-wtab]');
+      var tabPanels = document.querySelectorAll('.ki-wallet-panel[data-wpanel]');
+      function switchTab(name) {
+        tabBtns.forEach(function (b) {
+          var active = b.getAttribute('data-wtab') === name;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
+        tabPanels.forEach(function (p) {
+          p.hidden = p.getAttribute('data-wpanel') !== name;
+        });
+      }
+      tabBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          switchTab(btn.getAttribute('data-wtab') || 'packages');
+        });
+      });
+
+      document.getElementById('poinGoMissionBtn').addEventListener('click', function () { switchTab('missions'); });
+      document.getElementById('poinGoTopupBtn').addEventListener('click', function () { switchTab('packages'); });
+      document.getElementById('poinRefreshBtn').addEventListener('click', function () {
+        renderAll();
+        showToast('Saldo dompet poin disinkronkan.');
+      });
+
+      // Check-in click
+      document.getElementById('poinCheckinBtn').addEventListener('click', function () {
+        var today = todayWibStr();
+        var w = loadWallet();
+        if (w.lastCheckin === today) return;
+        w.streak = ((w.streak || 0) % 7) + 1;
+        w.lastCheckin = today;
+        var reward = w.streak === 7 ? 8 : 2;
+        addPoints(reward, 'Check-In Harian Hari ke-' + w.streak, w);
+        showToast('Check-in berhasil! +' + reward + ' poin masuk ke saldo.');
+      });
+
+      // Buy Package simulation
+      document.querySelectorAll('[data-buy-pkg]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var pkgName = btn.getAttribute('data-buy-pkg');
+          var pts = Number(btn.getAttribute('data-buy-pts') || 0);
+          var price = btn.getAttribute('data-buy-price') || '';
+          addPoints(pts, 'Top Up ' + pkgName + ' (' + price + ') via Midtrans');
+          showToast('Top up ' + pkgName + ' berhasil! +' + pts + ' poin ditambahkan.');
+        });
+      });
+
+      // Referral Copy
+      document.getElementById('poinCopyRefBtn').addEventListener('click', function () {
+        var code = document.getElementById('poinRefCode').textContent;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code).catch(function () {});
+        }
+        showToast('Kode referral ' + code + ' disalin.');
+      });
+      document.getElementById('poinCopyRefUrlBtn').addEventListener('click', function () {
+        var code = document.getElementById('poinRefCode').textContent;
+        var url = 'https://karirinfo.id/daftar?ref=' + encodeURIComponent(code);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).catch(function () {});
+        }
+        showToast('Tautan referral berhasil disalin.');
+      });
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>

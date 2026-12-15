@@ -55,6 +55,7 @@
             <span>Cek CV</span>
             <sup class="dl-link__sup">AI</sup>
           </a>
+          <a href="tracker.html" class="dl-link">Tracker</a>
           <a href="panduan.html" class="dl-link">Panduan</a>
           <a href="harga.html" class="dl-link">Harga</a>
         </nav>
@@ -98,6 +99,7 @@
         <div class="mobile-group">
           <div class="mobile-group__label">Persiapan Karier</div>
           <a href="cv.html#cek-cv" class="mobile-link" data-close-mobile>Cek &amp; Skor CV (PDF / Canva)</a>
+          <a href="tracker.html" class="mobile-link" data-close-mobile>Pelacak Lamaran (Tracker)</a>
           <a href="panduan.html" class="mobile-link" data-close-mobile>Panduan Wawancara HRD</a>
           <a href="harga.html" class="mobile-link" data-close-mobile>Harga &amp; Poin (+30 Gratis)</a>
         </div>
@@ -226,6 +228,21 @@
                 </label>
                 <button type="submit" class="ki-cmd-submit">Terapkan AI</button>
               </form>
+
+              <div class="ki-ai-guide" id="dlAiGuide" hidden>
+                <div class="ki-ai-prompts">
+                  <span class="ki-ai-prompts__label">Contoh:</span>
+                  <button type="button" class="ki-ai-prompt-chip" data-ai-prompt="Backend engineer remote Jakarta">Backend engineer remote</button>
+                  <button type="button" class="ki-ai-prompt-chip" data-ai-prompt="Data analyst fresh grad Jakarta">Data analyst fresh grad</button>
+                  <button type="button" class="ki-ai-prompt-chip" data-ai-prompt="UI/UX designer hybrid">UI/UX designer hybrid</button>
+                  <button type="button" class="ki-ai-prompt-chip" data-ai-prompt="Digital marketing magang">Digital marketing</button>
+                </div>
+                <div class="ki-ai-steps" aria-label="Cara kerja pencarian pintar AI">
+                  <span><strong>01</strong> Tulis Keinginanmu</span>
+                  <span><strong>02</strong> Deteksi Filter Otomatis</span>
+                  <span><strong>03</strong> Urutan Paling Relevan</span>
+                </div>
+              </div>
               </div>
             </div>
 
@@ -529,10 +546,14 @@
                 <select id="dlPortalFilter" class="ki-select" aria-label="Portal Sumber">
                   <option value="all">Semua Portal (9)</option>
                   <option value="Glints">Glints</option>
-                  <option value="Dealls">Dealls</option>
                   <option value="JobStreet">JobStreet</option>
+                  <option value="Dealls">Dealls</option>
                   <option value="Karirhub">Karirhub</option>
                   <option value="Kalibrr">Kalibrr</option>
+                  <option value="Foundit">Foundit</option>
+                  <option value="KitaLulus">KitaLulus</option>
+                  <option value="Pintarnya">Pintarnya</option>
+                  <option value="Tech in Asia">Tech in Asia</option>
                 </select>
               </div>
             </div>
@@ -992,8 +1013,9 @@
 
           <div class="ki-footer__col">
             <h5>Bantuan &amp; Layanan</h5>
+            <a href="status.html">Status 9 Portal</a>
+            <a href="masukan.html">Beri Masukan</a>
             <a href="harga.html#faq">Tanya Jawab (FAQ)</a>
-            <a href="#loker-terbaru">Perusahaan Hiring</a>
             <a href="login.html">Masuk dengan Google</a>
             <a href="mailto:halo@karirinfo.id">halo@karirinfo.id</a>
           </div>
@@ -1038,427 +1060,12 @@
     </svg>
   </button>
 
-  <!-- Job Detail Modal -->
-  <div class="ki-modal-backdrop" id="dlJobModal" hidden>
-    <div class="ki-modal" role="dialog" aria-modal="true" aria-labelledby="dlModalTitle">
-      <div class="ki-modal__head">
-        <div>
-          <span class="ki-modal__tag" id="dlModalPortal">Glints</span>
-          <h3 id="dlModalTitle">Judul Lowongan</h3>
-          <p id="dlModalCompany">Perusahaan &middot; Kota</p>
-        </div>
-        <button type="button" class="ki-modal__close" id="dlModalClose" aria-label="Tutup detail">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-          </svg>
-        </button>
-      </div>
-
-      <div class="ki-modal__meta">
-        <div><small>Tipe &amp; Sistem</small><strong id="dlModalMode">Penuh waktu &middot; Hybrid</strong></div>
-        <div><small>Pengalaman</small><strong id="dlModalExp">1&ndash;3 Tahun</strong></div>
-        <div><small>Perkiraan Gaji</small><strong id="dlModalSalary">Rp 8.000.000 &ndash; 12.000.000</strong></div>
-      </div>
-
-      <div class="ki-modal__body">
-        <h4>Ringkasan Posisi</h4>
-        <p id="dlModalDesc"></p>
-        <h4>Kualifikasi Utama</h4>
-        <ul id="dlModalReqs"></ul>
-      </div>
-
-      <div class="ki-modal__foot">
-        <button type="button" class="btn btn-outline" id="dlModalSaveBtn">Simpan Loker</button>
-        <a href="login.html?intent=jobs" class="ki-strip-cta" id="dlModalApplyBtn">
-          <span>Lamar di Situs Resmi</span>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </a>
-      </div>
-    </div>
-  </div>
-
   <script src="nav.js"></script>
+  <script src="jobs-data.js"></script>
   <script>
     (function () {
-      const JOBS = [
-        {
-          id: 'j1',
-          badge: 'urgent',
-          badgeText: 'Butuh Cepat',
-          title: 'Finance, Accounting & Tax Staff',
-          company: 'PT Indosaku Digital Teknologi',
-          abbr: 'ID',
-          color: '#16a34a',
-          cat: 'finance',
-          type: 'Penuh waktu',
-          mode: 'On-site',
-          city: 'Tangerang',
-          cityLabel: 'Tangerang Selatan',
-          exp: 'Min. 1–3 Thn Pengalaman',
-          level: 'Junior',
-          salary: 'Rp 7,5–10 jt',
-          salaryFull: 'Rp 7.500.000 – 10.000.000',
-          salaryMin: 7.5,
-          hasSalary: true,
-          portal: 'Glints',
-          activeText: 'Aktif 2j lalu',
-          isTopCompany: true,
-          desc: 'Mengelola jurnal akuntansi harian, rekonsiliasi bank, pelaporan PPh/PPN bulanan, serta penyusunan laporan keuangan manajemen.',
-          reqs: ['S1 Akuntansi / Perpajakan', 'Pengalaman minimal 1 tahun di bidang finance & tax', 'Menguasai Excel & sistem akuntansi modern']
-        },
-        {
-          id: 'j2',
-          badge: 'urgent',
-          badgeText: 'Butuh Cepat',
-          title: 'Product UI/UX Designer',
-          company: 'GoTo Financial',
-          abbr: 'GT',
-          color: '#059669',
-          cat: 'design',
-          type: 'Penuh waktu',
-          mode: 'Hybrid',
-          city: 'Jakarta',
-          cityLabel: 'Jakarta Selatan',
-          exp: 'Min. 1–3 Thn Pengalaman',
-          level: 'Junior',
-          salary: 'Rp 10–15 jt',
-          salaryFull: 'Rp 10.000.000 – 15.000.000',
-          salaryMin: 10,
-          hasSalary: true,
-          portal: 'Dealls',
-          activeText: 'Aktif 1j lalu',
-          isTopCompany: true,
-          desc: 'Merancang alur aplikasi pembayaran dan layanan finansial yang mudah dipakai jutaan pengguna di Indonesia.',
-          reqs: ['Portofolio studi kasus desain produk mobile/web', 'Mahir Figma & design system', 'Terbiasa berkolaborasi dengan tim produk dan engineer']
-        },
-        {
-          id: 'j3',
-          badge: 'few',
-          badgeText: 'Pelamar Sedikit',
-          title: 'Sales Trainee Academy (Fresh Grad)',
-          company: 'Ruangguru',
-          abbr: 'RG',
-          color: '#2563eb',
-          cat: 'sales',
-          type: 'Magang',
-          mode: 'Hybrid',
-          city: 'Jakarta',
-          cityLabel: 'Jakarta Selatan',
-          exp: 'Min. Fresh Grad',
-          level: 'Fresh Grad',
-          salary: 'Magang Berbayar',
-          salaryFull: 'Magang Berbayar (Uang Saku)',
-          salaryMin: 4.5,
-          hasSalary: true,
-          portal: 'Dealls',
-          activeText: 'Aktif 1j lalu',
-          isTopCompany: true,
-          desc: 'Program pelatihan intensif bagi lulusan baru untuk belajar konsultasi pendidikan, komunikasi pelanggan, dan pencapaian target.',
-          reqs: ['Lulusan baru D3/S1 semua jurusan', 'Komunikatif & percaya diri presentasi', 'Siap ditempatkan secara hybrid']
-        },
-        {
-          id: 'j4',
-          badge: 'urgent',
-          badgeText: 'Butuh Cepat',
-          title: 'Staff Administrasi & Operasional',
-          company: 'Bank Mandiri',
-          abbr: 'BM',
-          color: '#1d4ed8',
-          cat: 'ops',
-          type: 'Penuh waktu',
-          mode: 'On-site',
-          city: 'Bandung',
-          cityLabel: 'Bandung',
-          exp: 'Min. Fresh Grad',
-          level: 'Fresh Grad',
-          salary: 'Rp 5,5–7 jt',
-          salaryFull: 'Rp 5.500.000 – 7.000.000',
-          salaryMin: 5.5,
-          hasSalary: true,
-          portal: 'Karirhub',
-          activeText: 'Aktif 4j lalu',
-          isTopCompany: true,
-          desc: 'Menangani verifikasi dokumen nasabah, penyusunan arsip transaksi, dan laporan operasional cabang harian.',
-          reqs: ['Pendidikan minimal D3/S1', 'Teliti dengan data & Excel', 'Bersedia penempatan area Bandung']
-        },
-        {
-          id: 'j5',
-          badge: 'few',
-          badgeText: 'Pelamar Sedikit',
-          title: 'Frontend Developer (React / TypeScript)',
-          company: 'Xendit Indonesia',
-          abbr: 'XN',
-          color: '#0ea5e9',
-          cat: 'tech',
-          type: 'Penuh waktu',
-          mode: 'Remote',
-          city: 'Remote',
-          cityLabel: 'Full Remote',
-          exp: 'Min. 1–3 Thn Pengalaman',
-          level: 'Junior',
-          salary: 'Rp 12–18 jt',
-          salaryFull: 'Rp 12.000.000 – 18.000.000',
-          salaryMin: 12,
-          hasSalary: true,
-          portal: 'Glints',
-          activeText: 'Aktif 3j lalu',
-          isTopCompany: true,
-          desc: 'Membangun antarmuka dashboard merchant berkecepatan tinggi menggunakan React, TypeScript, dan REST API.',
-          reqs: ['Menguasai React, TypeScript & CSS modern', 'Paham aksesibilitas web & manajemen state', 'Mandiri bekerja dalam tim remote']
-        },
-        {
-          id: 'j6',
-          badge: 'few',
-          badgeText: 'Pelamar Sedikit',
-          title: 'Finance & Accounting Intern',
-          company: 'Redwoods Digital',
-          abbr: 'RW',
-          color: '#141414',
-          cat: 'finance',
-          type: 'Magang',
-          mode: 'Hybrid',
-          city: 'Tangerang',
-          cityLabel: 'Tangerang Selatan',
-          exp: 'Mahasiswa / Fresh Grad',
-          level: 'Magang',
-          salary: 'Rp 2,2–3 jt',
-          salaryFull: 'Rp 2.200.000 – 3.000.000',
-          salaryMin: 2.2,
-          hasSalary: true,
-          portal: 'Kalibrr',
-          activeText: 'Aktif 1j lalu',
-          isTopCompany: false,
-          desc: 'Mendukung tim finance dalam pencatatan invoice klien, pengecekan klaim operasional, dan arsip perpajakan.',
-          reqs: ['Mahasiswa tingkat akhir / Fresh Graduate Akuntansi', 'Rapi menggunakan spreadsheet', 'Durasi magang 3–6 bulan']
-        },
-        {
-          id: 'j7',
-          badge: 'urgent',
-          badgeText: 'Butuh Cepat',
-          title: 'Digital Performance Marketing Specialist',
-          company: 'Tokopedia',
-          abbr: 'TP',
-          color: '#16a34a',
-          cat: 'marketing',
-          type: 'Penuh waktu',
-          mode: 'Hybrid',
-          city: 'Jakarta',
-          cityLabel: 'Jakarta Pusat',
-          exp: 'Min. 1–3 Thn Pengalaman',
-          level: 'Junior',
-          salary: 'Rp 8–11,5 jt',
-          salaryFull: 'Rp 8.000.000 – 11.500.000',
-          salaryMin: 8,
-          hasSalary: true,
-          portal: 'JobStreet',
-          activeText: 'Aktif 5j lalu',
-          isTopCompany: true,
-          desc: 'Merancang dan mengoptimalkan kampanye iklan berbayar di Meta Ads, Google Ads, dan TikTok Ads untuk akuisisi pengguna.',
-          reqs: ['Berpengalaman mengelola iklan digital & analisis ROAS', 'Terbiasa A/B testing materi kreatif', 'Analitis dengan Google Analytics / spreadsheet']
-        },
-        {
-          id: 'j8',
-          badge: 'few',
-          badgeText: 'Pelamar Sedikit',
-          title: 'Junior Data Analyst',
-          company: 'Shopee Indonesia',
-          abbr: 'SP',
-          color: '#ea580c',
-          cat: 'data',
-          type: 'Penuh waktu',
-          mode: 'On-site',
-          city: 'Jakarta',
-          cityLabel: 'Jakarta Selatan',
-          exp: 'Min. Fresh Grad',
-          level: 'Fresh Grad',
-          salary: 'Rp 8,5–12 jt',
-          salaryFull: 'Rp 8.500.000 – 12.000.000',
-          salaryMin: 8.5,
-          hasSalary: true,
-          portal: 'JobStreet',
-          activeText: 'Aktif 2j lalu',
-          isTopCompany: true,
-          desc: 'Mengolah data transaksi harian dengan SQL & Python untuk menyusun insight bisnis dan dashboard kinerja tim operasional.',
-          reqs: ['Kuat di SQL & visualisasi data (Looker / Tableau)', 'Sarjana Statistik, Matematika, TI, atau relevan', 'Mampu menjelaskan temuan data secara ringkas']
-        },
-        {
-          id: 'j9',
-          badge: 'urgent',
-          badgeText: 'Butuh Cepat',
-          title: 'Regional Operational Support',
-          company: 'Anteraja',
-          abbr: 'AJ',
-          color: '#c50000',
-          cat: 'ops',
-          type: 'Kontrak',
-          mode: 'On-site',
-          city: 'Medan',
-          cityLabel: 'Medan',
-          exp: 'Min. SMA/SMK / D3',
-          level: 'Fresh Grad',
-          salary: 'Tidak Ditampilkan',
-          salaryFull: 'Tidak Ditampilkan oleh Perusahaan',
-          salaryMin: 0,
-          hasSalary: false,
-          portal: 'Karirhub',
-          activeText: 'Aktif 5j lalu',
-          isTopCompany: false,
-          desc: 'Memastikan kelancaran sortir pengiriman harian, koordinasi kurir area, serta pemantauan SLA pengiriman kota.',
-          reqs: ['Terbiasa bekerja di lapangan & koordinasi tim', 'Siap bekerja sistem shift', 'Domisili Medan & sekitarnya']
-        },
-        {
-          id: 'j10',
-          badge: 'few',
-          badgeText: 'Pelamar Sedikit',
-          title: 'Social Media & Content Creator Intern',
-          company: 'Blibli.com',
-          abbr: 'BL',
-          color: '#2563eb',
-          cat: 'marketing',
-          type: 'Magang',
-          mode: 'Hybrid',
-          city: 'Jakarta',
-          cityLabel: 'Jakarta Barat',
-          exp: 'Mahasiswa / Fresh Grad',
-          level: 'Magang',
-          salary: 'Rp 3–4 jt',
-          salaryFull: 'Rp 3.000.000 – 4.000.000',
-          salaryMin: 3,
-          hasSalary: true,
-          portal: 'Glints',
-          activeText: 'Aktif 3j lalu',
-          isTopCompany: true,
-          desc: 'Membuat ide konten video pendek Reels/TikTok, menulis caption menarik, dan menganalisis tren media sosial.',
-          reqs: ['Kreatif mengikuti tren konten digital', 'Bisa editing video dasar (CapCut/Premiere)', 'Sertakan tautan portofolio karya']
-        },
-        {
-          id: 'j11',
-          badge: 'few',
-          badgeText: 'Pelamar Sedikit',
-          title: 'Field Education Consultant',
-          company: 'Ruangguru',
-          abbr: 'RG',
-          color: '#2563eb',
-          cat: 'sales',
-          type: 'Kontrak',
-          mode: 'On-site',
-          city: 'Surabaya',
-          cityLabel: 'Surabaya',
-          exp: 'Min. 1–3 Thn Pengalaman',
-          level: 'Junior',
-          salary: 'Rp 5,2–7,5 jt',
-          salaryFull: 'Rp 5.200.000 – 7.500.000',
-          salaryMin: 5.2,
-          hasSalary: true,
-          portal: 'Dealls',
-          activeText: 'Aktif 1j lalu',
-          isTopCompany: true,
-          desc: 'Memperkenalkan program belajar ke sekolah serta memberikan konsultasi solusi belajar kepada orang tua & siswa.',
-          reqs: ['Memiliki kendaraan pribadi & SIM C/A', 'Berorientasi target & ramah saat presentasi', 'Penempatan area Surabaya']
-        },
-        {
-          id: 'j12',
-          badge: 'urgent',
-          badgeText: 'Butuh Cepat',
-          title: 'Backend Engineer (Node.js / Go)',
-          company: 'PT Esensi Solusi Buana',
-          abbr: 'ES',
-          color: '#0f766e',
-          cat: 'tech',
-          type: 'Penuh waktu',
-          mode: 'Hybrid',
-          city: 'Tangerang',
-          cityLabel: 'Tangerang',
-          exp: 'Min. 3–5 Thn Pengalaman',
-          level: 'Menengah',
-          salary: 'Tidak Ditampilkan',
-          salaryFull: 'Tidak Ditampilkan oleh Perusahaan',
-          salaryMin: 0,
-          hasSalary: false,
-          portal: 'Kalibrr',
-          activeText: 'Aktif 6j lalu',
-          isTopCompany: false,
-          desc: 'Merancang layanan API transaksi POS & integrasi cloud yang stabil untuk ribuan mitra restoran.',
-          reqs: ['Pengalaman 3+ tahun dengan Node.js atau Go', 'Menguasai PostgreSQL, Redis & arsitektur microservice', 'Berpengalaman di sistem transaksi skala besar']
-        },
-        {
-          id: 'j13',
-          badge: 'few',
-          badgeText: 'Pelamar Sedikit',
-          title: 'Data Entry & Catalog Specialist',
-          company: 'PT Trident Pro',
-          abbr: 'TP',
-          color: '#4e4e52',
-          cat: 'ops',
-          type: 'Penuh waktu',
-          mode: 'Remote',
-          city: 'Remote',
-          cityLabel: 'Remote (Indonesia)',
-          exp: 'Min. SMA/SMK / Fresh Grad',
-          level: 'Fresh Grad',
-          salary: 'Rp 5–6,2 jt',
-          salaryFull: 'Rp 5.000.000 – 6.200.000',
-          salaryMin: 5,
-          hasSalary: true,
-          portal: 'Glints',
-          activeText: 'Aktif 4j lalu',
-          isTopCompany: false,
-          desc: 'Memperbarui katalog produk marketplace, mengecek kelengkapan deskripsi, serta merapikan sheet stok harian.',
-          reqs: ['Teliti & cekatan mengetik dan menggunakan Excel', 'Koneksi internet stabil di rumah', 'Terbuka untuk lulusan baru']
-        },
-        {
-          id: 'j14',
-          badge: 'few',
-          badgeText: 'Pelamar Sedikit',
-          title: 'Graphic & Motion Designer',
-          company: 'Studio Kreasi Nusantara',
-          abbr: 'SK',
-          color: '#c50000',
-          cat: 'design',
-          type: 'Kontrak',
-          mode: 'Remote',
-          city: 'Remote',
-          cityLabel: 'Remote / Bandung',
-          exp: 'Min. 1–3 Thn Pengalaman',
-          level: 'Junior',
-          salary: 'Rp 6,5–9 jt',
-          salaryFull: 'Rp 6.500.000 – 9.000.000',
-          salaryMin: 6.5,
-          hasSalary: true,
-          portal: 'Dealls',
-          activeText: 'Aktif 8j lalu',
-          isTopCompany: false,
-          desc: 'Mendesain materi visual kampanye produk, micro-animation media sosial, dan aset UI pendukung brand.',
-          reqs: ['Menguasai Figma, Illustrator & After Effects', 'Melampirkan portofolio desain terbaru', 'Komunikatif dalam revisi proyek jarak jauh']
-        },
-        {
-          id: 'j15',
-          badge: 'urgent',
-          badgeText: 'Butuh Cepat',
-          title: 'People & HR Recruitment Generalist',
-          company: 'Foundit Partner Tech',
-          abbr: 'FP',
-          color: '#141414',
-          cat: 'ops',
-          type: 'Penuh waktu',
-          mode: 'Hybrid',
-          city: 'Jakarta',
-          cityLabel: 'Jakarta Pusat',
-          exp: 'Min. 1–3 Thn Pengalaman',
-          level: 'Junior',
-          salary: 'Rp 7–9,5 jt',
-          salaryFull: 'Rp 7.000.000 – 9.500.000',
-          salaryMin: 7,
-          hasSalary: true,
-          portal: 'JobStreet',
-          activeText: 'Aktif 3j lalu',
-          isTopCompany: false,
-          desc: 'Mengelola proses rekrutmen end-to-end dari screening CV hingga penjadwalan wawancara user dan onboarding karyawan baru.',
-          reqs: ['S1 Psikologi / Manajemen SDM', 'Berpengalaman menangani rekrutmen posisi digital/operasional', 'Rapi dalam administrasi BPJS & kontrak']
-        }
-      ];
+      const K = window.KarirJobs;
+      const JOBS = K ? K.JOBS : [];
 
       const SVG = {
         zap: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>',
@@ -1472,12 +1079,7 @@
       };
 
       const STORAGE_KEY = 'karirinfo_saved_ids_v1';
-      let savedIds = new Set();
-      try {
-        savedIds = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'));
-      } catch (e) {
-        savedIds = new Set();
-      }
+      let savedIds = K ? K.getSavedIds() : new Set();
 
       const state = {
         keyword: '',
@@ -1506,6 +1108,7 @@
         stickyCount: document.getElementById('dlStickyCount'),
         modeBtns: document.querySelectorAll('.ki-mode-btn'),
         aiBar: document.getElementById('dlAiBar'),
+        aiGuide: document.getElementById('dlAiGuide'),
         aiInput: document.getElementById('dlAiInput'),
         savedBtn: document.getElementById('dlSavedBtn'),
         savedCount: document.getElementById('dlSavedCount'),
@@ -1527,109 +1130,25 @@
         resultSummary: document.getElementById('dlResultSummary'),
         activeChips: document.getElementById('dlActiveChips'),
         focusSearchBtn: document.getElementById('dlFocusSearchBtn'),
-        backTop: document.getElementById('dlBackTop'),
-        modal: document.getElementById('dlJobModal'),
-        modalClose: document.getElementById('dlModalClose'),
-        modalPortal: document.getElementById('dlModalPortal'),
-        modalTitle: document.getElementById('dlModalTitle'),
-        modalCompany: document.getElementById('dlModalCompany'),
-        modalMode: document.getElementById('dlModalMode'),
-        modalExp: document.getElementById('dlModalExp'),
-        modalSalary: document.getElementById('dlModalSalary'),
-        modalDesc: document.getElementById('dlModalDesc'),
-        modalReqs: document.getElementById('dlModalReqs'),
-        modalSaveBtn: document.getElementById('dlModalSaveBtn')
+        backTop: document.getElementById('dlBackTop')
       };
-
-      let activeModalJobId = null;
 
       function syncSavedCounters() {
         if (el.savedCount) el.savedCount.textContent = String(savedIds.size);
         if (el.headerSavedCount) el.headerSavedCount.textContent = String(savedIds.size);
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify([...savedIds]));
-        } catch (e) {}
+        if (K) K.setSavedIds(savedIds);
       }
 
       function toggleSave(id) {
-        if (savedIds.has(id)) savedIds.delete(id);
-        else savedIds.add(id);
-        /* Below-Board Interactive Modules: Featured Companies, Dark Toolkit Stage, Tabbed Directory */
-      document.querySelectorAll('[data-company-filter]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const company = btn.getAttribute('data-company-filter') || '';
-          state.quick = '';
-          resetAllFilters();
-          state.keyword = company;
-          if (el.keywordInput) el.keywordInput.value = company;
-          renderJobs();
-          document.getElementById('loker-terbaru').scrollIntoView({ behavior: 'smooth' });
-        });
-      });
-
-      const TOOLKIT_STAGES = [
-        {
-          img: 'assets/genz-ai-search.jpg',
-          tag: '01 · ANALISIS CV AI',
-          caption: 'Skor 4 bagian HRD untuk CV PDF & ekspor Canva'
-        },
-        {
-          img: 'assets/genz-career-win.jpg',
-          tag: '02 · SURAT LAMARAN GRATIS',
-          caption: 'Draf lamaran ID & EN siap kirim 0 poin selamanya'
-        },
-        {
-          img: 'assets/genz-interview.jpg',
-          tag: '03 · PERSIAPAN INTERVIEW',
-          caption: 'Kisi-kisi pertanyaan HRD & panduan negosiasi gaji'
+        if (K) {
+          K.toggleSavedJob(id);
+          savedIds = K.getSavedIds();
+        } else {
+          if (savedIds.has(id)) savedIds.delete(id);
+          else savedIds.add(id);
         }
-      ];
-      const toolkitSteps = document.querySelectorAll('#dlToolkitSteps .ki-toolkit-step[data-step]');
-      const toolkitImg = document.getElementById('dlToolkitImg');
-      const toolkitTag = document.getElementById('dlToolkitTag');
-      const toolkitCaption = document.getElementById('dlToolkitCaption');
-
-      toolkitSteps.forEach(stepEl => {
-        const trigger = stepEl.querySelector('.ki-toolkit-trigger');
-        if (!trigger) return;
-        trigger.addEventListener('click', () => {
-          const idx = Number(stepEl.getAttribute('data-step') || 0);
-          toolkitSteps.forEach(item => {
-            const active = item === stepEl;
-            item.classList.toggle('is-active', active);
-            const t = item.querySelector('.ki-toolkit-trigger');
-            if (t) t.setAttribute('aria-expanded', String(active));
-          });
-          const data = TOOLKIT_STAGES[idx];
-          if (data) {
-            if (toolkitImg) toolkitImg.src = data.img;
-            if (toolkitTag) toolkitTag.textContent = data.tag;
-            if (toolkitCaption) toolkitCaption.textContent = data.caption;
-          }
-        });
-      });
-
-      const dirTabs = document.querySelectorAll('.ki-dir-tab[data-dir-tab]');
-      const dirPanels = document.querySelectorAll('.ki-dir-panel[data-dir-panel]');
-      dirTabs.forEach(tab => {
-        tab.addEventListener('click', () => {
-          const target = tab.getAttribute('data-dir-tab');
-          dirTabs.forEach(t => {
-            const active = t === tab;
-            t.classList.toggle('is-active', active);
-            t.setAttribute('aria-selected', String(active));
-          });
-          dirPanels.forEach(p => {
-            p.hidden = p.getAttribute('data-dir-panel') !== target;
-          });
-        });
-      });
-
-      syncSavedCounters();
+        syncSavedCounters();
         renderJobs();
-        if (activeModalJobId === id && el.modalSaveBtn) {
-          el.modalSaveBtn.textContent = savedIds.has(id) ? 'Tersimpan' : 'Simpan Loker';
-        }
       }
 
       function getFilteredJobs() {
@@ -1706,7 +1225,7 @@
                 '<span class="ki-card-comp__label">' + (job.hasSalary ? 'Estimasi Gaji' : 'Kompensasi') + '</span>' +
                 '<strong class="ki-card-comp__val tnum' + (job.hasSalary ? ' is-open' : '') + '">' + job.salary + '</strong>' +
               '</div>' +
-              '<span class="ki-card-detail"><span>Detail</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' +
+              '<a href="loker-detail.html?id=' + encodeURIComponent(job.id) + '" class="ki-card-detail"><span>Detail</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>' +
             '</div>' +
           '</article>'
         );
@@ -1797,13 +1316,22 @@
         if (list.length === 0) {
           el.jobsTop.innerHTML =
             '<div class="ki-empty">' +
-              '<strong>Belum ada contoh loker yang cocok dengan kombinasi filter ini.</strong>' +
-              '<p>Coba reset filter atau gunakan mode Cari Pakai AI untuk hasil lebih luas.</p>' +
-              '<button type="button" class="ki-strip-cta" id="dlInlineReset">Reset Semua Filter</button>' +
+              '<div class="ki-empty__icon" aria-hidden="true">' +
+                '<svg width="24" height="24" viewBox="0 0 24 24" fill="none">' +
+                  '<circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2.1"/>' +
+                  '<path d="M20 20l-3.8-3.8" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>' +
+                '</svg>' +
+              '</div>' +
+              '<strong>Belum ada lowongan yang pas dengan filter ini</strong>' +
+              '<p>Klik ikon hapus pada chip filter di atas untuk melonggarkan pencarian, atau gunakan AI CV Review untuk mencocokkan profilmu.</p>' +
+              '<div class="ki-empty__actions">' +
+                '<button type="button" class="ki-strip-cta" id="dlInlineReset">Atur Ulang Semua Filter</button>' +
+                '<a href="cv.html#cek-cv" class="ki-empty__alt">Coba AI CV Review &rarr;</a>' +
+              '</div>' +
             '</div>';
           el.jobsMore.innerHTML = '';
           if (el.loadMoreBtn) el.loadMoreBtn.hidden = true;
-          el.resultSummary.textContent = '0 lowongan cocok pada contoh katalog ini';
+          el.resultSummary.textContent = 'Menampilkan 0 lowongan sesuai filter';
           const ir = document.getElementById('dlInlineReset');
           if (ir) ir.addEventListener('click', resetAllFilters);
           return;
@@ -1829,25 +1357,9 @@
           : 'Menampilkan ' + (topSlice.length + moreSlice.length) + ' dari 16.912+ lowongan resmi terverifikasi';
       }
 
-      function openJobModal(jobId) {
-        const job = JOBS.find(j => j.id === jobId);
-        if (!job || !el.modal) return;
-        activeModalJobId = job.id;
-        el.modalPortal.textContent = job.portal + ' · Terverifikasi';
-        el.modalTitle.textContent = job.title;
-        el.modalCompany.textContent = job.company + ' · ' + job.cityLabel;
-        el.modalMode.textContent = job.type + ' · ' + job.mode;
-        el.modalExp.textContent = job.exp;
-        el.modalSalary.textContent = job.salaryFull;
-        el.modalDesc.textContent = job.desc;
-        el.modalReqs.innerHTML = job.reqs.map(r => '<li>' + r + '</li>').join('');
-        el.modalSaveBtn.textContent = savedIds.has(job.id) ? 'Tersimpan' : 'Simpan Loker';
-        el.modal.hidden = false;
-      }
-
-      function closeJobModal() {
-        if (el.modal) el.modal.hidden = true;
-        activeModalJobId = null;
+      function openJobDetail(jobId) {
+        if (!jobId) return;
+        window.location.href = 'loker-detail.html?id=' + encodeURIComponent(jobId);
       }
 
       function resetAllFilters() {
@@ -1943,8 +1455,17 @@
           });
           if (el.searchForm) el.searchForm.hidden = isAi;
           if (el.aiBar) el.aiBar.hidden = !isAi;
+          if (el.aiGuide) el.aiGuide.hidden = !isAi;
           if (isAi && el.aiInput) el.aiInput.focus();
           else if (!isAi && el.keywordInput) el.keywordInput.focus();
+        });
+      });
+
+      document.querySelectorAll('.ki-ai-prompt-chip[data-ai-prompt]').forEach(chip => {
+        chip.addEventListener('click', () => {
+          const prompt = chip.getAttribute('data-ai-prompt') || '';
+          if (el.aiInput) el.aiInput.value = prompt;
+          applyAiPrompt(prompt);
         });
       });
 
@@ -2075,25 +1596,19 @@
           toggleSave(saveBtn.getAttribute('data-save'));
           return;
         }
+        if (e.target.closest('a.ki-card-detail')) {
+          return;
+        }
         const card = e.target.closest('.ki-job-card[data-job-id]');
         if (card) {
-          openJobModal(card.getAttribute('data-job-id'));
+          openJobDetail(card.getAttribute('data-job-id'));
         }
       });
 
-      if (el.modalClose) el.modalClose.addEventListener('click', closeJobModal);
-      if (el.modal) {
-        el.modal.addEventListener('click', (e) => {
-          if (e.target === el.modal) closeJobModal();
-        });
-      }
-      if (el.modalSaveBtn) {
-        el.modalSaveBtn.addEventListener('click', () => {
-          if (activeModalJobId) toggleSave(activeModalJobId);
-        });
-      }
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') closeJobModal();
+        if (e.key === 'Enter' && document.activeElement && document.activeElement.matches('.ki-job-card[data-job-id]')) {
+          openJobDetail(document.activeElement.getAttribute('data-job-id'));
+        }
       });
 
       if (el.backTop) {
@@ -2310,6 +1825,53 @@
           });
         });
       });
+
+      // Deep-link URL query parameter support (?saved=1, ?portal=, ?cat=, ?q=, ?mode=ai)
+      (function applyUrlParams() {
+        const params = new URLSearchParams(window.location.search);
+        let shouldScroll = false;
+
+        if (params.get('saved') === '1') {
+          state.savedOnly = true;
+          if (el.savedBtn) {
+            el.savedBtn.classList.add('is-on');
+            el.savedBtn.setAttribute('aria-pressed', 'true');
+          }
+          shouldScroll = true;
+        }
+        const qPortal = params.get('portal');
+        if (qPortal && el.portalFilter) {
+          state.portal = qPortal;
+          el.portalFilter.value = qPortal;
+          shouldScroll = true;
+        }
+        const qCat = params.get('cat');
+        if (qCat) {
+          state.cat = qCat;
+          el.catPills.forEach(p => {
+            const match = p.getAttribute('data-cat') === qCat;
+            p.classList.toggle('is-active', match);
+            p.setAttribute('aria-selected', String(match));
+          });
+          shouldScroll = true;
+        }
+        const qKw = params.get('q');
+        if (qKw) {
+          state.keyword = qKw;
+          if (el.keywordInput) el.keywordInput.value = qKw;
+          shouldScroll = true;
+        }
+        if (params.get('mode') === 'ai') {
+          const aiToggle = document.getElementById('dlAiToggleBtn');
+          if (aiToggle) aiToggle.click();
+        }
+        if (shouldScroll) {
+          const board = document.getElementById('loker-terbaru');
+          if (board) {
+            setTimeout(() => board.scrollIntoView({ behavior: 'smooth' }), 120);
+          }
+        }
+      })();
 
       syncSavedCounters();
       renderJobs();

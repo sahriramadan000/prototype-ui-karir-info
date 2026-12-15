@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Detail Lowongan — Karir Info</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="ki-body ki-detail-body">
+
+  <!-- TOP PROMO & PORTAL UPDATE ANNOUNCEMENT BAR -->
+  <div class="ki-topbar" role="region" aria-label="Informasi Promo &amp; Pembaruan">
+    <div class="container ki-topbar__inner">
+      <div class="ki-topbar__msg">
+        <span class="ki-topbar__tag">BONUS AKUN BARU</span>
+        <span>Daftar gratis pakai Google &amp; langsung klaim +30 Poin untuk Surat Lamaran &amp; Persiapan Interview.</span>
+      </div>
+      <div class="ki-topbar__right">
+        <span class="ki-topbar__meta">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 22c5.52 0 10-4.48 10-10S17.52 2 12 2 2 6.48 2 12s4.48 10 10 10z" stroke="currentColor" stroke-width="2"/>
+            <path d="M12 6v6l4 2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Update lowongan baru tiap jam</span>
+        </span>
+        <a href="login.html" class="ki-topbar__cta">
+          <span>Klaim +30 Poin</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- EDITORIAL BOTTOM-RAIL CRIMSON HEADER -->
+  <header class="dl-nav" id="landingNav">
+    <div class="container dl-nav__inner">
+      <div class="dl-nav__left">
+        <a href="index.html" class="dl-brand">
+          <span class="dl-brand__mark" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
+              <path d="M5 17L15 7M15 7H8.5M15 7v6.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="18.5" cy="17.5" r="2.2" fill="currentColor"/>
+            </svg>
+          </span>
+          <span class="dl-brand__name">Karir Info</span>
+        </a>
+
+        <span class="dl-nav__sep" aria-hidden="true"></span>
+
+        <nav class="dl-links" aria-label="Navigasi Utama">
+          <a href="index.html#loker-terbaru" class="dl-link is-active">Loker</a>
+          <a href="cv.html" class="dl-link">
+            <span>Cek CV</span>
+            <sup class="dl-link__sup">AI</sup>
+          </a>
+          <a href="tracker.html" class="dl-link">Tracker</a>
+          <a href="panduan.html" class="dl-link">Panduan</a>
+          <a href="harga.html" class="dl-link">Harga</a>
+        </nav>
+      </div>
+
+      <div class="dl-nav__right">
+        <button type="button" class="dl-nav-saved" id="dlHeaderSavedBtn" title="Lihat lowongan tersimpan">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          </svg>
+          <span>Tersimpan</span>
+          <span class="dl-nav-saved__count tnum" id="dlHeaderSavedCount">0</span>
+        </button>
+
+        <span class="dl-nav__sep dl-nav__sep--right" aria-hidden="true"></span>
+
+        <a href="login.html" class="dl-nav-cta">
+          <span>Mulai Sekarang</span>
+          <span class="dl-nav-cta__icon" aria-hidden="true">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
+              <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </a>
+
+        <button type="button" class="dl-mobile-toggle" id="mobileMenuToggle" aria-expanded="false" aria-controls="mobileMenuDrawer" aria-label="Buka Menu Navigasi">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div class="nav-mobile-drawer" id="mobileMenuDrawer" hidden>
+      <div class="container nav-mobile-drawer__inner">
+        <div class="mobile-group">
+          <div class="mobile-group__label">Cari Lowongan</div>
+          <a href="index.html#loker-terbaru" class="mobile-link" data-close-mobile>Semua Loker Aktif (16.912+)</a>
+        </div>
+        <div class="mobile-group">
+          <div class="mobile-group__label">Persiapan Karier</div>
+          <a href="cv.html#cek-cv" class="mobile-link" data-close-mobile>Cek &amp; Skor CV (PDF / Canva)</a>
+          <a href="tracker.html" class="mobile-link" data-close-mobile>Pelacak Lamaran (Tracker)</a>
+          <a href="panduan.html" class="mobile-link" data-close-mobile>Panduan Wawancara HRD</a>
+          <a href="harga.html" class="mobile-link" data-close-mobile>Harga &amp; Poin (+30 Gratis)</a>
+        </div>
+        <div class="mobile-cta-row">
+          <a href="login.html" class="btn btn-lime" style="flex:1;justify-content:center;">Mulai Sekarang dengan Google</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN DETAIL + AI COPILOT WORKSPACE -->
+  <main class="ki-detail-page">
+    <div class="container">
+      <!-- Breadcrumb Bar -->
+      <div class="ki-detail-crumb">
+        <a href="index.html#loker-terbaru" class="ki-detail-back">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M19 12H5M11 6l-6 6 6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Kembali ke Semua Lowongan</span>
+        </a>
+        <div class="ki-detail-origin">
+          <span>Sumber Asli: <strong id="kdSourcePortal">Glints</strong></span>
+          <span aria-hidden="true">&middot;</span>
+          <span id="kdSourceUpdated">Aktif 2j lalu</span>
+        </div>
+      </div>
+
+      <!-- 2-Column Job Detail & AI Copilot Layout -->
+      <div class="ki-detail-grid">
+        <!-- Left Main Job Card -->
+        <article class="ki-detail-main">
+          <div class="ki-detail-head">
+            <span class="ki-co-badge ki-co-badge--lg" id="kdCoBadge" style="--co-accent:#16a34a;">ID</span>
+            <div class="ki-detail-head__meta">
+              <div class="ki-detail-badges">
+                <span class="ki-detail-badge ki-detail-badge--accent" id="kdPrimaryBadge">Butuh Cepat</span>
+                <span class="ki-detail-badge ki-detail-badge--portal" id="kdPortalCatBadge">Glints &middot; Finance</span>
+                <span class="ki-detail-badge ki-detail-badge--time" id="kdPostedBadge">Tayang Hari Ini</span>
+              </div>
+              <h1 class="ki-detail-title" id="kdTitle">Finance, Accounting &amp; Tax Staff</h1>
+              <div class="ki-detail-company">
+                <span id="kdCompany">PT Indosaku Digital Teknologi</span>
+                <span class="ki-verified" title="Sumber Resmi Terverifikasi" aria-label="Terverifikasi">
+                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <span class="ki-detail-company__sep" aria-hidden="true">&middot;</span>
+                <span id="kdCityText">Tangerang Selatan</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3 Summary Stat Boxes -->
+          <div class="ki-detail-stats">
+            <div class="ki-detail-stat">
+              <small>Lokasi &amp; Sistem Kerja</small>
+              <strong id="kdLocMode">On-site &middot; Tangerang Selatan</strong>
+            </div>
+            <div class="ki-detail-stat">
+              <small>Tipe &amp; Level</small>
+              <strong id="kdTypeLevel">Penuh waktu &middot; Junior</strong>
+            </div>
+            <div class="ki-detail-stat">
+              <small>Estimasi Gaji</small>
+              <strong id="kdSalary" class="tnum is-open">Rp 7.500.000 &ndash; 10.000.000</strong>
+            </div>
+          </div>
+
+          <!-- Primary CTA Row -->
+          <div class="ki-detail-actions">
+            <a href="https://glints.com/id/opportunities/jobs/explore" target="_blank" rel="noopener noreferrer" class="ki-detail-apply" id="kdApplyBtn">
+              <span id="kdApplyText">Lamar di Portal Glints</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+
+            <button type="button" class="ki-detail-share" id="kdShareBtn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="18" cy="5" r="3" stroke="currentColor" stroke-width="2"/>
+                <circle cx="6" cy="12" r="3" stroke="currentColor" stroke-width="2"/>
+                <circle cx="18" cy="19" r="3" stroke="currentColor" stroke-width="2"/>
+                <path d="M8.6 13.5l6.8 3.9M15.4 6.6l-6.8 3.9" stroke="currentColor" stroke-width="2"/>
+              </svg>
+              <span>Bagikan Lowongan</span>
+            </button>
+          </div>
+
+          <!-- Report Closed Job Action & Inline Form -->
+          <div class="ki-detail-report-wrap">
+            <button type="button" class="ki-detail-report" id="kdReportBtn" aria-expanded="false">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 21V4h11l-1.5 4L15 12H4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Lowongan sudah tutup? Laporkan</span>
+            </button>
+
+            <div class="ki-detail-report-box" id="kdReportBox" hidden>
+              <div class="ki-detail-report-box__top">
+                <strong>Laporkan Status Lowongan</strong>
+                <button type="button" class="ki-detail-report-close" id="kdReportCloseBtn" aria-label="Tutup form laporan">Batal</button>
+              </div>
+              <div class="ki-detail-report-opts" role="radiogroup" aria-label="Alasan laporan">
+                <label class="ki-report-opt">
+                  <input type="radio" name="reportReason" value="Sudah tutup di portal sumber" checked />
+                  <span>Sudah tutup di portal sumber</span>
+                </label>
+                <label class="ki-report-opt">
+                  <input type="radio" name="reportReason" value="Tautan error atau tidak ditemukan" />
+                  <span>Tautan error atau tidak ditemukan</span>
+                </label>
+                <label class="ki-report-opt">
+                  <input type="radio" name="reportReason" value="Informasi gaji/lokasi tidak sesuai" />
+                  <span>Informasi gaji atau lokasi tidak sesuai</span>
+                </label>
+              </div>
+              <button type="button" class="ki-detail-report-submit" id="kdReportSubmitBtn">Kirim Laporan</button>
+            </div>
+          </div>
+
+          <hr class="ki-detail-divider" />
+
+          <!-- Role Summary -->
+          <section class="ki-detail-section" aria-labelledby="kdDescHeading">
+            <h2 id="kdDescHeading">Ringkasan Peran</h2>
+            <p class="ki-detail-desc" id="kdDesc"></p>
+          </section>
+
+          <!-- Skills Matched vs Missing -->
+          <section class="ki-detail-section" aria-labelledby="kdSkillsHeading">
+            <h2 id="kdSkillsHeading">Keahlian yang Dicari</h2>
+            <div class="ki-detail-skills" id="kdSkills"></div>
+          </section>
+
+          <!-- Qualifications & Source Details -->
+          <section class="ki-detail-section" aria-labelledby="kdReqsHeading">
+            <h2 id="kdReqsHeading">Kualifikasi &amp; Deskripsi Asli dari <span id="kdPortalName">Glints</span></h2>
+            <ul class="ki-detail-reqs" id="kdReqs"></ul>
+          </section>
+        </article>
+
+        <!-- Right AI Copilot Rail -->
+        <aside class="ki-detail-rail" aria-label="Asisten Lamaran AI">
+          <!-- Card 1: 1-Click Save to Tracker -->
+          <section class="ki-copilot-card">
+            <div class="ki-copilot-card__head">
+              <span class="ki-copilot-eyebrow">PELACAK LAMARAN</span>
+              <span class="ki-copilot-meta">1-Klik Simpan</span>
+            </div>
+            <button type="button" class="ki-tracker-btn" id="kdTrackerBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/>
+              </svg>
+              <span id="kdTrackerText">Simpan ke Tracker</span>
+            </button>
+            <a href="tracker.html" class="ki-tracker-open" id="kdOpenTrackerLink" hidden>Buka Papan Tracker &rarr;</a>
+          </section>
+
+          <!-- Card 2: CV Match Score Dark Card -->
+          <section class="ki-match-card">
+            <div class="ki-match-card__top">
+              <div>
+                <span class="ki-match-pill">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M12 3l1.8 4.8L19 9.6l-5.2 1.8L12 16.5l-1.8-5.1L5 9.6l5.2-1.8L12 3z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                  </svg>
+                  <span>Skor Kecocokan CV</span>
+                </span>
+                <h2>Evaluasi Profil &times; Lowongan</h2>
+              </div>
+              <div class="ki-match-score-box">
+                <strong class="tnum" id="kdMatchOverall">89%</strong>
+                <span>Kecocokan</span>
+              </div>
+            </div>
+
+            <div class="ki-match-bars">
+              <div class="ki-match-row">
+                <div class="ki-match-row__head">
+                  <span>Relevansi Pengalaman</span>
+                  <strong class="tnum" id="kdMatchExpVal">90%</strong>
+                </div>
+                <div class="ki-match-bar"><span id="kdMatchExpBar" style="width:90%"></span></div>
+              </div>
+              <div class="ki-match-row">
+                <div class="ki-match-row__head">
+                  <span>Kecocokan Skill</span>
+                  <strong class="tnum" id="kdMatchSkillVal">86%</strong>
+                </div>
+                <div class="ki-match-bar"><span id="kdMatchSkillBar" style="width:86%"></span></div>
+              </div>
+              <div class="ki-match-row">
+                <div class="ki-match-row__head">
+                  <span>Kecocokan Lokasi &amp; Level</span>
+                  <strong class="tnum" id="kdMatchLocVal">92%</strong>
+                </div>
+                <div class="ki-match-bar"><span id="kdMatchLocBar" style="width:92%"></span></div>
+              </div>
+            </div>
+
+            <a href="cv.html#cek-cv" class="ki-match-card__foot">
+              <span>Ingin naikkan skor? Cek CV AI</span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          </section>
+
+          <!-- Card 3: AI Tactical Tips -->
+          <section class="ki-copilot-card">
+            <div class="ki-copilot-card__head">
+              <h3>Saran Taktis AI untuk Melamar</h3>
+              <span class="ki-copilot-badge">2 Poin &middot; Cache</span>
+            </div>
+            <ul class="ki-tactical-list" id="kdTacticalTips"></ul>
+          </section>
+
+          <!-- Card 4: Cover Letter Draft Copilot -->
+          <section class="ki-copilot-card">
+            <div class="ki-copilot-card__head">
+              <h3>Draf Surat Lamaran (Cover Letter)</h3>
+              <span class="ki-copilot-badge ki-copilot-badge--red">Template Pintar &middot; 0 Poin</span>
+            </div>
+
+            <div class="ki-cover-toggles">
+              <div class="ki-cover-group" role="group" aria-label="Bahasa surat lamaran">
+                <button type="button" class="ki-cover-pill is-active" data-lang="id">Indonesia</button>
+                <button type="button" class="ki-cover-pill" data-lang="en">English</button>
+              </div>
+              <div class="ki-cover-group" role="group" aria-label="Gaya bahasa surat">
+                <button type="button" class="ki-cover-pill is-active" data-tone="semi">Semi-Formal</button>
+                <button type="button" class="ki-cover-pill" data-tone="formal">Formal</button>
+              </div>
+            </div>
+
+            <textarea id="kdCoverText" class="ki-cover-textarea" rows="6" aria-label="Isi draf surat lamaran"></textarea>
+
+            <div class="ki-cover-actions">
+              <button type="button" class="ki-cover-copy" id="kdCopyCoverBtn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="9" y="9" width="12" height="12" rx="2" stroke="currentColor" stroke-width="2"/>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="2"/>
+                </svg>
+                <span>Salin Surat</span>
+              </button>
+              <button type="button" class="ki-cover-variant" id="kdVariantCoverBtn">Variasi Kalimat</button>
+            </div>
+          </section>
+        </aside>
+      </div>
+
+      <!-- Related Jobs Strip -->
+      <section class="ki-related-sec" aria-label="Lowongan Serupa Lainnya">
+        <div class="ki-related-head">
+          <div>
+            <span class="ki-board-eyebrow">REKOMENDASI TERKAIT</span>
+            <h2>Lowongan Serupa Lainnya</h2>
+          </div>
+          <a href="index.html#loker-terbaru" class="ki-board-meta__link">
+            <span>Lihat Semua Loker</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+        <div class="ki-related-grid" id="kdRelatedGrid"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Toast Feedback -->
+  <div class="ki-toast" id="kdToast" role="status" aria-live="polite" hidden></div>
+
+  <!-- ARCHITECTURAL CRIMSON BOOKEND FOOTER -->
+  <footer class="ki-footer ki-footer--crimson">
+    <div class="ki-footer__wrap">
+      <div class="ki-footer__surface">
+        <div class="ki-footer__notch">
+          <svg class="ki-footer__notch-svg" viewBox="0 0 236 44" fill="none" aria-hidden="true">
+            <path d="M0 0H236C206 0 198 44 168 44H68C38 44 30 0 0 0Z" fill="#F3F4F6"/>
+          </svg>
+          <button type="button" class="ki-footer__top-btn" id="dlFooterTopBtn" aria-label="Kembali ke atas">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 19V5M6 11l6-6 6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Ke Atas</span>
+          </button>
+        </div>
+
+        <svg class="ki-footer__backdrop" viewBox="0 0 1440 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g stroke="rgba(255, 255, 255, 0.09)" stroke-width="1" fill="none">
+            <line x1="-80" y1="460" x2="380" y2="0" />
+            <line x1="200" y1="460" x2="660" y2="0" />
+            <line x1="480" y1="460" x2="940" y2="0" />
+            <line x1="760" y1="460" x2="1220" y2="0" />
+            <line x1="1040" y1="460" x2="1500" y2="0" />
+            <circle cx="140" cy="350" r="120" />
+            <circle cx="140" cy="350" r="200" />
+            <circle cx="140" cy="350" r="290" />
+            <circle cx="1290" cy="120" r="130" />
+            <circle cx="1290" cy="120" r="210" />
+            <circle cx="1290" cy="120" r="300" />
+          </g>
+          <path d="M0 0L420 0L240 240L0 330Z" fill="rgba(255, 255, 255, 0.045)" />
+          <path d="M920 0L1440 0L1440 310L1140 460L760 460Z" fill="rgba(255, 255, 255, 0.05)" />
+          <path d="M0 300C260 250 520 360 820 460L0 460Z" fill="rgba(20, 20, 20, 0.14)" />
+        </svg>
+
+        <div class="container ki-footer__inner">
+          <div class="ki-footer__top">
+            <div class="ki-footer__brand-wrap">
+              <a href="index.html" class="ki-footer__brand-link">
+                <span class="ki-footer__mark" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
+                    <path d="M5 17L15 7M15 7H8.5M15 7v6.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="18.5" cy="17.5" r="2.2" fill="currentColor"/>
+                  </svg>
+                </span>
+                <span>Karir Info</span>
+              </a>
+              <p class="ki-footer__tagline">Portal agregator lowongan kerja resmi dari 9 sumber terverifikasi di Indonesia.</p>
+            </div>
+
+            <div class="ki-footer__social">
+              <a href="index.html#loker-terbaru" aria-label="Instagram Karir Info">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/></svg>
+              </a>
+              <a href="index.html#loker-terbaru" aria-label="LinkedIn Karir Info">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" stroke="currentColor" stroke-width="2"/><rect x="2" y="9" width="4" height="12" stroke="currentColor" stroke-width="2"/><circle cx="4" cy="4" r="2" stroke="currentColor" stroke-width="2"/></svg>
+              </a>
+              <a href="mailto:halo@karirinfo.id" aria-label="Email Karir Info">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="2"/><path d="M3 7l9 6 9-6" stroke="currentColor" stroke-width="2"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="ki-footer__grid">
+            <div class="ki-footer__col">
+              <h5>Loker</h5>
+              <a href="index.html#loker-terbaru">Semua Pekerjaan</a>
+              <a href="index.html#loker-terbaru">Semua Kategori Loker</a>
+              <a href="index.html#loker-terbaru">Loker Fresh Graduate</a>
+              <a href="index.html#loker-terbaru">Program Magang</a>
+              <a href="index.html#loker-terbaru">Cari Bahasa Sendiri</a>
+            </div>
+
+            <div class="ki-footer__col">
+              <h5>Fitur Karier</h5>
+              <a href="cv.html#cek-cv">Cek Kesiapan CV AI</a>
+              <a href="cv.html#buat-cv">Buat CV Siap HRD (0 Poin)</a>
+              <a href="cv.html#surat-lamaran">Surat Lamaran ID / EN</a>
+              <a href="panduan.html">Panduan Wawancara HRD</a>
+              <a href="harga.html">Harga &amp; Poin</a>
+            </div>
+
+            <div class="ki-footer__col">
+              <h5>Bantuan &amp; Layanan</h5>
+              <a href="status.html">Status 9 Portal</a>
+              <a href="masukan.html">Beri Masukan</a>
+              <a href="harga.html#faq">Tanya Jawab (FAQ)</a>
+              <a href="login.html">Masuk dengan Google</a>
+              <a href="mailto:halo@karirinfo.id">halo@karirinfo.id</a>
+            </div>
+
+            <div class="ki-footer__panel">
+              <span class="ki-footer__status">
+                <span class="ki-live-dot" aria-hidden="true"></span>
+                <span>9 Portal Resmi Aktif</span>
+              </span>
+              <p>Akses katalog lowongan resmi &amp; pantau seluruh progres lamaranmu dalam satu workspace rapi.</p>
+              <a href="login.html" class="ki-footer__cta">
+                <span>Masuk dengan Google</span>
+                <span class="ki-footer__cta-arrow" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
+                    <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </a>
+            </div>
+          </div>
+
+          <div class="ki-footer__watermark" aria-hidden="true">KARIR INFO</div>
+
+          <div class="ki-footer__bottom">
+            <span>&copy; 2026 Karir Info. Seluruh hak cipta dilindungi.</span>
+            <div class="ki-footer__legal">
+              <a href="harga.html#faq">Syarat &amp; Ketentuan</a>
+              <a href="harga.html#faq">Kebijakan Privasi</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="nav.js"></script>
+  <script src="jobs-data.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var K = window.KarirJobs;
+      if (!K) return;
+
+      var params = new URLSearchParams(window.location.search);
+      var jobId = params.get('id') || 'j1';
+      var job = K.getJobById(jobId);
+
+      function esc(str) {
+        return String(str).replace(/[&<>"']/g, function (s) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s];
+        });
+      }
+
+      var toastTimer = null;
+      var toastEl = document.getElementById('kdToast');
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.hidden = true;
+        }, 2600);
+      }
+
+      // Header Tersimpan button navigates to saved filter on catalog
+      var headerSavedBtn = document.getElementById('dlHeaderSavedBtn');
+      if (headerSavedBtn) {
+        headerSavedBtn.addEventListener('click', function () {
+          window.location.href = 'index.html?saved=1#loker-terbaru';
+        });
+      }
+
+      function syncHeaderSaved() {
+        var headerCount = document.getElementById('dlHeaderSavedCount');
+        if (headerCount) {
+          headerCount.textContent = String(K.getSavedIds().size);
+        }
+      }
+
+      // Populate core job details
+      document.title = job.title + ' · ' + job.company + ' — Karir Info';
+
+      var sourcePortalEl = document.getElementById('kdSourcePortal');
+      var sourceUpdatedEl = document.getElementById('kdSourceUpdated');
+      var coBadgeEl = document.getElementById('kdCoBadge');
+      var primaryBadgeEl = document.getElementById('kdPrimaryBadge');
+      var portalCatBadgeEl = document.getElementById('kdPortalCatBadge');
+      var postedBadgeEl = document.getElementById('kdPostedBadge');
+      var titleEl = document.getElementById('kdTitle');
+      var companyEl = document.getElementById('kdCompany');
+      var cityTextEl = document.getElementById('kdCityText');
+      var locModeEl = document.getElementById('kdLocMode');
+      var typeLevelEl = document.getElementById('kdTypeLevel');
+      var salaryEl = document.getElementById('kdSalary');
+      var applyBtn = document.getElementById('kdApplyBtn');
+      var applyText = document.getElementById('kdApplyText');
+      var descEl = document.getElementById('kdDesc');
+      var skillsEl = document.getElementById('kdSkills');
+      var portalNameEl = document.getElementById('kdPortalName');
+      var reqsEl = document.getElementById('kdReqs');
+
+      if (sourcePortalEl) sourcePortalEl.textContent = job.portal;
+      if (sourceUpdatedEl) sourceUpdatedEl.textContent = job.activeText;
+      if (coBadgeEl) {
+        coBadgeEl.textContent = job.abbr;
+        coBadgeEl.style.setProperty('--co-accent', job.color);
+      }
+      if (primaryBadgeEl) {
+        primaryBadgeEl.textContent = job.isTopCompany ? 'Partner Unggulan' : job.badgeText;
+        primaryBadgeEl.classList.toggle('is-urgent', job.badge === 'urgent' && !job.isTopCompany);
+      }
+      if (portalCatBadgeEl) {
+        portalCatBadgeEl.textContent = job.portal + ' · ' + (K.CAT_LABELS[job.cat] || 'Umum');
+      }
+      if (postedBadgeEl) postedBadgeEl.textContent = job.postedLabel || 'Tayang Hari Ini';
+      if (titleEl) titleEl.textContent = job.title;
+      if (companyEl) companyEl.textContent = job.company;
+      if (cityTextEl) cityTextEl.textContent = job.cityLabel;
+      if (locModeEl) locModeEl.textContent = job.mode + ' · ' + job.cityLabel;
+      if (typeLevelEl) typeLevelEl.textContent = job.type + ' · ' + job.level;
+      if (salaryEl) {
+        salaryEl.textContent = job.salaryFull;
+        salaryEl.classList.toggle('is-open', Boolean(job.hasSalary));
+      }
+      if (applyBtn) applyBtn.href = K.getPortalUrl(job.portal);
+      if (applyText) applyText.textContent = 'Lamar di Portal ' + job.portal;
+      if (descEl) descEl.textContent = job.desc;
+      if (portalNameEl) portalNameEl.textContent = job.portal;
+
+      if (skillsEl) {
+        var checkIcon = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+        var plusIcon = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
+        var matchedHtml = (job.skillsMatched || []).map(function (sk) {
+          return '<span class="ki-skill-chip is-matched">' + checkIcon + '<span>' + esc(sk) + '</span></span>';
+        }).join('');
+        var missingHtml = (job.skillsMissing || []).map(function (sk) {
+          return '<span class="ki-skill-chip is-missing">' + plusIcon + '<span>Perlu: ' + esc(sk) + '</span></span>';
+        }).join('');
+        skillsEl.innerHTML = matchedHtml + missingHtml;
+      }
+
+      if (reqsEl) {
+        reqsEl.innerHTML = (job.reqs || []).map(function (req) {
+          return '<li>' + esc(req) + '</li>';
+        }).join('');
+      }
+
+      // Tracker Save button state & handler
+      var trackerBtn = document.getElementById('kdTrackerBtn');
+      var trackerText = document.getElementById('kdTrackerText');
+      var openTrackerLink = document.getElementById('kdOpenTrackerLink');
+
+      function updateTrackerBtn() {
+        var isSaved = K.getSavedIds().has(job.id);
+        if (trackerBtn) trackerBtn.classList.toggle('is-saved', isSaved);
+        if (trackerText) trackerText.textContent = isSaved ? 'Tersimpan di Tracker' : 'Simpan ke Tracker';
+        if (openTrackerLink) openTrackerLink.hidden = !isSaved;
+        syncHeaderSaved();
+      }
+
+      if (trackerBtn) {
+        trackerBtn.addEventListener('click', function () {
+          var res = K.toggleSavedJob(job.id);
+          updateTrackerBtn();
+          showToast(res.saved ? 'Lowongan disimpan ke Tracker lamaranmu.' : 'Lowongan dihapus dari daftar tersimpan.');
+        });
+      }
+      updateTrackerBtn();
+
+      // Match Scores
+      var match = job.aiMatch || { overall: 88, exp: 86, skill: 88, loc: 90 };
+      var overallEl = document.getElementById('kdMatchOverall');
+      var expVal = document.getElementById('kdMatchExpVal');
+      var expBar = document.getElementById('kdMatchExpBar');
+      var skillVal = document.getElementById('kdMatchSkillVal');
+      var skillBar = document.getElementById('kdMatchSkillBar');
+      var locVal = document.getElementById('kdMatchLocVal');
+      var locBar = document.getElementById('kdMatchLocBar');
+
+      if (overallEl) overallEl.textContent = match.overall + '%';
+      if (expVal) expVal.textContent = match.exp + '%';
+      if (expBar) expBar.style.width = match.exp + '%';
+      if (skillVal) skillVal.textContent = match.skill + '%';
+      if (skillBar) skillBar.style.width = match.skill + '%';
+      if (locVal) locVal.textContent = match.loc + '%';
+      if (locBar) locBar.style.width = match.loc + '%';
+
+      // Tactical Tips
+      var tipsEl = document.getElementById('kdTacticalTips');
+      if (tipsEl) {
+        tipsEl.innerHTML = (job.tacticalTips || []).map(function (tip) {
+          return '<li>' + esc(tip) + '</li>';
+        }).join('');
+      }
+
+      // Cover Letter Copilot
+      var coverState = {
+        lang: 'id',
+        tone: 'semi',
+        variant: 0
+      };
+      var coverTextarea = document.getElementById('kdCoverText');
+      var langBtns = document.querySelectorAll('.ki-cover-pill[data-lang]');
+      var toneBtns = document.querySelectorAll('.ki-cover-pill[data-tone]');
+      var copyBtn = document.getElementById('kdCopyCoverBtn');
+      var variantBtn = document.getElementById('kdVariantCoverBtn');
+
+      function refreshCoverLetter() {
+        var auth = window.KarirAuth ? window.KarirAuth.getAuth() : null;
+        var text = K.buildCoverLetter(job, {
+          lang: coverState.lang,
+          tone: coverState.tone,
+          variant: coverState.variant,
+          userName: auth && auth.name ? auth.name : 'Budi Santoso'
+        });
+        if (coverTextarea) coverTextarea.value = text;
+      }
+
+      langBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          coverState.lang = btn.getAttribute('data-lang') || 'id';
+          langBtns.forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+          refreshCoverLetter();
+        });
+      });
+
+      toneBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          coverState.tone = btn.getAttribute('data-tone') || 'semi';
+          toneBtns.forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+          refreshCoverLetter();
+        });
+      });
+
+      if (variantBtn) {
+        variantBtn.addEventListener('click', function () {
+          coverState.variant = coverState.variant === 0 ? 1 : 0;
+          refreshCoverLetter();
+          showToast('Variasi kalimat surat lamaran diperbarui.');
+        });
+      }
+
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          var content = coverTextarea ? coverTextarea.value : '';
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(content).then(function () {
+              showToast('Draf surat lamaran berhasil disalin.');
+            }).catch(function () {
+              if (coverTextarea) { coverTextarea.select(); document.execCommand('copy'); }
+              showToast('Draf surat lamaran berhasil disalin.');
+            });
+          } else {
+            if (coverTextarea) { coverTextarea.select(); document.execCommand('copy'); }
+            showToast('Draf surat lamaran berhasil disalin.');
+          }
+        });
+      }
+
+      refreshCoverLetter();
+
+      // Share Button
+      var shareBtn = document.getElementById('kdShareBtn');
+      if (shareBtn) {
+        shareBtn.addEventListener('click', function () {
+          var shareUrl = window.location.href;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(shareUrl).then(function () {
+              showToast('Tautan lowongan disalin ke clipboard.');
+            }).catch(function () {
+              showToast('Salin tautan dari bilah alamat browser.');
+            });
+          } else {
+            showToast('Tautan siap dibagikan: ' + job.title);
+          }
+        });
+      }
+
+      // Report Closed Job Toggle & Submit
+      var reportBtn = document.getElementById('kdReportBtn');
+      var reportBox = document.getElementById('kdReportBox');
+      var reportCloseBtn = document.getElementById('kdReportCloseBtn');
+      var reportSubmitBtn = document.getElementById('kdReportSubmitBtn');
+
+      if (reportBtn && reportBox) {
+        reportBtn.addEventListener('click', function () {
+          var open = reportBox.hidden;
+          reportBox.hidden = !open;
+          reportBtn.setAttribute('aria-expanded', String(open));
+        });
+      }
+      if (reportCloseBtn && reportBox && reportBtn) {
+        reportCloseBtn.addEventListener('click', function () {
+          reportBox.hidden = true;
+          reportBtn.setAttribute('aria-expanded', 'false');
+        });
+      }
+      if (reportSubmitBtn && reportBox && reportBtn) {
+        reportSubmitBtn.addEventListener('click', function () {
+          reportBox.hidden = true;
+          reportBtn.setAttribute('aria-expanded', 'false');
+          showToast('Terima kasih! Laporan status lowongan telah dicatat.');
+        });
+      }
+
+      // Related Jobs Strip
+      var relatedGrid = document.getElementById('kdRelatedGrid');
+      if (relatedGrid) {
+        var related = K.getRelatedJobs(job, 3);
+        relatedGrid.innerHTML = related.map(function (rel) {
+          return (
+            '<a href="loker-detail.html?id=' + esc(rel.id) + '" class="ki-related-card">' +
+              '<div class="ki-related-card__top">' +
+                '<span class="ki-co-badge" style="--co-accent:' + esc(rel.color) + ';">' + esc(rel.abbr) + '</span>' +
+                '<span class="ki-related-card__portal">' + esc(rel.portal) + ' &middot; ' + esc(rel.activeText) + '</span>' +
+              '</div>' +
+              '<h3>' + esc(rel.title) + '</h3>' +
+              '<p class="ki-related-card__co">' + esc(rel.company) + ' &middot; ' + esc(rel.cityLabel) + '</p>' +
+              '<div class="ki-related-card__foot">' +
+                '<span class="tnum' + (rel.hasSalary ? ' is-open' : '') + '">' + esc(rel.salary) + '</span>' +
+                '<span class="ki-related-card__cta">Detail &rarr;</span>' +
+              '</div>' +
+            '</a>'
+          );
+        }).join('');
+      }
+    })();
+  </script>
+</body>
+</html>

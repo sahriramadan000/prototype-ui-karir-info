@@ -39,6 +39,7 @@
           <span>Masuk dulu untuk membuka halaman <strong>AI CV Review</strong>.</span>
         </div>
 
+        <div id="kiPrimaryAuthView">
         <h1 class="auth-card__title auth-card__title--compact" id="kiAuthHeading">Masuk ke Karir Info</h1>
         <p class="auth-subtitle-clean">Satu akun untuk AI CV Review &amp; lamar kerja lebih cepat.</p>
 
@@ -148,6 +149,76 @@
             </svg>
           </button>
         </form>
+        </div>
+
+        <!-- SUB-VIEW A: LUPA KATA SANDI -->
+        <div class="ki-auth-subview" id="kiForgotView" hidden>
+          <span class="ki-auth-subview__badge">ATUR ULANG SANDI</span>
+          <h1 class="auth-card__title auth-card__title--compact">Lupa Kata Sandi?</h1>
+          <p class="auth-subtitle-clean">Masukkan email akun Karir Info kamu. Kami akan mengirimkan tautan aman untuk membuat kata sandi baru.</p>
+
+          <div class="ki-auth-feedback" id="kiForgotFeedback" hidden></div>
+
+          <form class="ki-auth-form ki-auth-form--compact" id="kiForgotForm" novalidate>
+            <div class="ki-auth-field">
+              <label for="kiForgotEmail">Email Terdaftar</label>
+              <input type="email" id="kiForgotEmail" class="ki-auth-input" placeholder="nama@email.com" required />
+            </div>
+
+            <div class="ki-auth-subview__info">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
+                <path d="M12 8v5M12 16h.01" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+              <span>Tautan atur ulang kata sandi berlaku selama 60 menit setelah dikirim.</span>
+            </div>
+
+            <button type="submit" class="ki-auth-submit">Kirim Tautan Atur Ulang</button>
+          </form>
+
+          <div class="ki-auth-subview__warn">
+            <strong>Masuk pakai Google?</strong> Jika akunmu dibuat lewat tombol Google, kamu tidak memerlukan kata sandi. Langsung pilih Lanjutkan dengan Google di halaman masuk.
+          </div>
+
+          <button type="button" class="ki-auth-subview__back" id="kiBackFromForgot">&larr; Kembali ke Halaman Masuk</button>
+        </div>
+
+        <!-- SUB-VIEW B: VERIFIKASI EMAIL -->
+        <div class="ki-auth-subview" id="kiVerifyView" hidden>
+          <span class="ki-auth-subview__badge ki-auth-subview__badge--amber">Belum Terverifikasi</span>
+          <h1 class="auth-card__title auth-card__title--compact">Verifikasi Email untuk Melanjutkan</h1>
+          <p class="auth-subtitle-clean">Kami menjaga keamanan fitur AI CV Review dan Pelacak Lamaran agar hanya diakses akun email yang terkonfirmasi.</p>
+
+          <div class="ki-auth-feedback" id="kiVerifyFeedback" hidden></div>
+
+          <div class="ki-auth-subview__emailbox">
+            <small>ALAMAT EMAIL</small>
+            <strong id="kiVerifyEmailDisplay">nama@email.com</strong>
+          </div>
+
+          <div class="ki-auth-subview__steps">
+            <div>1. Buka inbox atau folder Spam / Promosi</div>
+            <div>2. Klik tombol Konfirmasi Alamat Email (berlaku 60 menit)</div>
+            <div>3. Kamu akan otomatis masuk ke halaman tujuan</div>
+          </div>
+
+          <button type="button" class="ki-auth-submit" id="kiVerifyConfirmBtn">Konfirmasi &amp; Lanjut Masuk &rarr;</button>
+
+          <div class="ki-auth-subview__pair">
+            <button type="button" class="ki-cv-err__btn-outline" id="kiVerifyResendBtn">Kirim Ulang Email</button>
+            <button type="button" class="ki-cv-err__btn-soft" id="kiVerifyChangeBtn">Ganti Email</button>
+          </div>
+
+          <button type="button" class="ki-auth-google ki-auth-google--clean" id="kiVerifyGoogleBtn">
+            <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.51h6.47a5.54 5.54 0 0 1-2.4 3.63v3.02h3.88c2.27-2.09 3.54-5.17 3.54-8.89z"/>
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.02c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.28v3.12C3.25 21.3 7.31 24 12 24z"/>
+              <path fill="#FBBC05" d="M5.28 14.27A7.2 7.2 0 0 1 4.9 12c0-.79.14-1.56.38-2.27V6.61H1.28A11.96 11.96 0 0 0 0 12c0 1.94.46 3.77 1.28 5.39l4-3.12z"/>
+              <path fill="#EA4335" d="M12 4.77c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0 7.31 0 3.25 2.7 1.28 6.61l4 3.12C6.23 6.88 8.88 4.77 12 4.77z"/>
+            </svg>
+            <span>Lanjutkan dengan Google</span>
+          </button>
+        </div>
       </div>
 
       <div class="auth-form-pane__footer">
@@ -208,18 +279,42 @@
   <script>
     (function () {
       const params = new URLSearchParams(window.location.search);
-      const nextTarget = params.get('next') || 'cv.html';
+      const nextParam = params.get('next');
+      const nextTarget = nextParam || 'cv.html';
       const noticeEl = document.getElementById('kiAuthNotice');
-      if (params.get('next') === 'cv.html' && noticeEl) {
+      const noticeLabels = {
+        'cv.html': '<strong>AI CV Review</strong>',
+        'tracker.html': '<strong>Pelacak Lamaran (Tracker)</strong>',
+        'poin.html': '<strong>Dompet Poin &amp; Check-In</strong>',
+        'profil.html': '<strong>Profil &amp; Pengaturan Akun</strong>',
+        'admin.html': '<strong>Dashboard Admin Karir Info</strong>'
+      };
+      if (noticeEl && nextParam && noticeLabels[nextParam]) {
+        const span = noticeEl.querySelector('span');
+        if (span) {
+          span.innerHTML = 'Silakan masuk atau daftar akun terlebih dahulu untuk membuka ' + noticeLabels[nextParam] + '.';
+        }
         noticeEl.hidden = false;
       }
 
+      const primaryView = document.getElementById('kiPrimaryAuthView');
+      const forgotView = document.getElementById('kiForgotView');
+      const verifyView = document.getElementById('kiVerifyView');
       const tabLogin = document.getElementById('kiTabLogin');
       const tabReg = document.getElementById('kiTabRegister');
       const formLogin = document.getElementById('kiLoginForm');
       const formReg = document.getElementById('kiRegisterForm');
       const headingEl = document.getElementById('kiAuthHeading');
       const feedbackEl = document.getElementById('kiAuthFeedback');
+      const forgotFeedback = document.getElementById('kiForgotFeedback');
+      const verifyFeedback = document.getElementById('kiVerifyFeedback');
+      let pendingReg = null;
+
+      function showView(viewName) {
+        if (primaryView) primaryView.hidden = viewName !== 'primary';
+        if (forgotView) forgotView.hidden = viewName !== 'forgot';
+        if (verifyView) verifyView.hidden = viewName !== 'verify';
+      }
 
       function showFeedback(msg, type) {
         if (!feedbackEl) return;
@@ -264,9 +359,36 @@
       const forgotBtn = document.getElementById('kiForgotBtn');
       if (forgotBtn) {
         forgotBtn.addEventListener('click', () => {
-          showFeedback('Tautan atur ulang kata sandi dikirim jika email terdaftar. Atau klik Lanjutkan dengan Google.', 'info');
+          const loginEmail = (document.getElementById('kiLoginEmail').value || '').trim();
+          const forgotInput = document.getElementById('kiForgotEmail');
+          if (forgotInput && loginEmail) forgotInput.value = loginEmail;
+          if (forgotFeedback) forgotFeedback.hidden = true;
+          showView('forgot');
         });
       }
+
+      document.getElementById('kiBackFromForgot').addEventListener('click', () => {
+        showView('primary');
+        switchTab('login');
+      });
+
+      document.getElementById('kiForgotForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const fEmail = (document.getElementById('kiForgotEmail').value || '').trim();
+        if (!fEmail || !fEmail.includes('@')) {
+          if (forgotFeedback) {
+            forgotFeedback.textContent = 'Masukkan alamat email akun yang valid.';
+            forgotFeedback.className = 'ki-auth-feedback is-error';
+            forgotFeedback.hidden = false;
+          }
+          return;
+        }
+        if (forgotFeedback) {
+          forgotFeedback.textContent = 'Tautan atur ulang kata sandi telah dikirim ke ' + fEmail + '. Silakan periksa kotak masuk atau folder Spam.';
+          forgotFeedback.className = 'ki-auth-feedback is-info';
+          forgotFeedback.hidden = false;
+        }
+      });
 
       function completeAuth(name, email, extraPoints) {
         const pts = 30 + (extraPoints || 0);
@@ -277,6 +399,9 @@
       }
 
       document.getElementById('kiGoogleBtn').addEventListener('click', () => {
+        completeAuth('Nadia Kusuma', 'nadia.kusuma@gmail.com', 0);
+      });
+      document.getElementById('kiVerifyGoogleBtn').addEventListener('click', () => {
         completeAuth('Nadia Kusuma', 'nadia.kusuma@gmail.com', 0);
       });
 
@@ -318,8 +443,33 @@
           return;
         }
         const finalName = name || email.split('@')[0].replace(/[._-]+/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
-        completeAuth(finalName, email, ref ? 5 : 0);
+        pendingReg = { name: finalName, email: email, extra: ref ? 5 : 0 };
+        document.getElementById('kiVerifyEmailDisplay').textContent = email;
+        if (verifyFeedback) verifyFeedback.hidden = true;
+        showView('verify');
       });
+
+      document.getElementById('kiVerifyConfirmBtn').addEventListener('click', () => {
+        const target = pendingReg || { name: 'Nadia Kusuma', email: 'nadia.kusuma@email.com', extra: 0 };
+        completeAuth(target.name, target.email, target.extra);
+      });
+      document.getElementById('kiVerifyResendBtn').addEventListener('click', () => {
+        if (verifyFeedback) {
+          verifyFeedback.textContent = 'Email verifikasi baru telah dikirim ke ' + document.getElementById('kiVerifyEmailDisplay').textContent + '.';
+          verifyFeedback.className = 'ki-auth-feedback is-info';
+          verifyFeedback.hidden = false;
+        }
+      });
+      document.getElementById('kiVerifyChangeBtn').addEventListener('click', () => {
+        showView('primary');
+        switchTab('register');
+      });
+
+      if (params.get('mode') === 'forgot') {
+        showView('forgot');
+      } else if (params.get('mode') === 'verify') {
+        showView('verify');
+      }
     })();
   </script>
 </body>
