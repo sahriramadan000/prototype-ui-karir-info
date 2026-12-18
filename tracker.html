@@ -2,8 +2,10 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pelacak Lamaran Kerja (Tracker) — Karir Info</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Pelacak Lamaran Kerja (Tracker) — Latih Karir</title>
+  <link rel="icon" type="image/svg+xml" href="assets/svg/favicon.svg" />
+  <link rel="apple-touch-icon" href="assets/png-hd/app-icon-192.png" />
   <script>
     (function () {
       try {
@@ -18,6 +20,7 @@
     })();
   </script>
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="mobile-tablet.css?v=20261219-5" />
 </head>
 <body class="ki-body ki-tracker-page">
 
@@ -52,12 +55,9 @@
       <div class="dl-nav__left">
         <a href="index.html" class="dl-brand">
           <span class="dl-brand__mark" aria-hidden="true">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
-              <path d="M5 17L15 7M15 7H8.5M15 7v6.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-              <circle cx="18.5" cy="17.5" r="2.2" fill="currentColor"/>
-            </svg>
+            <img src="assets/svg/lk-icon-borderless.svg" alt="" width="20" height="20" class="lk-brand-icon" />
           </span>
-          <span class="dl-brand__name">Karir Info</span>
+          <span class="dl-brand__name">Latih Karir</span>
         </a>
 
         <span class="dl-nav__sep" aria-hidden="true"></span>
@@ -66,6 +66,10 @@
           <a href="index.html#loker-terbaru" class="dl-link">Loker</a>
           <a href="cv.html" class="dl-link">
             <span>Cek CV</span>
+            <sup class="dl-link__sup">AI</sup>
+          </a>
+          <a href="wawancara.html" class="dl-link">
+            <span>Wawancara</span>
             <sup class="dl-link__sup">AI</sup>
           </a>
           <a href="tracker.html" class="dl-link is-active">Tracker</a>
@@ -112,6 +116,7 @@
         <div class="mobile-group">
           <div class="mobile-group__label">Persiapan Karier</div>
           <a href="cv.html" class="mobile-link" data-close-mobile>Cek CV AI</a>
+          <a href="wawancara.html" class="mobile-link" data-close-mobile>Latihan Wawancara Video AI</a>
           <a href="tracker.html" class="mobile-link" data-close-mobile>Pelacak Lamaran (Tracker)</a>
           <a href="panduan.html" class="mobile-link" data-close-mobile>Panduan Wawancara HRD</a>
           <a href="harga.html" class="mobile-link" data-close-mobile>Harga &amp; Poin</a>
@@ -123,81 +128,92 @@
     </div>
   </header>
 
-  <!-- TRACKER KANBAN WORKSPACE -->
+  <!-- TRACKER KANBAN & LIST WORKSPACE -->
   <main class="ki-tr-page">
     <div class="container">
-      <!-- Top Header & Primary Action -->
-      <div class="ki-tr-head">
-        <div>
-          <span class="ki-board-eyebrow">PELACAK LAMARAN &middot; GRATIS 0 POIN</span>
-          <h1 class="ki-tr-title">Pelacak Lamaran Kerja</h1>
-          <p class="ki-tr-sub">Pantau progres setiap lamaranmu dari tersimpan hingga penawaran kerja &mdash; seret kartu di papan Kanban atau ubah tahap secara instan.</p>
+      <!-- Unified 2-Column Workspace Hero -->
+      <section class="ki-tr-hero" aria-label="Ringkasan dan Target Pelacak Lamaran">
+        <div class="ki-tr-hero__left">
+          <div class="ki-tr-hero__intro">
+            <span class="ki-board-eyebrow">PELACAK LAMARAN &middot; GRATIS 0 POIN</span>
+            <h1 class="ki-tr-title">Pelacak Lamaran Kerja</h1>
+            <p class="ki-tr-sub">Kelola seluruh proses lamaran dari tersimpan hingga penawaran kerja &mdash; seret kartu di papan atau ubah tahap dalam 1 klik.</p>
+          </div>
+
+          <div class="ki-tr-pipeline-wrap">
+            <div class="ki-tr-pipeline-head">
+              <div class="ki-tr-pipeline-stats">
+                <span>Total: <strong class="tnum" id="trKpiTotal">0</strong></span>
+                <span class="ki-tr-dot-sep" aria-hidden="true">&middot;</span>
+                <span>Rasio Respon: <strong class="tnum" id="trResponseRate">0%</strong></span>
+              </div>
+              <button type="button" class="ki-tr-reset-stage" id="trResetStageBtn" hidden>Reset Filter Tahap</button>
+            </div>
+
+            <div class="ki-tr-pipeline" role="tablist" aria-label="Filter tahap utama pipeline">
+              <button type="button" class="ki-tr-pstep ki-tr-pstep--saved" data-pipe-stage="Disimpan" role="tab" aria-selected="false">
+                <div class="ki-tr-pstep__top">
+                  <span class="ki-tr-pstep__idx tnum"><span class="ki-tr-pstep__dot" aria-hidden="true"></span>01</span>
+                  <strong class="ki-tr-pstep__val tnum" id="trKpiWaiting">0</strong>
+                </div>
+                <span class="ki-tr-pstep__name">Disimpan</span>
+                <small class="ki-tr-pstep__sub">Siap dikirim</small>
+              </button>
+
+              <button type="button" class="ki-tr-pstep ki-tr-pstep--applied" data-pipe-stage="Dilamar" role="tab" aria-selected="false">
+                <div class="ki-tr-pstep__top">
+                  <span class="ki-tr-pstep__idx tnum"><span class="ki-tr-pstep__dot" aria-hidden="true"></span>02</span>
+                  <strong class="ki-tr-pstep__val tnum" id="trKpiApplied">0</strong>
+                </div>
+                <span class="ki-tr-pstep__name">Dilamar</span>
+                <small class="ki-tr-pstep__sub">Menunggu HRD</small>
+              </button>
+
+              <button type="button" class="ki-tr-pstep ki-tr-pstep--interview" data-pipe-stage="Wawancara" role="tab" aria-selected="false">
+                <div class="ki-tr-pstep__top">
+                  <span class="ki-tr-pstep__idx tnum"><span class="ki-tr-pstep__dot" aria-hidden="true"></span>03</span>
+                  <strong class="ki-tr-pstep__val tnum" id="trKpiInterview">0</strong>
+                </div>
+                <span class="ki-tr-pstep__name">Wawancara</span>
+                <small class="ki-tr-pstep__sub">Tes &amp; interview</small>
+              </button>
+
+              <button type="button" class="ki-tr-pstep ki-tr-pstep--offer" data-pipe-stage="Penawaran" role="tab" aria-selected="false">
+                <div class="ki-tr-pstep__top">
+                  <span class="ki-tr-pstep__idx tnum"><span class="ki-tr-pstep__dot" aria-hidden="true"></span>04</span>
+                  <strong class="ki-tr-pstep__val tnum" id="trKpiOffer">0</strong>
+                </div>
+                <span class="ki-tr-pstep__name">Penawaran</span>
+                <small class="ki-tr-pstep__sub">Offering masuk</small>
+              </button>
+            </div>
+          </div>
         </div>
-        <a href="index.html#loker-terbaru" class="ki-detail-apply">
-          <span>Cari Lowongan</span>
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </a>
-      </div>
 
-      <!-- 4 KPI Summary Cards -->
-      <section class="ki-tr-kpis" aria-label="Ringkasan Status Lamaran">
-        <article class="ki-tr-kpi">
-          <div class="ki-tr-kpi__head">
-            <span>Total Lamaran</span>
-            <span class="ki-tr-kpi__icon" aria-hidden="true">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
-                <path d="M4 21V4h11l-1.5 4L15 12H4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </span>
+        <aside class="ki-tr-focus" aria-label="Target Mingguan dan Saran Aksi">
+          <div class="ki-tr-focus__head">
+            <div>
+              <span class="ki-tr-focus__eyebrow">FOKUS MINGGU INI</span>
+              <strong class="ki-tr-focus__headline tnum" id="trGoalHeadline">0 / 5 lamaran aktif</strong>
+            </div>
+            <span class="ki-tr-focus__pct tnum" id="trGoalPct">0%</span>
           </div>
-          <strong class="ki-tr-kpi__val tnum" id="trKpiTotal">0</strong>
-          <small class="ki-tr-kpi__meta" id="trKpiWaiting">0 menunggu dikirim</small>
-        </article>
 
-        <article class="ki-tr-kpi">
-          <div class="ki-tr-kpi__head">
-            <span>Sudah Melamar</span>
-            <span class="ki-tr-kpi__icon ki-tr-kpi__icon--red" aria-hidden="true">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
-                <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </span>
-          </div>
-          <strong class="ki-tr-kpi__val ki-tr-kpi__val--red tnum" id="trKpiApplied">0</strong>
-          <small class="ki-tr-kpi__meta">Terkirim ke rekruter</small>
-        </article>
+          <div class="ki-tr-focus__bar"><span id="trGoalFill" style="width: 0%;"></span></div>
+          <p class="ki-tr-focus__hint" id="trGoalHint">5 lagi untuk capai target minggu ini!</p>
 
-        <article class="ki-tr-kpi">
-          <div class="ki-tr-kpi__head">
-            <span>Tahap Wawancara</span>
-            <span class="ki-tr-kpi__icon ki-tr-kpi__icon--amber" aria-hidden="true">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
-                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-              </svg>
-            </span>
+          <div class="ki-tr-next">
+            <span class="ki-tr-next__eyebrow">SARAN AKSI HARI INI</span>
+            <p class="ki-tr-next__text" id="trNextActionText">Katalog punya 16.912+ lowongan resmi &mdash; simpan posisi incaranmu ke Tracker.</p>
+            <div class="ki-tr-next__actions">
+              <a href="index.html#loker-terbaru" class="ki-tr-next__link" id="trNextActionLink">Jelajahi Loker &rarr;</a>
+              <a href="index.html#loker-terbaru" class="ki-tr-next__cta">+ Tambah Loker</a>
+            </div>
           </div>
-          <strong class="ki-tr-kpi__val ki-tr-kpi__val--amber tnum" id="trKpiInterview">0</strong>
-          <small class="ki-tr-kpi__meta">Sedang tes atau wawancara</small>
-        </article>
-
-        <article class="ki-tr-kpi">
-          <div class="ki-tr-kpi__head">
-            <span>Penawaran Masuk</span>
-            <span class="ki-tr-kpi__icon ki-tr-kpi__icon--green" aria-hidden="true">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
-                <circle cx="12" cy="8" r="5" stroke="currentColor" stroke-width="2"/>
-                <path d="M8.2 13L7 22l5-3 5 3-1.2-9" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-              </svg>
-            </span>
-          </div>
-          <strong class="ki-tr-kpi__val ki-tr-kpi__val--green tnum" id="trKpiOffer">0</strong>
-          <small class="ki-tr-kpi__meta">Offering diterima</small>
-        </article>
+        </aside>
       </section>
 
-      <!-- Search & Filter Toolbar -->
+      <!-- Search, Filter, View Switcher & Rejected Toggle Toolbar -->
       <div class="ki-tr-toolbar" role="search" aria-label="Saring Kartu Tracker">
         <label class="ki-tr-search">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -229,15 +245,36 @@
             <span>Ada Draf Surat</span>
           </button>
 
+          <button type="button" class="ki-tr-toggle" id="trShowRejectedBtn" aria-pressed="false">
+            <span>Arsip Ditolak (<span class="tnum" id="trRejectedCount">0</span>)</span>
+          </button>
+
           <select id="trSortSelect" class="ki-tr-pill-select" aria-label="Urutkan kartu">
             <option value="recent">Urutkan: Terbaru</option>
             <option value="match">Kecocokan Tertinggi</option>
             <option value="company">Perusahaan A&ndash;Z</option>
           </select>
+
+          <div class="ki-cv-seg-pills" role="group" aria-label="Mode tampilan pelacak">
+            <button type="button" class="ki-cv-seg-pill is-active" data-tr-view="board" aria-pressed="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="3" y="4" width="5" height="16" rx="1.2" stroke="currentColor" stroke-width="2"/>
+                <rect x="10" y="4" width="5" height="11" rx="1.2" stroke="currentColor" stroke-width="2"/>
+                <rect x="17" y="4" width="4" height="14" rx="1.2" stroke="currentColor" stroke-width="2"/>
+              </svg>
+              <span>Papan</span>
+            </button>
+            <button type="button" class="ki-cv-seg-pill" data-tr-view="list" aria-pressed="false">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+              <span>Daftar</span>
+            </button>
+          </div>
         </div>
       </div>
 
-      <!-- Mobile Stage Quick-Filter Bar -->
+      <!-- Stage Quick-Filter Pills -->
       <div class="ki-tr-stage-tabs" id="trStageTabs" role="tablist" aria-label="Pilih tahap lamaran">
         <button type="button" class="ki-tr-stage-tab is-active" data-stage-tab="all" role="tab" aria-selected="true">Semua (<span class="tnum" data-stage-count="all">0</span>)</button>
         <button type="button" class="ki-tr-stage-tab" data-stage-tab="Disimpan" role="tab" aria-selected="false">Disimpan (<span class="tnum" data-stage-count="Disimpan">0</span>)</button>
@@ -247,8 +284,26 @@
         <button type="button" class="ki-tr-stage-tab" data-stage-tab="Ditolak" role="tab" aria-selected="false">Ditolak (<span class="tnum" data-stage-count="Ditolak">0</span>)</button>
       </div>
 
-      <!-- 5-Column Kanban Board -->
+      <!-- Kanban Board Workspace -->
       <section class="ki-kanban" id="trKanbanBoard" aria-label="Papan Kanban Pelacak Lamaran"></section>
+
+      <!-- List / Table View Workspace -->
+      <section class="ki-tr-list-card" id="trListView" aria-label="Daftar Lamaran Kerja" hidden>
+        <div class="ki-adm-table-wrap">
+          <table class="ki-adm-table ki-tr-table">
+            <thead>
+              <tr>
+                <th>Posisi &amp; Perusahaan</th>
+                <th>Kecocokan &amp; Gaji</th>
+                <th>Tahap &amp; Progres</th>
+                <th>Catatan</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="trListTbody"></tbody>
+          </table>
+        </div>
+      </section>
     </div>
   </main>
 
@@ -295,24 +350,21 @@
             <div class="ki-footer__brand-wrap">
               <a href="index.html" class="ki-footer__brand-link">
                 <span class="ki-footer__mark" aria-hidden="true">
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
-                    <path d="M5 17L15 7M15 7H8.5M15 7v6.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    <circle cx="18.5" cy="17.5" r="2.2" fill="currentColor"/>
-                  </svg>
+                  <img src="assets/svg/lk-icon-borderless.svg" alt="" width="20" height="20" class="lk-brand-icon" />
                 </span>
-                <span>Karir Info</span>
+                <span>Latih Karir</span>
               </a>
               <p class="ki-footer__tagline">Portal agregator lowongan kerja resmi dari 9 sumber terverifikasi di Indonesia.</p>
             </div>
 
             <div class="ki-footer__social">
-              <a href="index.html#loker-terbaru" aria-label="Instagram Karir Info">
+              <a href="index.html#loker-terbaru" aria-label="Instagram Latih Karir">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/></svg>
               </a>
-              <a href="index.html#loker-terbaru" aria-label="LinkedIn Karir Info">
+              <a href="index.html#loker-terbaru" aria-label="LinkedIn Latih Karir">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" stroke="currentColor" stroke-width="2"/><rect x="2" y="9" width="4" height="12" stroke="currentColor" stroke-width="2"/><circle cx="4" cy="4" r="2" stroke="currentColor" stroke-width="2"/></svg>
               </a>
-              <a href="mailto:halo@karirinfo.id" aria-label="Email Karir Info">
+              <a href="mailto:halo@latihkarir.id" aria-label="Email Latih Karir">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="2"/><path d="M3 7l9 6 9-6" stroke="currentColor" stroke-width="2"/></svg>
               </a>
             </div>
@@ -343,7 +395,7 @@
               <a href="masukan.html">Beri Masukan</a>
               <a href="harga.html#faq">Tanya Jawab (FAQ)</a>
               <a href="login.html">Masuk dengan Google</a>
-              <a href="mailto:halo@karirinfo.id">halo@karirinfo.id</a>
+              <a href="mailto:halo@latihkarir.id">halo@latihkarir.id</a>
             </div>
 
             <div class="ki-footer__panel">
@@ -363,10 +415,10 @@
             </div>
           </div>
 
-          <div class="ki-footer__watermark" aria-hidden="true">KARIR INFO</div>
+          <div class="ki-footer__watermark" aria-hidden="true">LATIH KARIR</div>
 
           <div class="ki-footer__bottom">
-            <span>&copy; 2026 Karir Info. Seluruh hak cipta dilindungi.</span>
+            <span>&copy; 2026 Latih Karir. Seluruh hak cipta dilindungi.</span>
             <div class="ki-footer__legal">
               <a href="harga.html#faq">Syarat &amp; Ketentuan</a>
               <a href="harga.html#faq">Kebijakan Privasi</a>
@@ -378,6 +430,7 @@
   </footer>
 
   <script src="nav.js"></script>
+  <script src="mobile-app.js?v=20261219-5"></script>
   <script src="jobs-data.js"></script>
   <script>
     (function () {
@@ -394,13 +447,22 @@
         Penawaran: 'offer',
         Ditolak: 'rejected'
       };
+      var STAGE_SUB = {
+        Disimpan: 'Siap ditinjau & dikirim',
+        Dilamar: 'Menunggu respon rekruter',
+        Wawancara: 'Jadwal tes & wawancara',
+        Penawaran: 'Negosiasi & offering',
+        Ditolak: 'Arsip evaluasi lamaran'
+      };
 
       var state = {
         keyword: '',
         portal: 'all',
         draftOnly: false,
+        showRejected: false,
         sort: 'recent',
-        mobileStage: 'all',
+        view: 'board',
+        stageFilter: 'all',
         dragJobId: null
       };
 
@@ -410,12 +472,20 @@
         kpiApplied: document.getElementById('trKpiApplied'),
         kpiInterview: document.getElementById('trKpiInterview'),
         kpiOffer: document.getElementById('trKpiOffer'),
+        responseRate: document.getElementById('trResponseRate'),
+        rejectedCount: document.getElementById('trRejectedCount'),
+        resetStageBtn: document.getElementById('trResetStageBtn'),
         searchInput: document.getElementById('trSearchInput'),
         portalFilter: document.getElementById('trPortalFilter'),
         draftOnlyBtn: document.getElementById('trDraftOnlyBtn'),
+        showRejectedBtn: document.getElementById('trShowRejectedBtn'),
         sortSelect: document.getElementById('trSortSelect'),
+        viewBtns: document.querySelectorAll('.ki-cv-seg-pill[data-tr-view]'),
+        pipeSteps: document.querySelectorAll('.ki-tr-pstep[data-pipe-stage]'),
         stageTabs: document.querySelectorAll('.ki-tr-stage-tab[data-stage-tab]'),
         board: document.getElementById('trKanbanBoard'),
+        listView: document.getElementById('trListView'),
+        listTbody: document.getElementById('trListTbody'),
         toast: document.getElementById('trToast'),
         headerSavedCount: document.getElementById('dlHeaderSavedCount')
       };
@@ -455,6 +525,8 @@
       function filterAndSort(items) {
         var kw = state.keyword.trim().toLowerCase();
         var filtered = items.filter(function (row) {
+          if (state.stageFilter !== 'all' && row.stage !== state.stageFilter) return false;
+          if (state.stageFilter === 'all' && state.view === 'list' && !state.showRejected && row.stage === 'Ditolak') return false;
           if (state.portal !== 'all' && row.job.portal !== state.portal) return false;
           if (state.draftOnly && !row.hasDraft) return false;
           if (kw) {
@@ -488,10 +560,16 @@
         });
 
         if (el.kpiTotal) el.kpiTotal.textContent = String(allItems.length);
-        if (el.kpiWaiting) el.kpiWaiting.textContent = counts.Disimpan + ' menunggu dikirim';
+        if (el.kpiWaiting) el.kpiWaiting.textContent = String(counts.Disimpan);
         if (el.kpiApplied) el.kpiApplied.textContent = String(counts.Dilamar);
         if (el.kpiInterview) el.kpiInterview.textContent = String(counts.Wawancara);
         if (el.kpiOffer) el.kpiOffer.textContent = String(counts.Penawaran);
+        if (el.rejectedCount) el.rejectedCount.textContent = String(counts.Ditolak);
+
+        var appliedPool = counts.Dilamar + counts.Wawancara + counts.Penawaran + counts.Ditolak;
+        var responded = counts.Wawancara + counts.Penawaran;
+        var respPct = appliedPool > 0 ? Math.round((responded / appliedPool) * 100) : 0;
+        if (el.responseRate) el.responseRate.textContent = respPct + '%';
 
         document.querySelectorAll('[data-stage-count]').forEach(function (node) {
           var key = node.getAttribute('data-stage-count');
@@ -501,7 +579,53 @@
         if (el.headerSavedCount) {
           el.headerSavedCount.textContent = String(K.getSavedIds().size);
         }
+
+        // Weekly goal progress bar (applied + interview + offer toward target 5)
+        var weeklyCount = counts.Dilamar + counts.Wawancara + counts.Penawaran;
+        var weeklyTarget = 5;
+        var pct = Math.min(100, Math.round((weeklyCount / weeklyTarget) * 100));
+        var goalHeadline = document.getElementById('trGoalHeadline');
+        var goalPct = document.getElementById('trGoalPct');
+        var goalHint = document.getElementById('trGoalHint');
+        var goalFill = document.getElementById('trGoalFill');
+        if (goalHeadline) goalHeadline.textContent = weeklyCount + ' / ' + weeklyTarget + ' lamaran aktif';
+        if (goalPct) goalPct.textContent = pct + '%';
+        if (goalFill) goalFill.style.width = pct + '%';
+        if (goalHint) {
+          goalHint.textContent = weeklyCount >= weeklyTarget
+            ? 'Target mingguan tercapai! Terus jaga momentum lamaranmu.'
+            : ((weeklyTarget - weeklyCount) + ' lagi untuk capai target minggu ini!');
+        }
+
+        // Smart Next Action recommendation
+        var nextTextEl = document.getElementById('trNextActionText');
+        var nextLinkEl = document.getElementById('trNextActionLink');
+        if (nextTextEl && nextLinkEl) {
+          if (counts.Penawaran > 0) {
+            nextTextEl.textContent = 'Selamat! Kamu punya ' + counts.Penawaran + ' penawaran masuk — tinjau benefit & negosiasi gaji.';
+            nextLinkEl.setAttribute('href', 'panduan.html#simulasi-wawancara');
+            nextLinkEl.innerHTML = 'Tips Negosiasi &rarr;';
+          } else if (counts.Wawancara > 0) {
+            nextTextEl.textContent = 'Ada ' + counts.Wawancara + ' proses wawancara aktif — latih jawaban HRD langsung via simulasi video AI.';
+            nextLinkEl.setAttribute('href', 'wawancara.html');
+            nextLinkEl.innerHTML = 'Mulai Latihan AI &rarr;';
+          } else if (counts.Disimpan > 0) {
+            nextTextEl.textContent = 'Kamu punya ' + counts.Disimpan + ' lowongan tersimpan — pilih 1 dan kirim lamaran hari ini.';
+            nextLinkEl.setAttribute('href', 'cv.html');
+            nextLinkEl.innerHTML = 'Cek CV Dulu &rarr;';
+          } else {
+            nextTextEl.textContent = 'Katalog punya 16.912+ lowongan resmi — simpan posisi incaranmu ke Tracker.';
+            nextLinkEl.setAttribute('href', 'index.html#loker-terbaru');
+            nextLinkEl.innerHTML = 'Jelajahi Loker &rarr;';
+          }
+        }
       }
+
+      var NEXT_STAGE_MAP = {
+        Disimpan: { next: 'Dilamar', label: 'Tandai Dilamar' },
+        Dilamar: { next: 'Wawancara', label: 'Masuk Wawancara' },
+        Wawancara: { next: 'Penawaran', label: 'Dapat Penawaran' }
+      };
 
       function cardHtml(row) {
         var j = row.job;
@@ -509,16 +633,32 @@
         var optionsHtml = STAGES.map(function (st) {
           return '<option value="' + esc(st) + '"' + (st === row.stage ? ' selected' : '') + '>' + esc(st) + '</option>';
         }).join('');
+        var adv = NEXT_STAGE_MAP[row.stage];
+        var advHtml = adv
+          ? '<button type="button" class="ki-kcard__advance" data-advance-job="' + esc(j.id) + '" data-advance-to="' + esc(adv.next) + '">' + esc(adv.label) + ' &rarr;</button>'
+          : '';
 
         return (
           '<article class="ki-kcard" draggable="true" data-job-id="' + esc(j.id) + '">' +
             '<div class="ki-kcard__top">' +
               '<div class="ki-kcard__origin">' +
+                '<span class="ki-kcard__grip" aria-hidden="true">' +
+                  '<svg width="10" height="14" viewBox="0 0 10 14" fill="currentColor">' +
+                    '<circle cx="2.5" cy="2.5" r="1.2"/><circle cx="7.5" cy="2.5" r="1.2"/>' +
+                    '<circle cx="2.5" cy="7" r="1.2"/><circle cx="7.5" cy="7" r="1.2"/>' +
+                    '<circle cx="2.5" cy="11.5" r="1.2"/><circle cx="7.5" cy="11.5" r="1.2"/>' +
+                  '</svg>' +
+                '</span>' +
                 '<span class="ki-co-badge ki-co-badge--sm" style="--co-accent:' + esc(j.color) + ';">' + esc(j.abbr) + '</span>' +
                 '<span class="ki-kcard__portal">' + esc(j.portal) + '</span>' +
               '</div>' +
               '<div class="ki-kcard__right">' +
-                '<span class="ki-kcard__match tnum">' + matchScore + '%</span>' +
+                '<span class="ki-kcard__match tnum">' +
+                  '<svg width="10" height="10" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
+                    '<path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>' +
+                  '</svg>' +
+                  '<span>' + matchScore + '% Cocok</span>' +
+                '</span>' +
                 '<button type="button" class="ki-kcard__remove" data-remove="' + esc(j.id) + '" title="Hapus dari Tracker" aria-label="Hapus ' + esc(j.title) + ' dari Tracker">' +
                   '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
                     '<path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>' +
@@ -528,53 +668,133 @@
             '</div>' +
             '<a href="loker-detail.html?id=' + encodeURIComponent(j.id) + '" class="ki-kcard__title">' + esc(j.title) + '</a>' +
             '<p class="ki-kcard__co">' + esc(j.company) + '</p>' +
-            '<input type="text" class="ki-kcard__note" data-note-id="' + esc(j.id) + '" value="' + esc(row.note) + '" placeholder="Tambah catatan lamaran..." aria-label="Catatan untuk ' + esc(j.title) + '" />' +
-            '<div class="ki-kcard__foot">' +
-              '<a href="loker-detail.html?id=' + encodeURIComponent(j.id) + '#kdCoverText" class="ki-kcard__draft">Draf Surat Siap</a>' +
-              '<select class="ki-kcard__stage" data-stage-select="' + esc(j.id) + '" aria-label="Ubah tahap untuk ' + esc(j.title) + '">' +
-                optionsHtml +
-              '</select>' +
+            '<div class="ki-kcard__meta">' +
+              '<span class="ki-kcard__chip">' +
+                '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
+                  '<path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z" stroke="currentColor" stroke-width="2"/>' +
+                  '<circle cx="12" cy="11" r="2" stroke="currentColor" stroke-width="2"/>' +
+                '</svg>' +
+                '<span>' + esc(j.mode + ' · ' + j.cityLabel) + '</span>' +
+              '</span>' +
+              '<strong class="ki-kcard__sal tnum">' + esc(j.salary) + '</strong>' +
+            '</div>' +
+            '<div class="ki-kcard__note-wrap">' +
+              '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
+                '<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' +
+              '</svg>' +
+              '<input type="text" class="ki-kcard__note" data-note-id="' + esc(j.id) + '" value="' + esc(row.note) + '" placeholder="Tambah catatan lamaran..." aria-label="Catatan untuk ' + esc(j.title) + '" />' +
+            '</div>' +
+            '<div class="ki-kcard__ticket-foot">' +
+              advHtml +
+              '<div class="ki-kcard__foot">' +
+                '<a href="loker-detail.html?id=' + encodeURIComponent(j.id) + '#kdCoverText" class="ki-kcard__draft">' +
+                  '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
+                    '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="currentColor" stroke-width="2"/>' +
+                    '<path d="M14 2v6h6M8 13h8M8 17h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>' +
+                  '</svg>' +
+                  '<span>Draf Surat</span>' +
+                '</a>' +
+                '<select class="ki-kcard__stage" data-stage-select="' + esc(j.id) + '" aria-label="Ubah tahap untuk ' + esc(j.title) + '">' +
+                  optionsHtml +
+                '</select>' +
+              '</div>' +
             '</div>' +
           '</article>'
         );
       }
 
-      function renderBoard() {
-        var allItems = getEnrichedItems();
-        syncKpisAndCounts(allItems);
-        var visibleItems = filterAndSort(allItems);
-
-        if (!el.board) return;
-
-        var visibleStages = STAGES.filter(function (st) {
-          return state.mobileStage === 'all' || state.mobileStage === st;
-        });
-
-        el.board.innerHTML = visibleStages.map(function (stage) {
-          var mod = STAGE_MOD[stage] || 'saved';
-          var colItems = visibleItems.filter(function (r) { return r.stage === stage; });
-          var listHtml = colItems.length > 0
-            ? colItems.map(cardHtml).join('')
-            : '<div class="ki-kcol__empty"><strong>Belum ada kartu</strong><span>Geser kartu ke tahap ini saat ada perkembangan.</span></div>';
+      function renderListView(visibleItems) {
+        if (!el.listTbody) return;
+        if (visibleItems.length === 0) {
+          el.listTbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:#71717A;padding:28px;">Belum ada lamaran yang sesuai dengan filter saat ini.</td></tr>';
+          return;
+        }
+        el.listTbody.innerHTML = visibleItems.map(function (row) {
+          var j = row.job;
+          var matchScore = j.aiMatch ? j.aiMatch.overall : 88;
+          var mod = STAGE_MOD[row.stage] || 'saved';
+          var optionsHtml = STAGES.map(function (st) {
+            return '<option value="' + esc(st) + '"' + (st === row.stage ? ' selected' : '') + '>' + esc(st) + '</option>';
+          }).join('');
+          var adv = NEXT_STAGE_MAP[row.stage];
+          var advBtn = adv
+            ? '<button type="button" class="ki-kcard__advance ki-kcard__advance--inline" data-advance-job="' + esc(j.id) + '" data-advance-to="' + esc(adv.next) + '">' + esc(adv.label) + ' &rarr;</button>'
+            : '';
 
           return (
-            '<div class="ki-kcol ki-kcol--' + mod + '" data-stage="' + esc(stage) + '">' +
-              '<div class="ki-kcol__bar" aria-hidden="true"></div>' +
-              '<div class="ki-kcol__head">' +
-                '<h2>' + esc(stage) + '</h2>' +
-                '<span class="ki-kcol__count tnum">' + colItems.length + '</span>' +
-              '</div>' +
-              '<div class="ki-kcol__list">' + listHtml + '</div>' +
-            '</div>'
+            '<tr>' +
+              '<td>' +
+                '<div class="ki-tr-list-job">' +
+                  '<span class="ki-co-badge ki-co-badge--sm" style="--co-accent:' + esc(j.color) + ';">' + esc(j.abbr) + '</span>' +
+                  '<div>' +
+                    '<a href="loker-detail.html?id=' + encodeURIComponent(j.id) + '" class="ki-kcard__title">' + esc(j.title) + '</a>' +
+                    '<small class="ki-tr-list-sub">' + esc(j.company + ' · ' + j.portal + ' · ' + j.cityLabel) + '</small>' +
+                  '</div>' +
+                '</div>' +
+              '</td>' +
+              '<td>' +
+                '<span class="ki-kcard__match tnum">' + matchScore + '% Cocok</span>' +
+                '<div class="ki-tr-list-sal tnum">' + esc(j.salary) + '</div>' +
+              '</td>' +
+              '<td>' +
+                '<div class="ki-tr-list-stage">' +
+                  '<span class="ki-tr-stage-dot ki-tr-stage-dot--' + mod + '" aria-hidden="true"></span>' +
+                  '<select class="ki-kcard__stage" data-stage-select="' + esc(j.id) + '" aria-label="Ubah tahap untuk ' + esc(j.title) + '">' + optionsHtml + '</select>' +
+                '</div>' +
+                advBtn +
+              '</td>' +
+              '<td>' +
+                '<input type="text" class="ki-kcard__note ki-kcard__note--list" data-note-id="' + esc(j.id) + '" value="' + esc(row.note) + '" placeholder="Tambah catatan..." aria-label="Catatan untuk ' + esc(j.title) + '" />' +
+              '</td>' +
+              '<td>' +
+                '<div class="ki-tr-list-actions">' +
+                  '<a href="loker-detail.html?id=' + encodeURIComponent(j.id) + '#kdCoverText" class="ki-kcard__draft">Draf Surat</a>' +
+                  '<button type="button" class="ki-kcard__remove" data-remove="' + esc(j.id) + '" title="Hapus dari Tracker" aria-label="Hapus ' + esc(j.title) + ' dari Tracker">' +
+                    '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
+                      '<path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>' +
+                    '</svg>' +
+                  '</button>' +
+                '</div>' +
+              '</td>' +
+            '</tr>'
           );
         }).join('');
-
-        bindBoardInteractions();
       }
 
-      function bindBoardInteractions() {
+      function syncStageControls() {
+        el.pipeSteps.forEach(function (step) {
+          var active = state.stageFilter === step.getAttribute('data-pipe-stage');
+          step.classList.toggle('is-active', active);
+          step.setAttribute('aria-selected', String(active));
+        });
+        el.stageTabs.forEach(function (tab) {
+          var active = state.stageFilter === tab.getAttribute('data-stage-tab');
+          tab.classList.toggle('is-active', active);
+          tab.setAttribute('aria-selected', String(active));
+        });
+        if (el.resetStageBtn) {
+          el.resetStageBtn.hidden = (state.stageFilter === 'all');
+        }
+      }
+
+      function bindWorkspaceInteractions(rootEl) {
+        if (!rootEl) return;
+
+        // 1-Click Quick Advance button
+        rootEl.querySelectorAll('[data-advance-job]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var jid = btn.getAttribute('data-advance-job');
+            var nextStage = btn.getAttribute('data-advance-to');
+            if (jid && nextStage) {
+              K.updateTrackerStage(jid, nextStage);
+              renderBoard();
+              showToast('Progres lamaran dipindahkan ke ' + nextStage + '.');
+            }
+          });
+        });
+
         // Stage select change
-        el.board.querySelectorAll('[data-stage-select]').forEach(function (sel) {
+        rootEl.querySelectorAll('[data-stage-select]').forEach(function (sel) {
           sel.addEventListener('change', function () {
             var jid = sel.getAttribute('data-stage-select');
             var nextStage = sel.value;
@@ -585,7 +805,7 @@
         });
 
         // Note save on change
-        el.board.querySelectorAll('[data-note-id]').forEach(function (inp) {
+        rootEl.querySelectorAll('[data-note-id]').forEach(function (inp) {
           inp.addEventListener('change', function () {
             var jid = inp.getAttribute('data-note-id');
             K.updateTrackerNote(jid, inp.value);
@@ -594,7 +814,7 @@
         });
 
         // Remove card button
-        el.board.querySelectorAll('[data-remove]').forEach(function (btn) {
+        rootEl.querySelectorAll('[data-remove]').forEach(function (btn) {
           btn.addEventListener('click', function () {
             var jid = btn.getAttribute('data-remove');
             K.removeTrackerItem(jid);
@@ -602,8 +822,10 @@
             showToast('Kartu dihapus dari pelacak lamaran.');
           });
         });
+      }
 
-        // HTML5 Drag & Drop
+      function bindBoardDragAndDrop() {
+        if (!el.board) return;
         el.board.querySelectorAll('.ki-kcard[draggable="true"]').forEach(function (card) {
           card.addEventListener('dragstart', function (e) {
             state.dragJobId = card.getAttribute('data-job-id');
@@ -646,6 +868,69 @@
         });
       }
 
+      var STAGE_NUM = {
+        Disimpan: '01',
+        Dilamar: '02',
+        Wawancara: '03',
+        Penawaran: '04',
+        Ditolak: '05'
+      };
+
+      function renderBoard() {
+        var allItems = getEnrichedItems();
+        syncKpisAndCounts(allItems);
+        syncStageControls();
+        var visibleItems = filterAndSort(allItems);
+
+        if (el.board) el.board.hidden = (state.view !== 'board');
+        if (el.listView) el.listView.hidden = (state.view !== 'list');
+
+        if (state.view === 'list') {
+          renderListView(visibleItems);
+          bindWorkspaceInteractions(el.listView);
+          return;
+        }
+
+        if (!el.board) return;
+
+        var visibleStages = STAGES.filter(function (st) {
+          if (state.stageFilter !== 'all') return st === state.stageFilter;
+          if (st === 'Ditolak' && !state.showRejected) return false;
+          return true;
+        });
+
+        el.board.classList.toggle('is-5col', visibleStages.length === 5);
+        el.board.classList.toggle('is-single', visibleStages.length === 1);
+
+        el.board.innerHTML = visibleStages.map(function (stage) {
+          var mod = STAGE_MOD[stage] || 'saved';
+          var num = STAGE_NUM[stage] || '01';
+          var colItems = visibleItems.filter(function (r) { return r.stage === stage; });
+          var listHtml = colItems.length > 0
+            ? colItems.map(cardHtml).join('')
+            : '<div class="ki-kcol__empty"><strong>Belum ada kartu</strong><span>Geser kartu ke tahap ini atau tambah dari katalog.</span></div>';
+
+          return (
+            '<div class="ki-kcol ki-kcol--' + mod + '" data-stage="' + esc(stage) + '">' +
+              '<div class="ki-kcol__head">' +
+                '<div class="ki-kcol__title-wrap">' +
+                  '<span class="ki-kcol__badge tnum"><span class="ki-kcol__dot" aria-hidden="true"></span>' + esc(num) + '</span>' +
+                  '<div>' +
+                    '<h2>' + esc(stage) + '</h2>' +
+                    '<p class="ki-kcol__sub">' + esc(STAGE_SUB[stage] || '') + '</p>' +
+                  '</div>' +
+                '</div>' +
+                '<span class="ki-kcol__count tnum">' + colItems.length + '</span>' +
+              '</div>' +
+              '<div class="ki-kcol__list">' + listHtml + '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        bindWorkspaceInteractions(el.board);
+        bindBoardDragAndDrop();
+      }
+
       if (el.searchInput) {
         el.searchInput.addEventListener('input', function () {
           state.keyword = el.searchInput.value || '';
@@ -666,23 +951,50 @@
           renderBoard();
         });
       }
+      if (el.showRejectedBtn) {
+        el.showRejectedBtn.addEventListener('click', function () {
+          state.showRejected = !state.showRejected;
+          el.showRejectedBtn.classList.toggle('is-on', state.showRejected);
+          el.showRejectedBtn.setAttribute('aria-pressed', String(state.showRejected));
+          renderBoard();
+        });
+      }
       if (el.sortSelect) {
         el.sortSelect.addEventListener('change', function () {
           state.sort = el.sortSelect.value || 'recent';
           renderBoard();
         });
       }
-      el.stageTabs.forEach(function (tab) {
-        tab.addEventListener('click', function () {
-          state.mobileStage = tab.getAttribute('data-stage-tab') || 'all';
-          el.stageTabs.forEach(function (t) {
-            var active = t === tab;
-            t.classList.toggle('is-active', active);
-            t.setAttribute('aria-selected', String(active));
+      el.viewBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.view = btn.getAttribute('data-tr-view') || 'board';
+          el.viewBtns.forEach(function (b) {
+            var active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-pressed', String(active));
           });
           renderBoard();
         });
       });
+      el.pipeSteps.forEach(function (step) {
+        step.addEventListener('click', function () {
+          var target = step.getAttribute('data-pipe-stage') || 'all';
+          state.stageFilter = state.stageFilter === target ? 'all' : target;
+          renderBoard();
+        });
+      });
+      el.stageTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          state.stageFilter = tab.getAttribute('data-stage-tab') || 'all';
+          renderBoard();
+        });
+      });
+      if (el.resetStageBtn) {
+        el.resetStageBtn.addEventListener('click', function () {
+          state.stageFilter = 'all';
+          renderBoard();
+        });
+      }
 
       renderBoard();
     })();

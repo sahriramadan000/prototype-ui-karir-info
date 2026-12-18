@@ -2,9 +2,12 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Panduan Karier, Simulasi Wawancara &amp; Strategi Melamar — Karir Info</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Panduan Karier, Simulasi Wawancara &amp; Strategi Melamar — Latih Karir</title>
+  <link rel="icon" type="image/svg+xml" href="assets/svg/favicon.svg" />
+  <link rel="apple-touch-icon" href="assets/png-hd/app-icon-192.png" />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="mobile-tablet.css?v=20261219-5" />
 </head>
 <body class="ki-body ki-subpage">
 
@@ -39,12 +42,9 @@
       <div class="dl-nav__left">
         <a href="index.html" class="dl-brand">
           <span class="dl-brand__mark" aria-hidden="true">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
-              <path d="M5 17L15 7M15 7H8.5M15 7v6.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-              <circle cx="18.5" cy="17.5" r="2.2" fill="currentColor"/>
-            </svg>
+            <img src="assets/svg/lk-icon-borderless.svg" alt="" width="20" height="20" class="lk-brand-icon" />
           </span>
-          <span class="dl-brand__name">Karir Info</span>
+          <span class="dl-brand__name">Latih Karir</span>
         </a>
 
         <span class="dl-nav__sep" aria-hidden="true"></span>
@@ -53,6 +53,10 @@
           <a href="index.html#loker-terbaru" class="dl-link">Loker</a>
           <a href="cv.html" class="dl-link">
             <span>Cek CV</span>
+            <sup class="dl-link__sup">AI</sup>
+          </a>
+          <a href="wawancara.html" class="dl-link">
+            <span>Wawancara</span>
             <sup class="dl-link__sup">AI</sup>
           </a>
           <a href="tracker.html" class="dl-link">Tracker</a>
@@ -99,6 +103,7 @@
         <div class="mobile-group">
           <div class="mobile-group__label">Persiapan Karier</div>
           <a href="cv.html#cek-cv" class="mobile-link" data-close-mobile>Cek CV AI</a>
+          <a href="wawancara.html" class="mobile-link" data-close-mobile>Latihan Wawancara Video AI</a>
           <a href="tracker.html" class="mobile-link" data-close-mobile>Pelacak Lamaran (Tracker)</a>
           <a href="panduan.html" class="mobile-link" data-close-mobile>Panduan</a>
           <a href="harga.html" class="mobile-link" data-close-mobile>Harga</a>
@@ -110,80 +115,92 @@
     </div>
   </header>
 
-  <!-- VIEWPORT 1: COMPACT 2-TIER BENTO HERO -->
-  <section class="vp-section--hero vp-atmo-clean-glow">
+  <!-- SECTION 1: MERAH-PUTIH ARCHITECTURAL GUIDE HERO -->
+  <section class="ki-gd-hero" aria-label="Panduan Karier dan Strategi HRD">
     <div class="container">
-      <div class="hero-bento-campus">
-        <div class="hero-campus-dark">
-          <div>
-            <span class="pill pill-dark">PANDUAN KARIER GLOBAL &amp; PRAKTIS</span>
-            <h1 class="ed-hero-stage__title" style="font-size:clamp(30px,3.5vw,44px);margin-top:14px;">
-              Siapkan Jawaban Wawancara &amp; <span>Strategi Karier</span> Lebih Percaya Diri.
-            </h1>
-            <p class="ed-hero-stage__sub" style="font-size:15px;margin-top:12px;">
-              Dari cara menjawab pertanyaan jebakan HRD, negosiasi gaji yang wajar, hingga mengenali lowongan resmi agar terhindar dari penipuan berkedok kerja.
-            </p>
-          </div>
+      <div class="ki-gd-hero__card">
+        <svg class="ki-gd-hero__backdrop" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g stroke="rgba(255, 255, 255, 0.09)" stroke-width="1" fill="none">
+            <line x1="-100" y1="520" x2="420" y2="0" />
+            <line x1="180" y1="520" x2="700" y2="0" />
+            <line x1="460" y1="520" x2="980" y2="0" />
+            <line x1="740" y1="520" x2="1260" y2="0" />
+            <line x1="1020" y1="520" x2="1540" y2="0" />
+            <circle cx="280" cy="260" r="140" />
+            <circle cx="280" cy="260" r="230" />
+            <circle cx="280" cy="260" r="330" />
+          </g>
+          <path d="M880 0L1440 0L1440 310L1060 520L660 520Z" fill="rgba(255, 255, 255, 0.05)" />
+          <path d="M0 360C250 320 460 430 740 520L0 520Z" fill="rgba(110, 0, 0, 0.18)" />
+        </svg>
 
-          <div style="display:flex;flex-direction:column;gap:14px;">
-            <div style="display:flex;flex-wrap:wrap;gap:12px;">
-              <a href="#simulasi-wawancara" class="btn btn-lime">
-                Coba Simulasi Wawancara
-                <span class="btn-arrow-circle" aria-hidden="true">&rarr;</span>
+        <div class="ki-gd-hero__grid">
+          <div class="ki-gd-hero__copy">
+            <span class="ki-gd-hero__eyebrow">PANDUAN KARIER &middot; GRATIS 0 POIN</span>
+            <h1 class="ki-gd-hero__title">Pahami Alur Seleksi HRD, Jawab Tanpa Grogi.</h1>
+            <p class="ki-gd-hero__desc">Semua bekal praktis pencari kerja dalam satu tempat: cara sistem menilai CV kamu, contekan jawaban HRD siap pakai, hingga ciri loker resmi agar aman saat melamar.</p>
+
+            <div class="ki-gd-hero__actions">
+              <a href="wawancara.html" class="ki-gd-btn-white">
+                <span>Latihan Video AI</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
               </a>
-              <a href="cv.html" class="btn btn-glass">Cek CV Sebelum Lamar</a>
-            </div>
-            <div style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:#cbd5e1;font-weight:600;">
-              <span class="live-dot" aria-hidden="true"></span>
-              <span>Cocok untuk pelamar pertama kali, profesional &amp; pencari kerja pindah bidang</span>
+              <a href="cv.html" class="ki-gd-btn-glass">Cek CV AI</a>
             </div>
           </div>
-        </div>
 
-        <div class="hero-campus-photo">
-          <img src="assets/hero-workspace.jpg" alt="Pencari kerja mempersiapkan wawancara dan strategi karier" />
-          <span class="pill pill-lime" style="position:absolute;top:16px;right:16px;">Untuk Semua Level</span>
-          <div class="hero-campus-overlay">
-            <div>
-              <strong class="tnum" style="font-size:18px;display:block;line-height:1.1;">3 Pola</strong>
-              <small style="font-size:11.5px;color:var(--text-secondary);font-weight:600;">Jawaban HRD</small>
+          <aside class="ki-gd-toc" aria-label="Pilih topik panduan">
+            <div class="ki-gd-toc__head">
+              <strong>Pilih Topik yang Kamu Butuhkan</strong>
+              <span>Baca cepat 2&ndash;3 menit</span>
             </div>
-            <div>
-              <strong class="tnum" style="font-size:18px;display:block;line-height:1.1;">0 Poin</strong>
-              <small style="font-size:11.5px;color:var(--text-secondary);font-weight:600;">Baca Panduan</small>
-            </div>
-            <div>
-              <strong class="tnum" style="font-size:18px;display:block;line-height:1.1;">100%</strong>
-              <small style="font-size:11.5px;color:var(--lime-600);font-weight:700;">Loker Terkurasi</small>
-            </div>
-          </div>
-        </div>
-      </div>
 
-      <div class="hero-partner-ribbon">
-        <div class="partner-chips" style="margin:0;">
-          <a href="#cara-kerja" class="partner-chip">Cara Kerja AI</a>
-          <a href="#simulasi-wawancara" class="partner-chip">Pertanyaan HRD</a>
-          <a href="#simulasi-wawancara" class="partner-chip">Negosiasi Gaji</a>
-          <a href="#strategi-karier" class="partner-chip">Anti Loker Palsu</a>
+            <div class="ki-gd-toc__list">
+              <a href="#cara-kerja" class="ki-gd-toc__item">
+                <span class="ki-gd-toc__num tnum">01</span>
+                <div class="ki-gd-toc__body">
+                  <strong>Transparansi AI &amp; Skor CV</strong>
+                  <span>Cara baca PDF Canva &amp; pembobotan 45 / 35 / 20</span>
+                </div>
+                <span class="ki-gd-toc__time tnum">2 mnt &rarr;</span>
+              </a>
+
+              <a href="#simulasi-wawancara" class="ki-gd-toc__item">
+                <span class="ki-gd-toc__num tnum">02</span>
+                <div class="ki-gd-toc__body">
+                  <strong>Contekan Jawaban HRD</strong>
+                  <span>Formula 1 menit + contoh kalimat siap salin</span>
+                </div>
+                <span class="ki-gd-toc__time tnum">3 mnt &rarr;</span>
+              </a>
+
+              <a href="#strategi-karier" class="ki-gd-toc__item">
+                <span class="ki-gd-toc__num tnum">03</span>
+                <div class="ki-gd-toc__body">
+                  <strong>Strategi &amp; Anti Loker Palsu</strong>
+                  <span>3 kebiasaan melamar cerdas &amp; ceklis keamanan</span>
+                </div>
+                <span class="ki-gd-toc__time tnum">2 mnt &rarr;</span>
+              </a>
+            </div>
+          </aside>
         </div>
-        <a href="#strategi-karier" class="btn btn-dark" style="padding:10px 18px;font-size:13px;">
-          Lihat 3 Pilar Strategi
-          <span class="btn-arrow-circle" aria-hidden="true">&rarr;</span>
-        </a>
       </div>
     </div>
   </section>
 
-  <!-- VIEWPORT 1B: CARA KERJA KARIR INFO (TRANSPARANSI AI & KATALOG 07) -->
-  <section class="ki-how-sec" id="cara-kerja" aria-label="Cara Kerja Karir Info">
+  <!-- SECTION 2: TRANSPARANSI AI & CARA KERJA -->
+  <section class="ki-gd-sec" id="cara-kerja" aria-label="Cara Kerja Latih Karir">
     <div class="container">
-      <div class="ki-how-top">
-        <div class="ki-how-intro">
-          <span class="ki-how-pill">TRANSPARANSI AI &amp; KATALOG</span>
-          <h2>Cara Kerja Karir Info: Jelas, Terukur &amp; Berpihak pada Pelamar</h2>
-          <p>Kami merancang setiap analisis CV dan skor kecocokan lowongan agar mudah dipahami alasan di baliknya. Kamu tahu persis bagaimana teks PDF dibaca, bagaimana bobot dihitung, dan ke mana tautan lamaran mengarah.</p>
-          <div class="ki-how-actions">
+      <div class="ki-gd-how-top">
+        <div class="ki-gd-how-intro">
+          <span class="ki-board-eyebrow">01 &middot; TRANSPARANSI AI &amp; KATALOG</span>
+          <h2>Bagaimana Latih Karir Menilai CV &amp; Kecocokanmu?</h2>
+          <p>Setiap skor kecocokan dan saran CV punya perhitungan terbuka. Kamu tahu persis bagaimana teks PDF dibaca, seberapa besar bobot tiap aspek, dan mengapa sebuah posisi direkomendasikan.</p>
+
+          <div class="ki-gd-how-actions">
             <a href="cv.html" class="ki-detail-apply">
               <span>Mulai AI CV Review</span>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -194,175 +211,222 @@
           </div>
         </div>
 
-        <aside class="ki-how-box" aria-label="Ringkasan Sistem Terbuka">
-          <span class="ki-how-box__eyebrow">RINGKASAN SISTEM TERBUKA</span>
-          <h3>Dari PDF CV hingga Lowongan Siap Lamar</h3>
-          <div class="ki-how-stats">
-            <div><strong class="tnum">3</strong><span>Tahap AI CV Review</span></div>
-            <div><strong class="tnum">45 / 35 / 20</strong><span>Bobot Skor Terbuka</span></div>
-            <div><strong class="tnum">9</strong><span>Portal Karier Resmi</span></div>
-            <div><strong class="tnum">100%</strong><span>Katalog &amp; Tracker Gratis</span></div>
+        <aside class="ki-gd-weights" aria-label="Proporsi Bobot Skor Kecocokan">
+          <div class="ki-gd-weights__head">
+            <div>
+              <strong>Bobot Skor Kecocokan Lowongan</strong>
+              <span>Formula transparan tanpa kotak hitam</span>
+            </div>
+            <span class="ki-gd-free-badge">100% Katalog &amp; Tracker Gratis</span>
+          </div>
+
+          <div class="ki-gd-wbar" aria-label="Proporsi 45 persen pengalaman, 35 persen skill, 20 persen lokasi">
+            <span class="ki-gd-wbar__seg ki-gd-wbar__seg--exp tnum" style="width: 45%;">45%</span>
+            <span class="ki-gd-wbar__seg ki-gd-wbar__seg--skill tnum" style="width: 35%;">35%</span>
+            <span class="ki-gd-wbar__seg ki-gd-wbar__seg--loc tnum" style="width: 20%;">20%</span>
+          </div>
+
+          <div class="ki-gd-wlegend">
+            <div class="ki-gd-wlegend__row">
+              <span class="ki-gd-wlegend__dot is-crimson" aria-hidden="true"></span>
+              <span>Pengalaman Kerja &amp; Dampak Proyek</span>
+              <strong class="tnum">45%</strong>
+            </div>
+            <div class="ki-gd-wlegend__row">
+              <span class="ki-gd-wlegend__dot is-obsidian" aria-hidden="true"></span>
+              <span>Kecocokan Skill Teknis &amp; Alat Kerja</span>
+              <strong class="tnum">35%</strong>
+            </div>
+            <div class="ki-gd-wlegend__row">
+              <span class="ki-gd-wlegend__dot is-slate" aria-hidden="true"></span>
+              <span>Lokasi Kota &amp; Preferensi Sistem Kerja</span>
+              <strong class="tnum">20%</strong>
+            </div>
           </div>
         </aside>
       </div>
 
-      <div class="ki-how-steps-head">
-        <span class="ki-board-eyebrow">TAHAPAN EVALUASI CV</span>
-        <h3>Alur 3 Tahap AI CV Review</h3>
-      </div>
-
-      <div class="ki-how-steps">
-        <article class="ki-how-step">
-          <div class="ki-how-step__top">
-            <span class="ki-how-step__icon" aria-hidden="true">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+      <div class="ki-gd-steps">
+        <article class="ki-gd-step">
+          <div class="ki-gd-step__top">
+            <span class="ki-gd-step__icon" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
                 <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="currentColor" stroke-width="2"/>
                 <path d="M14 2v6h6M8 13h8M8 17h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
               </svg>
             </span>
-            <span class="ki-how-step__tag">Tahap 01</span>
+            <span class="ki-gd-step__num tnum">Tahap 01</span>
           </div>
-          <h4>Ekstraksi Teks PDF</h4>
-          <p>Unggah dokumen CV PDF kamu &mdash; baik hasil ekspor pengolah kata, desain Canva, maupun PDF hasil pindai terbaca.</p>
-          <span class="ki-how-step__chip">Mendukung PDF desain Canva &amp; pindai</span>
+          <h3>Ekstraksi Teks PDF &amp; Canva</h3>
+          <p>Unggah CV PDF dari Word, Google Docs, ataupun ekspor desain Canva hingga 3 MB &mdash; sistem membaca struktur teks secara rapi.</p>
         </article>
 
-        <article class="ki-how-step">
-          <div class="ki-how-step__top">
-            <span class="ki-how-step__icon" aria-hidden="true">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+        <article class="ki-gd-step">
+          <div class="ki-gd-step__top">
+            <span class="ki-gd-step__icon" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
                 <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2"/>
                 <path d="M4 20a8 8 0 0 1 16 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
               </svg>
             </span>
-            <span class="ki-how-step__tag">Tahap 02</span>
+            <span class="ki-gd-step__num tnum">Tahap 02</span>
           </div>
-          <h4>Ekstraksi Profil Opsional</h4>
-          <p>Data penting seperti kontak, pendidikan, pengalaman kerja, organisasi, proyek, hingga keahlian dirangkum rapi.</p>
-          <span class="ki-how-step__chip">Identitas, pendidikan, pengalaman, skill</span>
+          <h3>Pemetaan Profil Terstruktur</h3>
+          <p>Identitas kontak, pendidikan, riwayat organisasi, pengalaman, serta keahlian inti langsung dikelompokkan per bagian.</p>
         </article>
 
-        <article class="ki-how-step">
-          <div class="ki-how-step__top">
-            <span class="ki-how-step__icon" aria-hidden="true">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
-                <path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+        <article class="ki-gd-step">
+          <div class="ki-gd-step__top">
+            <span class="ki-gd-step__icon" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
+                <path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </span>
-            <span class="ki-how-step__tag">Tahap 03</span>
+            <span class="ki-gd-step__num tnum">Tahap 03</span>
           </div>
-          <h4>Skor Kesiapan &amp; Saran Perbaikan</h4>
-          <p>Skor total beserta nilai terpisah per bagian lengkap dengan saran perbaikan kalimat realistis tanpa mengarang fakta.</p>
-          <span class="ki-how-step__chip">Berbasis bukti nyata dari isi CV</span>
+          <h3>Skor Kesiapan &amp; Saran Nyata</h3>
+          <p>Nilai 4 pilar HRD keluar lengkap dengan saran perbaikan kalimat berbasis fakta asli di CV-mu &mdash; tanpa mengarang cerita.</p>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- VIEWPORT 2: INTERACTIVE INTERVIEW Q&A SIMULATOR -->
-  <section class="vp-section vp-atmo-obsidian-mesh" id="simulasi-wawancara">
+  <!-- SECTION 3: INTERACTIVE HRD ANSWER PLAYBOOK -->
+  <section class="ki-gd-sec ki-gd-sec--tint" id="simulasi-wawancara" aria-label="Contekan Jawaban Pertanyaan HRD">
     <div class="container">
-      <div class="interactive-demo-card" style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.12);">
-        <div style="display:flex;flex-direction:column;justify-content:space-between;gap:22px;">
+      <div class="ki-gd-playbook">
+        <div class="ki-gd-playbook__list">
           <div>
-            <span class="pill pill-dark">SIMULASI PERTANYAAN HRD</span>
-            <h2 style="margin:14px 0 10px;font-size:clamp(26px,3vw,38px);line-height:1.15;font-weight:800;">
-              Cara Menjawab Pertanyaan Wawancara Tanpa Kaku.
-            </h2>
-            <p style="margin:0;color:#cbd5e1;font-size:15px;line-height:1.65;">
-              Klik salah satu pertanyaan HRD paling sering muncul di Indonesia untuk melihat kerangka jawaban dan contoh kalimat siap pakai:
-            </p>
+            <span class="ki-board-eyebrow">02 &middot; CONTEKAN JAWABAN HRD</span>
+            <h2>Cara Menjawab Pertanyaan Tersulit Tanpa Kaku</h2>
+            <p>Pilih salah satu pertanyaan wawancara yang paling sering ditanyakan rekruter di Indonesia untuk melihat formula 1 menit, contoh kalimat siap salin, dan jebakan yang harus dihindari.</p>
           </div>
 
-          <figure class="sec-photo-strip" style="margin-bottom:0;">
-            <img src="assets/genz-interview.jpg" alt="Sesi wawancara kerja modern bersama HRD" loading="lazy" />
-            <figcaption class="sec-photo-badge">Simulasi HRD Realistis</figcaption>
+          <div class="ki-gd-qlist" id="interviewPromptList" role="tablist" aria-label="Pilih pertanyaan wawancara HRD">
+            <button type="button" class="ki-gd-qbtn is-active" data-iq="0" role="tab" aria-selected="true">
+              <span class="ki-gd-qbtn__num tnum">01</span>
+              <span>&ldquo;Ceritakan tentang diri kamu secara singkat.&rdquo;</span>
+            </button>
+            <button type="button" class="ki-gd-qbtn" data-iq="1" role="tab" aria-selected="false">
+              <span class="ki-gd-qbtn__num tnum">02</span>
+              <span>&ldquo;Berapa ekspektasi gaji yang kamu harapkan?&rdquo;</span>
+            </button>
+            <button type="button" class="ki-gd-qbtn" data-iq="2" role="tab" aria-selected="false">
+              <span class="ki-gd-qbtn__num tnum">03</span>
+              <span>&ldquo;Kenapa kamu tertarik melamar di perusahaan ini?&rdquo;</span>
+            </button>
+            <button type="button" class="ki-gd-qbtn" data-iq="3" role="tab" aria-selected="false">
+              <span class="ki-gd-qbtn__num tnum">04</span>
+              <span>&ldquo;Apa kelemahan terbesarmu saat bekerja?&rdquo;</span>
+            </button>
+          </div>
+
+          <figure class="ki-gd-playbook__photo">
+            <img src="assets/genz-interview.jpg" alt="Kandidat berlatih menjawab pertanyaan wawancara HRD" loading="lazy" />
+            <figcaption class="ki-sub-hero__badge">Siap salin &amp; latih langsung dengan AI</figcaption>
           </figure>
-
-          <div class="prompt-btn-list" id="interviewPromptList">
-            <button type="button" class="prompt-btn is-active" data-iq="0">
-              01 &middot; &ldquo;Ceritakan tentang diri kamu secara singkat.&rdquo;
-            </button>
-            <button type="button" class="prompt-btn" data-iq="1">
-              02 &middot; &ldquo;Berapa ekspektasi gaji yang kamu harapkan?&rdquo;
-            </button>
-            <button type="button" class="prompt-btn" data-iq="2">
-              03 &middot; &ldquo;Kenapa kamu tertarik melamar di perusahaan ini?&rdquo;
-            </button>
-          </div>
         </div>
 
-        <div class="demo-result-pane" id="interviewResultPane"></div>
+        <div class="ki-gd-playbook__pane" id="interviewResultPane" aria-live="polite"></div>
       </div>
     </div>
   </section>
 
-  <!-- VIEWPORT 3: 3-PILLAR GLOBAL CAREER STRATEGY TRIO + CLOSING CTA -->
-  <section class="vp-section vp-atmo-blueprint" id="strategi-karier">
+  <!-- SECTION 4: STRATEGI MELAMAR & RADAR ANTI LOKER PALSU -->
+  <section class="ki-gd-sec" id="strategi-karier" aria-label="Strategi Melamar Cerdas dan Keamanan">
     <div class="container">
-      <div class="sec-visual-banner">
-        <div>
-          <span class="pill pill-lavender">STRATEGI MELAMAR CERDAS</span>
-          <h2 class="ed-title">3 Kebiasaan yang Meningkatkan <span class="hl-lav">Peluang Dipanggil HRD</span></h2>
-          <p class="ed-sub">Kirim lebih sedikit lamaran namun lebih tepat sasaran, aman dari penipuan, dan siap berdiskusi soal kompensasi.</p>
+      <div class="ki-gd-strat-grid">
+        <div class="ki-gd-habits">
+          <span class="ki-board-eyebrow">03 &middot; STRATEGI MELAMAR CERDAS</span>
+          <h2>3 Kebiasaan yang Menaikkan Peluang Dipanggil HRD</h2>
+          <p class="ki-gd-habits__sub">Kirim lebih sedikit lamaran yang asal tembak &mdash; fokus pada posisi relevan dan jaga ritme tindak lanjut yang sopan.</p>
+
+          <div class="ki-gd-habit-list">
+            <article class="ki-gd-habit">
+              <span class="ki-gd-habit__num tnum">01</span>
+              <div>
+                <h3>Lamar Terarah (Kecocokan &ge; 80%)</h3>
+                <p>Lebih baik kirim 5&ndash;8 lamaran ke posisi dengan kecocokan tinggi dan ringkasan CV yang disesuaikan daripada 50 lamaran acak dengan CV generik.</p>
+              </div>
+            </article>
+
+            <article class="ki-gd-habit">
+              <span class="ki-gd-habit__num tnum">02</span>
+              <div>
+                <h3>Tonjolkan Skill Terbawa Saat Pindah Bidang</h3>
+                <p>Ingin berganti jalur karier? Soroti kemampuan komunikasi lintas tim, olah data, atau manajemen proyek terukur yang langsung terpakai di peran baru.</p>
+              </div>
+            </article>
+
+            <article class="ki-gd-habit">
+              <span class="ki-gd-habit__num tnum">03</span>
+              <div>
+                <h3>Catat Progres &amp; Follow-Up di H+5</h3>
+                <p>Gunakan Pelacak Lamaran agar jadwal tes dan wawancara tercatat rapi. Bila belum ada kabar setelah 5 hari kerja, kirim pesan tindak lanjut yang sopan.</p>
+              </div>
+            </article>
+          </div>
         </div>
-        <figure class="sec-photo-card">
-          <img src="assets/genz-career-win.jpg" alt="Kandidat muda menerima kabar panggilan wawancara kerja" loading="lazy" />
-          <figcaption class="sec-photo-badge">Strategi Melamar Terarah</figcaption>
-        </figure>
+
+        <aside class="ki-gd-safety" aria-label="Radar Anti Loker Palsu">
+          <div class="ki-gd-safety__head">
+            <span class="ki-board-eyebrow" style="color:#FCA5A5;">KEAMANAN PELAMAR</span>
+            <h3>Radar Ciri Loker Resmi vs Penipuan</h3>
+            <p>Selalu pastikan 4 poin pengaman ini terpenuhi sebelum menghadiri undangan seleksi kerja.</p>
+          </div>
+
+          <ul class="ki-gd-safety__list">
+            <li>
+              <span class="ki-gd-safety__chk" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
+                  <path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span>Perusahaan resmi tidak pernah memungut biaya tes, seragam, atau akomodasi perjalanan.</span>
+            </li>
+            <li>
+              <span class="ki-gd-safety__chk" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
+                  <path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span>Tautan lamar selalu mengarah langsung ke 9 portal karier resmi atau situs karier perusahaan.</span>
+            </li>
+            <li>
+              <span class="ki-gd-safety__chk" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
+                  <path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span>Undangan wawancara profesional memakai domain email resmi perusahaan, bukan chat pribadi tanpa identitas.</span>
+            </li>
+            <li>
+              <span class="ki-gd-safety__chk" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
+                  <path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span>Tidak pernah meminta foto KTP dengan swafoto untuk verifikasi pinjaman atau pembukaan rekening.</span>
+            </li>
+          </ul>
+
+          <div class="ki-gd-safety__foot">
+            <a href="index.html#loker-terbaru" class="ki-gd-btn-white" style="width:100%;justify-content:center;">Lihat Katalog Loker Terverifikasi &rarr;</a>
+          </div>
+        </aside>
       </div>
 
-      <div class="trio-contrast" style="margin-bottom:28px;">
-        <div class="trio-card trio-card--dark">
-          <div class="trio-card__top">
-            <span class="pill pill-dark">LAMAR TERARAH</span>
-            <span class="trio-corner-btn" aria-hidden="true">&#8599;</span>
-          </div>
-          <div>
-            <h3 style="margin:0 0 10px;font-size:22px;font-weight:800;">Cocokkan CV dengan Posisi</h3>
-            <p style="margin:0;font-size:14px;color:#cbd5e1;line-height:1.65;">
-              Daripada mengirim CV yang sama ke 50 lowongan acak, pilih 5&ndash;10 loker dengan kecocokan &ge; 80% dan sesuaikan ringkasan CV-mu.
-            </p>
-          </div>
-        </div>
-
-        <div class="trio-card trio-card--stone">
-          <div class="trio-card__top">
-            <span class="pill pill-lavender">KEAMANAN PELAMAR</span>
-            <span class="trio-corner-btn" aria-hidden="true">&#8599;</span>
-          </div>
-          <div>
-            <h3 style="margin:0 0 10px;font-size:22px;font-weight:800;">Ciri Loker Resmi vs Palsu</h3>
-            <p style="margin:0;font-size:14px;color:var(--text-secondary);line-height:1.65;">
-              Perusahaan resmi tidak pernah meminta uang akomodasi, tiket travel, atau verifikasi pinjaman online. Selalu lamar lewat situs resmi.
-            </p>
-          </div>
-        </div>
-
-        <div class="trio-card trio-card--lime">
-          <div class="trio-card__top">
-            <span class="pill" style="background:#FFFFFF;color:#C50000;">PINDAH BIDANG &amp; GAJI</span>
-            <span class="trio-corner-btn" aria-hidden="true">&#8599;</span>
-          </div>
-          <div>
-            <h3 style="margin:0 0 10px;font-size:22px;font-weight:800;">Tonjolkan Skill yang Terbawa</h3>
-            <p style="margin:0;font-size:14px;color:#FFFFFF;line-height:1.65;">
-              Ingin pindah jalur karier? Angkat kemampuan komunikasi, olah data, atau manajemen proyek yang relevan untuk peran barumu.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <div class="campaign-banner">
+      <!-- Closing Editorial CTA Banner -->
+      <div class="ki-gd-closing">
         <div>
-          <span class="pill pill-lime">BONUS +30 POIN PENGGUNA BARU</span>
-          <h3 style="margin:10px 0 6px;font-size:24px;font-weight:800;">Dapatkan Tips Lolos &amp; Bocoran Wawancara Khusus per Lowongan</h3>
-          <p style="margin:0;color:#cbd5e1;font-size:14px;">Buat akun gratis sekarang dan pakai +30 Poin Awal untuk cek CV serta persiapan wawancaramu.</p>
+          <span class="ki-gd-hero__eyebrow">SIMULASI VIDEO AI &middot; 100 POIN / SESI</span>
+          <h3>Sudah Baca Strateginya? Uji Kesiapanmu di Simulasi Video AI</h3>
+          <p>Baca panduan di halaman ini gratis 0 poin; latihan panggilan video AI interaktif menggunakan 100 Poin per sesi.</p>
         </div>
-        <a href="login.html?intent=guide" class="btn btn-lime">
-          Mulai Gratis (+30 Poin)
-          <span class="btn-arrow-circle" aria-hidden="true">&rarr;</span>
-        </a>
+        <div class="ki-gd-closing__actions">
+          <a href="wawancara.html" class="ki-gd-btn-white">Mulai Latihan Video AI (100 Poin) &rarr;</a>
+          <a href="login.html?intent=guide" class="ki-gd-btn-glass">Klaim +30 Poin Gratis</a>
+        </div>
       </div>
     </div>
   </section>
@@ -409,24 +473,21 @@
           <div class="ki-footer__brand-wrap">
             <a href="index.html" class="ki-footer__brand-link">
               <span class="ki-footer__mark" aria-hidden="true">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
-                  <path d="M5 17L15 7M15 7H8.5M15 7v6.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                  <circle cx="18.5" cy="17.5" r="2.2" fill="currentColor"/>
-                </svg>
+                <img src="assets/svg/lk-icon-borderless.svg" alt="" width="20" height="20" class="lk-brand-icon" />
               </span>
-              <span>Karir Info</span>
+              <span>Latih Karir</span>
             </a>
             <p class="ki-footer__tagline">Portal agregator lowongan kerja resmi dari 9 sumber terverifikasi di Indonesia.</p>
           </div>
 
           <div class="ki-footer__social">
-            <a href="index.html#loker-terbaru" aria-label="Instagram Karir Info">
+            <a href="index.html#loker-terbaru" aria-label="Instagram Latih Karir">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/></svg>
             </a>
-            <a href="index.html#loker-terbaru" aria-label="LinkedIn Karir Info">
+            <a href="index.html#loker-terbaru" aria-label="LinkedIn Latih Karir">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" stroke="currentColor" stroke-width="2"/><rect x="2" y="9" width="4" height="12" stroke="currentColor" stroke-width="2"/><circle cx="4" cy="4" r="2" stroke="currentColor" stroke-width="2"/></svg>
             </a>
-            <a href="mailto:halo@karirinfo.id" aria-label="Email Karir Info">
+            <a href="mailto:halo@latihkarir.id" aria-label="Email Latih Karir">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="2"/><path d="M3 7l9 6 9-6" stroke="currentColor" stroke-width="2"/></svg>
             </a>
           </div>
@@ -458,7 +519,7 @@
             <a href="masukan.html">Beri Masukan</a>
             <a href="harga.html#faq">Tanya Jawab (FAQ)</a>
             <a href="login.html">Masuk dengan Google</a>
-            <a href="mailto:halo@karirinfo.id">halo@karirinfo.id</a>
+            <a href="mailto:halo@latihkarir.id">halo@latihkarir.id</a>
           </div>
 
           <div class="ki-footer__panel">
@@ -479,11 +540,11 @@
         </div>
 
         <!-- Oversized Subtle Editorial Watermark -->
-        <div class="ki-footer__watermark" aria-hidden="true">KARIR INFO</div>
+        <div class="ki-footer__watermark" aria-hidden="true">LATIH KARIR</div>
 
         <!-- Bottom Legal Row -->
         <div class="ki-footer__bottom">
-          <span>&copy; 2026 Karir Info. Seluruh hak cipta dilindungi.</span>
+          <span>&copy; 2026 Latih Karir. Seluruh hak cipta dilindungi.</span>
           <div class="ki-footer__legal">
             <a href="harga.html#faq">Syarat &amp; Ketentuan</a>
             <a href="harga.html#faq">Kebijakan Privasi</a>
@@ -495,50 +556,107 @@
   </footer>
 
   <script src="nav.js"></script>
+  <script src="mobile-app.js?v=20261219-5"></script>
   <script>
     (function () {
-      const iqData = [
+      'use strict';
+
+      var iqData = [
         {
-          structure: ['Latar Belakang Singkat', '1 Pengalaman / Proyek Utama', 'Nilai yang Dibawa'],
-          answer: '“Saat ini saya berfokus di bidang administrasi operasional dengan pengalaman mengelola 120+ dokumen transaksi per bulan dan menyusun rekap laporan mingguan pakai Excel. Saya terbiasa bekerja rapi dengan tenggat ketat dan siap mendukung tim operasional Anda agar pelaporan lebih cepat.”',
-          avoid: 'Hindari membaca ulang seluruh CV kata per kata atau menceritakan hobi yang tidak relevan.'
+          structure: ['Latar Belakang Singkat', '1 Proyek / Dampak Utama', 'Nilai yang Dibawa'],
+          answer: 'Saat ini saya berfokus di bidang administrasi operasional dengan pengalaman mengelola 120+ dokumen transaksi per bulan dan menyusun rekap laporan mingguan pakai Excel. Saya terbiasa bekerja rapi dengan tenggat ketat dan siap mendukung tim operasional Anda agar pelaporan lebih cepat.',
+          goodTip: 'Gunakan rumus Present–Past–Future dalam 60 detik sambil menyebut minimal 1 angka pencapaian nyata.',
+          avoid: 'Hindari membaca ulang seluruh CV kata per kata atau menceritakan hobi yang tidak relevan dengan peran.'
         },
         {
-          structure: ['Kisaran Gaji Pasar', 'Dasar Nilai Diri', 'Ruang Diskusi'],
-          answer: '“Berdasarkan riset saya untuk posisi ini di area Jakarta dan pengalaman kerja saya, kisaran yang saya harapkan berada di Rp 6,5 juta hingga Rp 8 juta per bulan. Namun saya tetap terbuka berdiskusi menyesuaikan struktur kompensasi perusahaan.”',
-          avoid: 'Hindari menjawab “terserah perusahaan” tanpa menyebutkan kisaran yang wajar.'
+          structure: ['Kisaran Gaji Pasar', 'Dasar Nilai Diri', 'Ruang Diskusi Terbuka'],
+          answer: 'Berdasarkan riset saya untuk posisi ini di area Jakarta dan pengalaman kerja saya, kisaran yang saya harapkan berada di Rp 6,5 juta hingga Rp 8 juta per bulan. Namun saya tetap terbuka berdiskusi menyesuaikan struktur kompensasi perusahaan.',
+          goodTip: 'Berikan rentang angka wajar berbasis riset pasar lalu tunjukkan keterbukaan pada paket tunjangan total.',
+          avoid: 'Hindari menjawab “terserah perusahaan” tanpa menyebutkan kisaran yang menunjukkan riset dan kesiapanmu.'
         },
         {
-          structure: ['Hal Spesifik Perusahaan', 'Kecocokan Peran', 'Kontribusi Awal'],
-          answer: '“Saya mengikuti perkembangan produk digital perusahaan ini selama setahun terakhir, terutama kemudahan layanannya bagi pengguna di Indonesia. Dengan pengalaman saya di riset pengguna, saya ingin membantu tim produk menyederhanakan alur aplikasi agar lebih nyaman dipakai.”',
+          structure: ['Hal Spesifik Perusahaan', 'Kecocokan Peran', 'Kontribusi Awal 90 Hari'],
+          answer: 'Saya mengikuti perkembangan produk digital perusahaan ini selama setahun terakhir, terutama kemudahan layanannya bagi pengguna di Indonesia. Dengan pengalaman saya di riset pengguna, saya ingin membantu tim produk menyederhanakan alur aplikasi agar lebih nyaman dipakai.',
+          goodTip: 'Sebutkan produk, kampanye, atau tantangan spesifik perusahaan yang relevan langsung dengan keahlianmu.',
           avoid: 'Hindari jawaban terlalu umum seperti “karena perusahaannya terkenal dan gajinya besar”.'
+        },
+        {
+          structure: ['Area Pengembangan Jujur', 'Sistem Perbaikan Nyata', 'Hasil Kemajuan'],
+          answer: 'Sebelumnya saya cenderung menghabiskan waktu terlalu lama memoles detail kecil sebelum meminta masukan. Kini saya membiasakan diri berbagi draf awal dalam 24 jam kepada rekan tim sehingga waktu revisi saya berkurang hampir 40%.',
+          goodTip: 'Pilih kelemahan non-fatal bagi posisi target, lalu fokuskan 70% cerita pada kebiasaan perbaikan yang sudah terbukti.',
+          avoid: 'Hindari jawaban klise seperti “saya terlalu perfeksionis” tanpa bukti langkah perbaikan yang nyata.'
         }
       ];
 
-      const btns = document.querySelectorAll('#interviewPromptList [data-iq]');
-      const pane = document.getElementById('interviewResultPane');
+      var btns = document.querySelectorAll('#interviewPromptList [data-iq]');
+      var pane = document.getElementById('interviewResultPane');
+
+      function esc(str) {
+        return String(str).replace(/[&<>"']/g, function (s) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s];
+        });
+      }
 
       function renderIQ(idx) {
         if (!pane) return;
-        const d = iqData[idx] || iqData[0];
+        var d = iqData[idx] || iqData[0];
         pane.innerHTML =
-          '<div>' +
-            '<div style="font-size:11.5px;font-weight:800;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:10px;">Struktur Jawaban 1 Menit</div>' +
-            '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px;">' +
-              d.structure.map(s => '<span class="pill pill-lavender">' + s + '</span>').join('') +
+          '<div class="ki-gd-pane-top">' +
+            '<span class="ki-gd-pane-eyebrow">POLA JAWABAN 1 MENIT</span>' +
+            '<div class="ki-gd-formula-row">' +
+              d.structure.map(function (s, i) {
+                return '<span class="ki-gd-formula-chip"><strong class="tnum">' + (i + 1) + '.</strong> ' + esc(s) + '</span>';
+              }).join('') +
             '</div>' +
-            '<div style="padding:16px 18px;border-radius:16px;background:var(--canvas);border:1px solid var(--border);font-size:14px;line-height:1.65;color:var(--obsidian-900);margin-bottom:12px;">' +
-              d.answer +
-            '</div>' +
-            '<div class="job-reason">&#9888; ' + d.avoid + '</div>' +
           '</div>' +
-          '<a href="login.html?intent=guide" class="btn btn-dark" style="width:100%;">Dapatkan Tips Wawancara Khusus Lowonganmu &rarr;</a>';
+          '<div class="ki-gd-quote">' +
+            '<div class="ki-gd-quote__head">' +
+              '<span>CONTOH KALIMAT SIAP UCAP</span>' +
+              '<button type="button" class="ki-gd-copy-btn" data-copy-answer>Salin Contoh</button>' +
+            '</div>' +
+            '<p>&ldquo;' + esc(d.answer) + '&rdquo;</p>' +
+          '</div>' +
+          '<div class="ki-gd-dodont">' +
+            '<div class="ki-gd-do">' +
+              '<div class="ki-gd-dodont__head">' +
+                '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
+                  '<path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>' +
+                '</svg>' +
+                '<span>Kunci Berhasil</span>' +
+              '</div>' +
+              '<p>' + esc(d.goodTip) + '</p>' +
+            '</div>' +
+            '<div class="ki-gd-dont">' +
+              '<div class="ki-gd-dodont__head">' +
+                '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
+                  '<path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>' +
+                '</svg>' +
+                '<span>Hindari Ini</span>' +
+              '</div>' +
+              '<p>' + esc(d.avoid) + '</p>' +
+            '</div>' +
+          '</div>' +
+          '<a href="wawancara.html" class="ki-gd-pane-cta">Praktikkan Langsung di Simulasi Video AI (100 Poin) &rarr;</a>';
+
+        var copyBtn = pane.querySelector('[data-copy-answer]');
+        if (copyBtn) {
+          copyBtn.addEventListener('click', function () {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(d.answer).catch(function () {});
+            }
+            copyBtn.textContent = 'Tersalin!';
+            setTimeout(function () { copyBtn.textContent = 'Salin Contoh'; }, 1800);
+          });
+        }
       }
 
-      btns.forEach(btn => {
-        btn.addEventListener('click', () => {
-          btns.forEach(b => b.classList.remove('is-active'));
-          btn.classList.add('is-active');
+      btns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          btns.forEach(function (b) {
+            var active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-selected', String(active));
+          });
           renderIQ(Number(btn.getAttribute('data-iq')));
         });
       });

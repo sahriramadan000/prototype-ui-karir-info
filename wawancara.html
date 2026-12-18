@@ -1,0 +1,1597 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>AI Interview Studio &mdash; Latihan Wawancara Video Live | Latih Karir</title>
+  <link rel="icon" type="image/svg+xml" href="assets/svg/favicon.svg" />
+  <link rel="apple-touch-icon" href="assets/png-hd/app-icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="mobile-tablet.css?v=20261219-5" />
+</head>
+<body class="ki-body ki-interview-page">
+
+  <!-- TOP ANNOUNCEMENT BAR -->
+  <div class="ki-topbar" role="region" aria-label="Informasi AI Interview Studio">
+    <div class="container ki-topbar__inner">
+      <div class="ki-topbar__msg">
+        <span class="ki-topbar__tag">AI INTERVIEW STUDIO</span>
+        <span>Latihan wawancara video tatap muka bersama AI pewawancara (100 Poin / sesi) dengan evaluasi STAR real-time.</span>
+      </div>
+      <div class="ki-topbar__right">
+        <span class="ki-topbar__meta">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="2" y="6" width="14" height="12" rx="2.5" stroke="currentColor" stroke-width="2"/>
+            <path d="M16 10l6-3.5v11L16 14" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          </svg>
+          <span>Simulasi Kamera &amp; Suara Interaktif</span>
+        </span>
+        <a href="panduan.html" class="ki-topbar__cta">
+          <span>Lihat Panduan HRD</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- EDITORIAL BOTTOM-RAIL CRIMSON HEADER -->
+  <header class="dl-nav" id="landingNav">
+    <div class="container dl-nav__inner">
+      <div class="dl-nav__left">
+        <a href="index.html" class="dl-brand">
+          <span class="dl-brand__mark" aria-hidden="true">
+            <img src="assets/svg/lk-icon-borderless.svg" alt="" width="20" height="20" class="lk-brand-icon" />
+          </span>
+          <span class="dl-brand__name">Latih Karir</span>
+        </a>
+
+        <span class="dl-nav__sep" aria-hidden="true"></span>
+
+        <nav class="dl-links" aria-label="Navigasi Utama">
+          <a href="index.html#loker-terbaru" class="dl-link">Loker</a>
+          <a href="cv.html" class="dl-link">
+            <span>Cek CV</span>
+            <sup class="dl-link__sup">AI</sup>
+          </a>
+          <a href="wawancara.html" class="dl-link is-active">
+            <span>Wawancara</span>
+            <sup class="dl-link__sup">AI</sup>
+          </a>
+          <a href="tracker.html" class="dl-link">Tracker</a>
+          <a href="panduan.html" class="dl-link">Panduan</a>
+          <a href="harga.html" class="dl-link">Harga</a>
+        </nav>
+      </div>
+
+      <div class="dl-nav__right">
+        <a href="index.html?saved=1#loker-terbaru" class="dl-nav-saved" title="Lihat lowongan tersimpan">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          </svg>
+          <span>Tersimpan</span>
+          <span class="dl-nav-saved__count tnum" id="dlHeaderSavedCount">0</span>
+        </a>
+
+        <span class="dl-nav__sep dl-nav__sep--right" aria-hidden="true"></span>
+
+        <a href="login.html" class="dl-nav-cta">
+          <span>Mulai Sekarang</span>
+          <span class="dl-nav-cta__icon" aria-hidden="true">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
+              <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </a>
+
+        <button type="button" class="dl-mobile-toggle" id="mobileMenuToggle" aria-expanded="false" aria-controls="mobileMenuDrawer" aria-label="Buka Menu Navigasi">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div class="nav-mobile-drawer" id="mobileMenuDrawer" hidden>
+      <div class="container nav-mobile-drawer__inner">
+        <div class="mobile-group">
+          <div class="mobile-group__label">Cari Lowongan</div>
+          <a href="index.html#loker-terbaru" class="mobile-link" data-close-mobile>Semua Loker Aktif (16.912+)</a>
+        </div>
+        <div class="mobile-group">
+          <div class="mobile-group__label">Persiapan Karier</div>
+          <a href="cv.html" class="mobile-link" data-close-mobile>Cek CV AI</a>
+          <a href="wawancara.html" class="mobile-link" data-close-mobile>Latihan Wawancara Video AI</a>
+          <a href="tracker.html" class="mobile-link" data-close-mobile>Pelacak Lamaran (Tracker)</a>
+          <a href="panduan.html" class="mobile-link" data-close-mobile>Panduan Wawancara HRD</a>
+          <a href="harga.html" class="mobile-link" data-close-mobile>Harga &amp; Poin</a>
+        </div>
+        <div class="mobile-cta-row">
+          <a href="login.html" class="btn btn-lime" style="flex:1;justify-content:center;">Mulai Sekarang dengan Google</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- AI VIDEO INTERVIEW STUDIO WORKSPACE -->
+  <main class="ki-iv-page">
+    <div class="container">
+
+      <!-- STAGE 1: CALM STUDIO INVITATION LOBBY -->
+      <section class="ki-iv-lobby" id="ivLobby" aria-label="Ruang Persiapan Wawancara">
+        <div class="ki-iv-studio">
+          <svg class="ki-iv-studio__backdrop" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <g stroke="rgba(255, 255, 255, 0.09)" stroke-width="1" fill="none">
+              <line x1="-120" y1="600" x2="480" y2="0" />
+              <line x1="160" y1="600" x2="760" y2="0" />
+              <line x1="440" y1="600" x2="1040" y2="0" />
+              <line x1="720" y1="600" x2="1320" y2="0" />
+              <line x1="1000" y1="600" x2="1600" y2="0" />
+              <circle cx="340" cy="300" r="145" />
+              <circle cx="340" cy="300" r="235" />
+              <circle cx="340" cy="300" r="335" />
+            </g>
+            <path d="M0 0L460 0L240 310L0 420Z" fill="rgba(255, 255, 255, 0.05)" />
+            <path d="M880 0L1440 0L1440 360L1060 600L680 600Z" fill="rgba(255, 255, 255, 0.045)" />
+            <path d="M0 410C260 360 470 480 760 600L0 600Z" fill="rgba(110, 0, 0, 0.2)" />
+          </svg>
+
+          <!-- Left: Calm Video Preview & Waiting Host -->
+          <div class="ki-iv-stage-preview">
+            <div class="ki-iv-preview-frame" id="ivLobbyFrame">
+              <img src="assets/genz-interview.jpg" alt="Pratinjau kamera kandidat sebelum masuk ruang wawancara" class="ki-iv-preview-img" id="ivLobbyImg" />
+              <div class="ki-iv-cam-off" id="ivLobbyCamOff" hidden>
+                <span class="ki-iv-cam-off__avatar" id="ivLobbyInitials">KM</span>
+                <strong>Kamera Dinonaktifkan</strong>
+                <span>Kamu tetap bisa berlatih dengan audio</span>
+              </div>
+
+              <div class="ki-iv-preview-top">
+                <div class="ki-iv-host-tile">
+                  <img src="assets/advisor-portrait.jpg" alt="Avatar pewawancara AI" />
+                  <div class="ki-iv-host-tile__meta">
+                    <strong id="ivLobbyHostName">Rina</strong>
+                    <span id="ivLobbyHostRole">AI HRD Recruiter</span>
+                  </div>
+                  <span class="ki-iv-host-tile__dot" title="Siap menemani latihan" aria-hidden="true"></span>
+                </div>
+
+                <span class="ki-iv-wave" id="ivLobbyWave" aria-label="Indikator sinyal mikrofon">
+                  <span></span><span></span><span></span><span></span><span></span>
+                </span>
+              </div>
+
+              <div class="ki-iv-circle-dock">
+                <button type="button" class="ki-iv-circle-btn is-on" id="ivLobbyMicBtn" aria-pressed="true" aria-label="Mikrofon Aktif" title="Mikrofon Aktif">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <rect x="9" y="2" width="6" height="12" rx="3" stroke="currentColor" stroke-width="2"/>
+                    <path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                </button>
+
+                <button type="button" class="ki-iv-circle-btn is-on" id="ivLobbyCamBtn" aria-pressed="true" aria-label="Kamera Aktif" title="Kamera Aktif">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <rect x="2" y="6" width="14" height="12" rx="2.5" stroke="currentColor" stroke-width="2"/>
+                    <path d="M16 10l6-3.5v11L16 14" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <p class="ki-iv-privacy-line">Kamera &amp; suara diproses lokal di browser, tidak direkam ke server.</p>
+          </div>
+
+          <!-- Right: Zero-Friction Join Panel -->
+          <div class="ki-iv-join">
+            <span class="ki-iv-calm-tag">
+              <span class="ki-iv-host-tile__dot" aria-hidden="true"></span>
+              <span>Ruang Latihan Privat &middot; 100 Poin / Sesi</span>
+            </span>
+
+            <div class="ki-iv-join__intro">
+              <h1 class="ki-iv-join__title">Latihan Wawancara Tanpa Deg-degan.</h1>
+              <p class="ki-iv-join__sub">Atur peran dan pewawancara dalam 10 detik, lalu mengobrol santai seolah panggilan video sungguhan.</p>
+            </div>
+
+            <div class="ki-iv-field">
+              <label class="ki-iv-label">Posisi Target</label>
+              <div class="ki-iv-role-chips" id="ivRoleChips">
+                <button type="button" class="ki-iv-role-chip is-active" data-iv-role="UI/UX Designer">UI/UX Designer</button>
+                <button type="button" class="ki-iv-role-chip" data-iv-role="Data Analyst">Data Analyst</button>
+                <button type="button" class="ki-iv-role-chip" data-iv-role="Frontend Engineer">Frontend Engineer</button>
+                <button type="button" class="ki-iv-role-chip" data-iv-role="Digital Marketing">Digital Marketing</button>
+                <button type="button" class="ki-iv-role-chip" data-iv-role="Product Manager">Product Manager</button>
+              </div>
+              <input type="text" id="ivCustomRole" class="ki-iv-input" placeholder="Atau ketik posisi lain..." aria-label="Posisi target kustom" />
+            </div>
+
+            <div class="ki-iv-field">
+              <div class="ki-iv-row-head">
+                <label class="ki-iv-label">Pewawancara AI</label>
+                <div class="ki-cv-seg-pills ki-iv-lang-mini" role="group" aria-label="Pilih bahasa wawancara">
+                  <button type="button" class="ki-cv-seg-pill is-active" data-iv-lang="id">ID</button>
+                  <button type="button" class="ki-cv-seg-pill" data-iv-lang="en">EN</button>
+                </div>
+              </div>
+
+              <div class="ki-iv-persona-seg" id="ivPersonaGrid" role="group" aria-label="Pilih pewawancara AI">
+                <button type="button" class="ki-iv-persona is-active" data-iv-persona="hrd">Rina &middot; HRD</button>
+                <button type="button" class="ki-iv-persona" data-iv-persona="manager">Bima &middot; Manager</button>
+                <button type="button" class="ki-iv-persona" data-iv-persona="vp">Dian &middot; User Lead</button>
+              </div>
+
+              <p class="ki-iv-persona-desc" id="ivPersonaDesc">Fokus pada pengenalan diri, budaya kerja, dan alur cerita metode STAR.</p>
+            </div>
+
+            <div class="ki-iv-join-cta">
+              <button type="button" class="ki-iv-start-btn" id="ivStartCallBtn">
+                <span>Masuk Ruang Wawancara (-100 Poin)</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <span class="ki-iv-join-cta__note">5 pertanyaan terstruktur &middot; 100 Poin per sesi (kembali otomatis jika error)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dynamic Question Topic Preview (Reduces Anxiety Before Entering) -->
+        <article class="ki-iv-teaser" aria-label="Pratinjau topik pertanyaan sesi">
+          <div class="ki-iv-teaser__head">
+            <div>
+              <span class="ki-board-eyebrow">PRATINJAU TOPIK SESI</span>
+              <h2 id="ivTeaserTitle">Contoh Pertanyaan untuk UI/UX Designer (Rina &middot; AI HRD)</h2>
+            </div>
+            <span class="ki-adm-delta is-neutral">Diperbarui otomatis sesuai pilihanmu</span>
+          </div>
+          <div class="ki-iv-teaser__grid" id="ivTeaserGrid"></div>
+        </article>
+
+        <!-- 3-Pillar Psychological Safety & Value Strip -->
+        <div class="ki-iv-benefits" aria-label="Keunggulan latihan wawancara AI">
+          <article class="ki-iv-benefit">
+            <span class="ki-iv-benefit__icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <h3>Percakapan 2 Arah Natural</h3>
+            <p>AI menyimak jawaban suara maupun ketikan dengan ritme seperti wawancara HRD atau User sungguhan.</p>
+          </article>
+
+          <article class="ki-iv-benefit">
+            <span class="ki-iv-benefit__icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
+                <path d="M9.5 9.5a2.5 2.5 0 0 1 4.8.9c0 1.6-2.3 2.1-2.3 3.6M12 17.5h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <h3>Bantuan STAR Saat Blank</h3>
+            <p>Jika bingung di tengah panggilan, buka tab Panduan STAR untuk melihat kerangka poin tanpa panik.</p>
+          </article>
+
+          <article class="ki-iv-benefit">
+            <span class="ki-iv-benefit__icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <path d="M22 12h-4l-3 9L9 3l-3 9H2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <h3>Rapor &amp; Contoh Penguat</h3>
+            <p>Selesai sesi, langsung lihat skor kesiapan, sinyal angka atau dampak, dan contoh kalimat yang lebih tajam.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- STAGE 2: LIVE AI VIDEO INTERVIEW ROOM -->
+      <section class="ki-iv-room" id="ivRoom" hidden aria-label="Ruang Wawancara Video Live">
+        <div class="ki-iv-room-bar">
+          <div class="ki-iv-room-bar__left">
+            <span class="ki-iv-live-badge">
+              <span class="ki-iv-live-badge__dot" aria-hidden="true"></span>
+              <span>LIVE</span>
+            </span>
+            <strong class="ki-iv-room-meta" id="ivRoomMeta">UI/UX Designer &middot; Rina (AI HRD)</strong>
+            <div class="ki-iv-step-dots" id="ivStepDots" aria-label="Progres pertanyaan"></div>
+          </div>
+
+          <div class="ki-iv-room-bar__right">
+            <span class="ki-iv-state-pill" id="ivAiStatePill">AI Sedang Bertanya</span>
+            <span class="ki-iv-timer tnum" id="ivCallTimer">00:00</span>
+            <button type="button" class="ki-iv-end-btn" id="ivEndCallBtn">Akhiri &amp; Nilai</button>
+          </div>
+        </div>
+
+        <div class="ki-iv-stage">
+          <!-- Left Main Video Cinema -->
+          <div class="ki-iv-cinema">
+            <div class="ki-iv-ai-stage">
+              <img src="assets/advisor-portrait.jpg" alt="Pewawancara AI Latih Karir" class="ki-iv-ai-video" />
+              <div class="ki-iv-ai-scrim" aria-hidden="true"></div>
+
+              <!-- AI Speaker Nameplate & Equalizer -->
+              <div class="ki-iv-ai-plate">
+                <div class="ki-iv-ai-wave is-speaking" id="ivAiWave" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <div>
+                  <strong id="ivInterviewerName">Rina &middot; AI HRD Recruiter</strong>
+                  <span id="ivInterviewerRole">Pewawancara Aktif</span>
+                </div>
+              </div>
+
+              <!-- Candidate Self-View PiP -->
+              <div class="ki-iv-pip" id="ivCandidatePip">
+                <img src="assets/genz-interview.jpg" alt="Kamera kamu" class="ki-iv-pip__img" id="ivPipImg" />
+                <div class="ki-iv-pip__off" id="ivPipCamOff" hidden>
+                  <span id="ivPipInitials">KM</span>
+                </div>
+                <div class="ki-iv-pip__label">
+                  <span class="ki-iv-pip__mic-dot" id="ivPipMicDot" aria-hidden="true"></span>
+                  <span>Kamu</span>
+                </div>
+              </div>
+
+              <!-- Live Subtitle Glass Card -->
+              <div class="ki-iv-subtitle">
+                <div class="ki-iv-subtitle__head">
+                  <span class="ki-iv-subtitle__tag tnum" id="ivQuestionTag">PERTANYAAN 1 / 5</span>
+                  <span class="ki-iv-subtitle__lang" id="ivSubtitleLang">ID</span>
+                </div>
+                <p id="ivLiveQuestion">Memuat pertanyaan wawancara...</p>
+              </div>
+            </div>
+
+            <!-- Floating Studio Control Dock -->
+            <div class="ki-iv-dock" role="toolbar" aria-label="Kontrol panggilan video">
+              <button type="button" class="ki-iv-dock-btn is-on" id="ivMicBtn" title="Matikan atau nyalakan mikrofon" aria-pressed="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="9" y="2" width="6" height="12" rx="3" stroke="currentColor" stroke-width="2"/>
+                  <path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <span class="ki-iv-dock-btn__txt" id="ivMicTxt">Mikrofon</span>
+              </button>
+
+              <button type="button" class="ki-iv-dock-btn is-on" id="ivCamBtn" title="Matikan atau nyalakan kamera" aria-pressed="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="2" y="6" width="14" height="12" rx="2.5" stroke="currentColor" stroke-width="2"/>
+                  <path d="M16 10l6-3.5v11L16 14" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                </svg>
+                <span class="ki-iv-dock-btn__txt" id="ivCamTxt">Kamera</span>
+              </button>
+
+              <button type="button" class="ki-iv-dock-speak" id="ivSpeakBtn">
+                <span class="ki-iv-dock-speak__pulse" aria-hidden="true"></span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 1a4 4 0 0 1 4 4v6a4 4 0 0 1-8 0V5a4 4 0 0 1 4-4z" stroke="currentColor" stroke-width="2"/>
+                  <path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <span id="ivSpeakTxt">Jawab via Suara</span>
+              </button>
+
+              <button type="button" class="ki-iv-dock-btn" id="ivReplayBtn" title="Putar ulang pertanyaan AI">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="ki-iv-dock-btn__txt">Ulangi AI</span>
+              </button>
+
+              <button type="button" class="ki-iv-dock-hangup" id="ivHangupBtn" title="Akhiri sesi wawancara" aria-label="Akhiri panggilan wawancara">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Live Copilot Rail -->
+          <aside class="ki-iv-rail" aria-label="Transkrip dan Panduan STAR">
+            <div class="ki-iv-rail-tabs" role="tablist">
+              <button type="button" class="ki-iv-rail-tab is-active" data-iv-rail-tab="chat" role="tab" aria-selected="true">Percakapan</button>
+              <button type="button" class="ki-iv-rail-tab" data-iv-rail-tab="coach" role="tab" aria-selected="false">Panduan STAR</button>
+            </div>
+
+            <!-- Rail Tab 1: Transcript & Answer Composer -->
+            <div class="ki-iv-rail-panel" data-iv-rail-panel="chat">
+              <div class="ki-iv-transcript" id="ivTranscriptList" aria-live="polite"></div>
+
+              <div class="ki-iv-composer">
+                <textarea id="ivAnswerInput" rows="3" placeholder="Ketik jawabanmu di sini atau klik 'Jawab via Suara' di bawah layar video..." aria-label="Jawaban wawancara kamu"></textarea>
+                <div class="ki-iv-composer__foot">
+                  <button type="button" class="ki-iv-star-fill" id="ivFillStarBtn">Isi Contoh STAR</button>
+                  <button type="button" class="ki-iv-send-btn" id="ivSendAnswerBtn">Kirim Jawaban &rarr;</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Rail Tab 2: Live STAR Coach -->
+            <div class="ki-iv-rail-panel ki-iv-rail-panel--coach" data-iv-rail-panel="coach" hidden>
+              <div class="ki-iv-readiness">
+                <div class="ki-iv-readiness__head">
+                  <span>Kesiapan Jawaban Sesi</span>
+                  <strong class="tnum" id="ivLiveScoreVal">82%</strong>
+                </div>
+                <div class="ki-match-bar"><span id="ivLiveScoreBar" style="width: 82%;"></span></div>
+                <small>Skor naik saat jawaban memuat Situasi, Aksi nyata, dan Hasil terukur.</small>
+              </div>
+
+              <div class="ki-iv-star-box">
+                <span class="ki-board-eyebrow">CEKLIS STAR UNTUK PERTANYAAN INI</span>
+                <div class="ki-iv-star-list" id="ivCoachTips"></div>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Live Session Cues Strip -->
+        <div class="ki-iv-room-cues" aria-label="Tips cepat selama simulasi">
+          <div class="ki-iv-cue">
+            <div class="ki-iv-cue__top">
+              <span class="ki-iv-cue__icon ki-iv-cue__icon--crimson" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                  <path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                  <circle cx="12" cy="12" r="2.8" stroke="currentColor" stroke-width="2"/>
+                </svg>
+              </span>
+              <span class="ki-iv-cue__pill tnum">60&ndash;90 dtk</span>
+            </div>
+            <div>
+              <strong>Kontak Mata &amp; Tempo</strong>
+              <span>Tatap arah lensa kamera dan jaga jawaban tetap ringkas serta terarah.</span>
+            </div>
+          </div>
+
+          <div class="ki-iv-cue">
+            <div class="ki-iv-cue__top">
+              <span class="ki-iv-cue__icon ki-iv-cue__icon--dark" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                  <rect x="2" y="5" width="20" height="14" rx="2.5" stroke="currentColor" stroke-width="2"/>
+                  <path d="M6 10h2M11 10h2M16 10h2M8 14h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <span class="ki-iv-kbd-group"><kbd>Ctrl</kbd><span>+</span><kbd>Enter</kbd></span>
+            </div>
+            <div>
+              <strong>Kirim Jawaban Instan</strong>
+              <span>Gunakan pintasan papan ketik di kolom percakapan agar ritme obrolan tetap lancar.</span>
+            </div>
+          </div>
+
+          <div class="ki-iv-cue">
+            <div class="ki-iv-cue__top">
+              <span class="ki-iv-cue__icon ki-iv-cue__icon--emerald" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                  <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5v-12z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                  <path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20M9 7.5h6M9 11h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <button type="button" class="ki-iv-cue__action" id="ivCueOpenStarBtn">Buka STAR &rarr;</button>
+            </div>
+            <div>
+              <strong>Bantuan Saat Blank</strong>
+              <span>Buka tab Panduan STAR di panel kanan kapan saja untuk melihat kerangka poin jawaban.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STAGE 3: POST-INTERVIEW EDITORIAL DEBRIEF -->
+      <section class="ki-iv-summary" id="ivSummary" hidden aria-label="Hasil Evaluasi Wawancara">
+        <div class="ki-iv-debrief">
+          <!-- Left: Obsidian Score Gauge & Verdict -->
+          <div class="ki-iv-verdict">
+            <span class="ki-board-eyebrow" style="color:#FCA5A5;">EVALUASI SELESAI &middot; AI INTERVIEW COACH</span>
+
+            <div class="ki-iv-verdict__gauge-row">
+              <div class="ki-iv-gauge" aria-label="Skor kesiapan wawancara">
+                <svg viewBox="0 0 120 120" width="120" height="120" aria-hidden="true">
+                  <circle class="ki-iv-gauge__track" cx="60" cy="60" r="50" fill="none" stroke-width="10" />
+                  <circle class="ki-iv-gauge__arc" id="ivScoreArc" cx="60" cy="60" r="50" fill="none" stroke-width="10" stroke-dasharray="314" stroke-dashoffset="38" stroke-linecap="round" />
+                </svg>
+                <div class="ki-iv-gauge__center">
+                  <strong class="tnum" id="ivFinalScore">88</strong>
+                  <span>/ 100</span>
+                </div>
+              </div>
+
+              <div class="ki-iv-verdict__copy">
+                <span class="ki-iv-verdict__badge" id="ivVerdictBadge">Siap Hadapi HRD</span>
+                <h1 id="ivSummaryTitle">Evaluasi Sesi: UI/UX Designer</h1>
+                <p id="ivVerdictSummary">Alur ceritamu terstruktur baik dan relevan dengan posisi target.</p>
+              </div>
+            </div>
+
+            <div class="ki-iv-sum-chips">
+              <span class="ki-iv-sum-chip tnum">Durasi: <strong id="ivFinalDuration">00:00</strong></span>
+              <span class="ki-iv-sum-chip tnum">Dijawab: <strong id="ivFinalAnswered">5 / 5</strong></span>
+              <span class="ki-iv-sum-chip">Persona: <strong id="ivFinalPersona">Rina (HRD)</strong></span>
+            </div>
+          </div>
+
+          <!-- Right: Actionable Insights & Pillars -->
+          <div class="ki-iv-takeaways">
+            <div class="ki-iv-takeaways__head">
+              <h2>Ringkasan Kekuatan &amp; Fokus Perbaikan</h2>
+              <span class="ki-adm-delta is-neutral">Analisis STAR</span>
+            </div>
+
+            <div class="ki-iv-pillars-compact">
+              <div class="ki-iv-pillar-row">
+                <div class="ki-iv-pillar-row__top">
+                  <span>Struktur STAR (Situasi, Aksi, Hasil)</span>
+                  <strong class="tnum" id="ivMetricStar">89%</strong>
+                </div>
+                <div class="ki-match-bar"><span id="ivMetricStarBar" style="width: 89%;"></span></div>
+              </div>
+
+              <div class="ki-iv-pillar-row">
+                <div class="ki-iv-pillar-row__top">
+                  <span>Kejelasan Komunikasi</span>
+                  <strong class="tnum" id="ivMetricClarity">87%</strong>
+                </div>
+                <div class="ki-match-bar"><span id="ivMetricClarityBar" style="width: 87%;"></span></div>
+              </div>
+
+              <div class="ki-iv-pillar-row">
+                <div class="ki-iv-pillar-row__top">
+                  <span>Relevansi terhadap Posisi Target</span>
+                  <strong class="tnum" id="ivMetricRel">90%</strong>
+                </div>
+                <div class="ki-match-bar"><span id="ivMetricRelBar" style="width: 90%;"></span></div>
+              </div>
+            </div>
+
+            <div class="ki-iv-split-notes">
+              <article class="ki-iv-note-tile ki-iv-note-tile--good">
+                <div class="ki-iv-note-tile__head">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
+                    <path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <span>Sudah Bagus</span>
+                </div>
+                <p id="ivStrengthText">Jawaban tersusun rapi dan fokus pada peran pribadimu dalam tim.</p>
+              </article>
+
+              <article class="ki-iv-note-tile ki-iv-note-tile--fix">
+                <div class="ki-iv-note-tile__head">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
+                    <path d="M12 8v4l2.5 2.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                  </svg>
+                  <span>Fokus Tingkatkan</span>
+                </div>
+                <p id="ivImproveText">Tambahkan metrik angka hasil akhir agar HRD cepat melihat dampak kerjamu.</p>
+              </article>
+            </div>
+
+            <div class="ki-iv-sum-actions">
+              <button type="button" class="ki-cv-err__btn-primary" id="ivRestartBtn">Latihan Ulang</button>
+              <a href="tracker.html" class="ki-cv-err__btn-outline">Buka Pelacak Lamaran</a>
+              <a href="cv.html" class="ki-cv-err__btn-outline">Cek CV AI &rarr;</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Question Review Deck -->
+        <article class="ki-iv-deck">
+          <div class="ki-iv-deck__head">
+            <div>
+              <h2>Bedah Jawaban per Pertanyaan</h2>
+              <p>Pilih nomor pertanyaan untuk membandingkan jawabanmu dengan saran penguat dari AI Coach.</p>
+            </div>
+            <div class="ki-iv-deck__nav">
+              <button type="button" class="ki-adm-qbtn" id="ivRevPrev">&larr; Sebelumnya</button>
+              <button type="button" class="ki-adm-qbtn" id="ivRevNext">Berikutnya &rarr;</button>
+            </div>
+          </div>
+
+          <div class="ki-iv-rev-tabs" id="ivReviewTabs" role="tablist" aria-label="Pilih pertanyaan untuk ditinjau"></div>
+          <div class="ki-iv-rev-stage" id="ivReviewStage"></div>
+        </article>
+
+        <!-- Post-Simulation Career Action Plan -->
+        <section class="ki-iv-next-plan" aria-label="Rekomendasi langkah selanjutnya">
+          <div class="ki-iv-next-plan__head">
+            <div>
+              <span class="ki-board-eyebrow">LANJUTKAN PROGRES KARIERMU</span>
+              <h2>Langkah Selanjutnya Biar Makin Siap</h2>
+            </div>
+            <span class="ki-adm-delta is-neutral">Terhubung ke seluruh fitur Latih Karir</span>
+          </div>
+
+          <div class="ki-iv-plan-grid">
+            <article class="ki-iv-plan-card">
+              <span class="ki-iv-teaser__num tnum">01</span>
+              <h3>Rapikan Poin Pencapaian di CV</h3>
+              <p>Pastikan angka dampak yang baru kamu latih juga tertulis jelas dan terukur di dokumen CV-mu.</p>
+              <a href="cv.html" class="ki-iv-plan-link">Buka AI CV Review &rarr;</a>
+            </article>
+
+            <article class="ki-iv-plan-card">
+              <span class="ki-iv-teaser__num tnum">02</span>
+              <h3>Catat Jadwal di Pelacak Lamaran</h3>
+              <p>Pindahkan lamaranmu ke tahap Wawancara dan simpan catatan pertanyaan penting untuk hari-H.</p>
+              <a href="tracker.html" class="ki-iv-plan-link">Buka Pelacak Lamaran &rarr;</a>
+            </article>
+
+            <article class="ki-iv-plan-card">
+              <span class="ki-iv-teaser__num tnum">03</span>
+              <h3>Pelajari Pola Jawaban HRD</h3>
+              <p>Cek strategi negosiasi gaji dan teknik menjawab pertanyaan menjebak sebelum panggilan asli.</p>
+              <a href="panduan.html#simulasi-wawancara" class="ki-iv-plan-link">Lihat Panduan HRD &rarr;</a>
+            </article>
+          </div>
+        </section>
+      </section>
+
+    </div>
+  </main>
+
+  <div class="ki-toast" id="ivToast" role="status" aria-live="polite" hidden></div>
+
+  <!-- ARCHITECTURAL CRIMSON BOOKEND FOOTER -->
+  <footer class="ki-footer ki-footer--crimson">
+    <div class="ki-footer__wrap">
+      <div class="ki-footer__surface">
+        <div class="ki-footer__notch">
+          <svg class="ki-footer__notch-svg" viewBox="0 0 236 44" fill="none" aria-hidden="true">
+            <path d="M0 0H236C206 0 198 44 168 44H68C38 44 30 0 0 0Z" fill="#F3F4F6"/>
+          </svg>
+          <button type="button" class="ki-footer__top-btn" id="dlFooterTopBtn" aria-label="Kembali ke atas">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 19V5M6 11l6-6 6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Ke Atas</span>
+          </button>
+        </div>
+
+        <svg class="ki-footer__backdrop" viewBox="0 0 1440 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g stroke="rgba(255, 255, 255, 0.09)" stroke-width="1" fill="none">
+            <line x1="-80" y1="460" x2="380" y2="0" />
+            <line x1="200" y1="460" x2="660" y2="0" />
+            <line x1="480" y1="460" x2="940" y2="0" />
+            <line x1="760" y1="460" x2="1220" y2="0" />
+            <line x1="1040" y1="460" x2="1500" y2="0" />
+            <circle cx="140" cy="350" r="120" />
+            <circle cx="140" cy="350" r="200" />
+            <circle cx="140" cy="350" r="290" />
+            <circle cx="1290" cy="120" r="130" />
+            <circle cx="1290" cy="120" r="210" />
+            <circle cx="1290" cy="120" r="300" />
+          </g>
+          <path d="M0 0L420 0L240 240L0 330Z" fill="rgba(255, 255, 255, 0.045)" />
+          <path d="M920 0L1440 0L1440 310L1140 460L760 460Z" fill="rgba(255, 255, 255, 0.05)" />
+          <path d="M0 300C260 250 520 360 820 460L0 460Z" fill="rgba(20, 20, 20, 0.14)" />
+        </svg>
+
+        <div class="container ki-footer__inner">
+          <div class="ki-footer__top">
+            <div class="ki-footer__brand-wrap">
+              <a href="index.html" class="ki-footer__brand-link">
+                <span class="ki-footer__mark" aria-hidden="true">
+                  <img src="assets/svg/lk-icon-borderless.svg" alt="" width="20" height="20" class="lk-brand-icon" />
+                </span>
+                <span>Latih Karir</span>
+              </a>
+              <p class="ki-footer__tagline">Portal agregator lowongan kerja resmi dari 9 sumber terverifikasi di Indonesia.</p>
+            </div>
+
+            <div class="ki-footer__social">
+              <a href="index.html#loker-terbaru" aria-label="Instagram Latih Karir">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/></svg>
+              </a>
+              <a href="index.html#loker-terbaru" aria-label="LinkedIn Latih Karir">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" stroke="currentColor" stroke-width="2"/><rect x="2" y="9" width="4" height="12" stroke="currentColor" stroke-width="2"/><circle cx="4" cy="4" r="2" stroke="currentColor" stroke-width="2"/></svg>
+              </a>
+              <a href="mailto:halo@latihkarir.id" aria-label="Email Latih Karir">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="2"/><path d="M3 7l9 6 9-6" stroke="currentColor" stroke-width="2"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="ki-footer__grid">
+            <div class="ki-footer__col">
+              <h5>Loker</h5>
+              <a href="index.html#loker-terbaru">Semua Pekerjaan</a>
+              <a href="index.html#loker-terbaru">Semua Kategori Loker</a>
+              <a href="index.html#loker-terbaru">Loker Fresh Graduate</a>
+              <a href="index.html#loker-terbaru">Program Magang</a>
+              <a href="index.html#loker-terbaru">Cari Bahasa Sendiri</a>
+            </div>
+
+            <div class="ki-footer__col">
+              <h5>Fitur Karier</h5>
+              <a href="cv.html#cek-cv">Cek Kesiapan CV AI</a>
+              <a href="wawancara.html">Latihan Wawancara Video AI</a>
+              <a href="tracker.html">Pelacak Lamaran (Tracker)</a>
+              <a href="panduan.html">Panduan Wawancara HRD</a>
+              <a href="harga.html">Harga &amp; Poin</a>
+            </div>
+
+            <div class="ki-footer__col">
+              <h5>Bantuan &amp; Layanan</h5>
+              <a href="status.html">Status 9 Portal</a>
+              <a href="masukan.html">Beri Masukan</a>
+              <a href="harga.html#faq">Tanya Jawab (FAQ)</a>
+              <a href="login.html">Masuk dengan Google</a>
+              <a href="mailto:halo@latihkarir.id">halo@latihkarir.id</a>
+            </div>
+
+            <div class="ki-footer__panel">
+              <span class="ki-footer__status">
+                <span class="ki-live-dot" aria-hidden="true"></span>
+                <span>AI Interview Coach Siap</span>
+              </span>
+              <p>Latih cara menjawab HRD secara langsung sebelum wawancara asli bersama perusahaan impianmu.</p>
+              <a href="tracker.html" class="ki-footer__cta">
+                <span>Buka Pelacak Lamaran</span>
+                <span class="ki-footer__cta-arrow" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
+                    <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </a>
+            </div>
+          </div>
+
+          <div class="ki-footer__watermark" aria-hidden="true">LATIH KARIR</div>
+
+          <div class="ki-footer__bottom">
+            <span>&copy; 2026 Latih Karir. Seluruh hak cipta dilindungi.</span>
+            <div class="ki-footer__legal">
+              <a href="harga.html#faq">Syarat &amp; Ketentuan</a>
+              <a href="harga.html#faq">Kebijakan Privasi</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="nav.js"></script>
+  <script src="mobile-app.js?v=20261219-5"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var PERSONA_INFO = {
+        hrd: {
+          name: 'Rina',
+          title: 'AI HRD Recruiter',
+          label: 'Rina (AI HRD)',
+          desc: 'Fokus pada pengenalan diri, budaya kerja, dan alur cerita metode STAR.'
+        },
+        manager: {
+          name: 'Bima',
+          title: 'AI Hiring Manager',
+          label: 'Bima (Hiring Manager)',
+          desc: 'Fokus pada studi kasus proyek, pemecahan masalah, dan dampak metrik.'
+        },
+        vp: {
+          name: 'Dian',
+          title: 'AI VP / User Lead',
+          label: 'Dian (User Lead)',
+          desc: 'Fokus pada pemikiran strategis, kolaborasi lintas tim, dan negosiasi gaji.'
+        }
+      };
+
+      var QUESTIONS_BY_PERSONA = {
+        hrd: [
+          {
+            id: 'Halo, terima kasih sudah meluangkan waktu! Bisa ceritakan singkat latar belakangmu dan mengapa posisi {role} di perusahaan kami menarik perhatianmu?',
+            en: 'Hi, thanks for joining today! Could you briefly walk me through your background and what excites you about this {role} opportunity?',
+            tips: [
+              'S: Sebutkan fokus keahlian terkuatmu saat ini secara ringkas.',
+              'T: Hubungkan pengalaman sebelumnya dengan kebutuhan tim {role}.',
+              'A: Jelaskan 1 pencapaian kunci dalam 60 detik.',
+              'R: Tutup dengan motivasi kontribusi yang ingin kamu bawa.'
+            ],
+            sampleId: 'Saya memiliki pengalaman 2 tahun di bidang {role}, dengan fokus menyelesaikan masalah pengguna melalui riset terstruktur dan eksekusi cepat. Pada proyek terakhir, saya merapikan alur onboarding sehingga waktu penyelesaian tugas turun 32%. Saya tertarik melamar karena produk perusahaan ini menjangkau pengguna muda secara luas.',
+            sampleEn: 'I have over 2 years of hands-on experience as a {role}, focusing on measurable user outcomes. In my recent project, I streamlined our core onboarding workflow and cut drop-off rates by 28%. I am excited to bring that same execution discipline to your team.'
+          },
+          {
+            id: 'Ceritakan satu tantangan tersulit di proyek atau pekerjaan terakhirmu saat bekerja dalam tim. Bagaimana kamu menyelesaikannya?',
+            en: 'Tell me about a challenging team situation or tight deadline you faced recently, and how you resolved it.',
+            tips: [
+              'S: Jelaskan konteks konflik atau tenggat ketat secara netral.',
+              'T: Tegaskan peran dan tanggung jawab spesifik kamu.',
+              'A: Ceritakan langkah komunikasi dan solusi konkret yang kamu ambil.',
+              'R: Sertakan hasil akhirnya agar HRD melihat kedewasaan kerja.'
+            ],
+            sampleId: 'Saat fitur utama kami harus rilis dalam 5 hari dengan revisi mendadak, saya memfasilitasi sinkronisasi cepat antara tim produk dan engineer untuk memilah prioritas wajib rilis. Hasilnya seluruh fitur inti meluncur tepat waktu dengan tingkat kepuasan pengguna 4,7 dari 5.',
+            sampleEn: 'When our flagship release faced a sudden scope shift 5 days before launch, I coordinated a rapid triage session between product and engineering to lock core deliverables. We shipped on schedule with zero critical bugs.'
+          },
+          {
+            id: 'Apa kelemahan terbesar yang sedang kamu perbaiki dalam setahun terakhir, dan langkah nyata apa yang sudah kamu lakukan?',
+            en: 'What is one area of growth you have been actively working on this past year, and what steps have you taken?',
+            tips: [
+              'S: Pilih area pengembangan yang jujur namun tidak fatal bagi posisi {role}.',
+              'T: Tunjukkan kesadaran diri atas dampaknya pada ritme kerja.',
+              'A: Ceritakan sistem atau kebiasaan perbaikan yang sudah kamu jalankan.',
+              'R: Tunjukkan bukti peningkatan kinerja dari kebiasaan baru tersebut.'
+            ],
+            sampleId: 'Sebelumnya saya cenderung terlalu lama menyempurnakan detail kecil sebelum meminta masukan. Sekarang saya membiasakan membuat draf awal cepat dalam 24 jam lalu menguji asumsi ke rekan tim lebih awal, sehingga siklus revisi saya menjadi 40% lebih cepat.',
+            sampleEn: 'I used to spend too much time polishing details before sharing early drafts. Now I run quick 24-hour feedback checkpoints with peers, which has cut my revision cycle by nearly 40%.'
+          },
+          {
+            id: 'Jika bergabung sebagai {role}, hasil apa yang ingin kamu capai dalam 90 hari pertama?',
+            en: 'If selected for this {role} role, what would you prioritize achieving in your first 90 days?',
+            tips: [
+              'S: Bagi rencana menjadi fase belajar (hari 1–30) & kontribusi (hari 31–90).',
+              'T: Tunjukkan kesiapan beradaptasi cepat dengan ritme kerja tim.',
+              'A: Sebutkan 1 inisiatif kecil yang langsung memberi dampak nyata.',
+              'R: Pastikan target realistis dan terukur.'
+            ],
+            sampleId: 'Di 30 hari pertama saya akan mempelajari metrik produk dan alur tim yang sudah berjalan. Pada bulan kedua dan ketiga, saya menargetkan menyelesaikan minimal satu perbaikan alur prioritas berbasis data pengguna agar berdampak langsung pada retensi.',
+            sampleEn: 'In my first 30 days I will shadow stakeholders and audit current metrics. By day 90, I aim to deliver at least one high-impact workflow improvement backed by clear user data.'
+          },
+          {
+            id: 'Terakhir, apakah ada pertanyaan darimu mengenai budaya tim atau ekspektasi untuk posisi {role} ini?',
+            en: 'Finally, what questions do you have for us about the team culture or expectations for this {role} position?',
+            tips: [
+              'S: Jangan pernah menjawab "tidak ada pertanyaan".',
+              'T: Tanyakan definisi sukses di kuartal pertama atau tantangan terbesar tim.',
+              'A: Tunjukkan antusiasme dan pola pikir kolaboratif.',
+              'R: Tinggalkan kesan kandidat yang siap bertumbuh jangka panjang.'
+            ],
+            sampleId: 'Terima kasih atas kesempatannya. Boleh saya tahu seperti apa tolok ukur keberhasilan untuk {role} dalam 3 bulan pertama, serta tantangan terbesar yang sedang tim hadapi saat ini?',
+            sampleEn: 'Thank you! I would love to know what success looks like for this {role} in the first quarter and what key challenge the team is currently tackling.'
+          }
+        ],
+        manager: [
+          {
+            id: 'Sebagai {role}, ceritakan satu karya atau proyek terbaikmu dari awal masalah hingga dampak metriknya setelah dirilis.',
+            en: 'As a {role}, walk me through your strongest project from initial problem framing to measurable post-launch impact.',
+            tips: [
+              'S: Paparkan masalah bisnis atau pengguna yang ingin diselesaikan.',
+              'T: Jelaskan kendala teknis, batasan waktu, atau sumber daya.',
+              'A: Uraikan keputusan teknis/desain spesifik yang kamu buat.',
+              'R: Akhiri dengan angka peningkatan (konversi, kecepatan, atau efisiensi).'
+            ],
+            sampleId: 'Di proyek checkout sebelumnya, tingkat batal transaksi mencapai 42%. Saya memetakan bottleneck langkah pengisian formulir, menyederhanakannya dari 4 layar menjadi 2 langkah terpandu, dan berhasil menurunkan angka batal transaksi sebesar 19%.',
+            sampleEn: 'In my previous checkout revamp, abandonment hit 42%. I audited the funnel drop-off, reduced form friction from four steps to two guided screens, and cut abandonment by 19%.'
+          },
+          {
+            id: 'Bagaimana caramu memvalidasi keputusan kerja saat pendapat pemangku kepentingan berbeda dengan data lapangan?',
+            en: 'How do you handle situations where stakeholder opinions conflict with user or operational data?',
+            tips: [
+              'S: Ceritakan situasi perbedaan pendapat secara objektif.',
+              'T: Fokus pada tujuan bersama: pertumbuhan produk.',
+              'A: Jelaskan bagaimana kamu menyajikan bukti atau uji A/B berskala kecil.',
+              'R: Tunjukkan kesepakatan tim yang tercapai berbasis fakta.'
+            ],
+            sampleId: 'Saya mengajak pemangku kepentingan melihat rekaman perilaku pengguna dan mengusulkan eksperimen kecil selama 1 minggu agar keputusan berbasis bukti nyata, bukan asumsi semata.',
+            sampleEn: 'I bring stakeholders back to shared product metrics and propose a lightweight 1-week experiment so we let real evidence guide the decision.'
+          },
+          {
+            id: 'Alat atau alur kerja apa yang paling menentukan kualitas eksekusimu sebagai {role}?',
+            en: 'Which tools, frameworks, or workflows are most critical to your daily execution as a {role}?',
+            tips: [
+              'S: Sebutkan stack kerja nyata sesuai peran {role}.',
+              'T: Jelaskan mengapa alur tersebut menjaga konsistensi tim.',
+              'A: Berikan contoh pemakaian di kolaborasi lintas divisi.',
+              'R: Hubungkan ke kecepatan serah-terima dan minimnya revisi.'
+            ],
+            sampleId: 'Saya mengandalkan dokumentasi spesifikasi terstruktur, check-in singkat dua kali seminggu, dan checklist QA sebelum rilis agar seluruh tim bergerak selaras tanpa miskomunikasi.',
+            sampleEn: 'I rely on structured spec docs, rapid bi-weekly check-ins, and pre-release QA checklists to keep engineering, product, and design fully aligned.'
+          },
+          {
+            id: 'Pernahkah proyek yang kamu kerjakan gagal mencapai target? Apa evaluasi dan perbaikannya?',
+            en: 'Tell me about a time a project missed its target metric. What did you learn and change afterward?',
+            tips: [
+              'S: Akui proyek yang meleset secara jujur tanpa menyalahkan tim.',
+              'T: Analisis akar penyebab secara sistematis.',
+              'A: Tunjukkan iterasi perbaikan yang langsung kamu lakukan.',
+              'R: Jelaskan hasil iterasi kedua atau standar baru yang tercipta.'
+            ],
+            sampleId: 'Peluncuran kampanye fitur pertama kami hanya mencapai 60% target klik karena pesan utama kurang jelas. Saya meninjau ulang hasil heat-map, mengubah copy CTA agar lebih konkret, dan pada iterasi minggu berikutnya performa naik menembus 112% target.',
+            sampleEn: 'Our first launch missed click targets at 60% due to unclear messaging. After reviewing behavior heatmaps and tightening the CTA copy, our second iteration hit 112% of goal.'
+          },
+          {
+            id: 'Jika kamu memiliki sumber daya terbatas minggu depan untuk satu peningkatan cepat di peran {role}, apa yang akan kamu kerjakan?',
+            en: 'With limited resources next week, what is the first quick win you would pursue as our {role}?',
+            tips: [
+              'S: Tunjukkan kemampuan memilah prioritas (impact vs effort).',
+              'T: Pilih perbaikan dengan dampak tinggi dan biaya rendah.',
+              'A: Jelaskan langkah eksekusi dalam 5 hari kerja.',
+              'R: Sebutkan metrik keberhasilan yang akan dipantau.'
+            ],
+            sampleId: 'Saya akan mengaudit 3 alur dengan drop-off terbesar pengguna baru dan membereskan titik hambatan tercepat terlebih dahulu supaya pertumbuhan aktivasi langsung terasa dalam minggu pertama.',
+            sampleEn: 'I would audit the top 3 drop-off points in new-user activation and resolve the highest-leverage friction first for immediate measurable lift.'
+          }
+        ],
+        vp: [
+          {
+            id: 'Dalam konteks bisnis saat ini, bagaimana peran seorang {role} dapat mendorong pertumbuhan atau efisiensi perusahaan secara langsung?',
+            en: 'From a strategic standpoint, how can a {role} directly drive revenue growth or operational efficiency?',
+            tips: [
+              'S: Posisikan peran {role} sebagai penggerak nilai bisnis, bukan sekadar pelaksana tugas.',
+              'T: Hubungkan ke retensi, biaya akuisisi, atau produktivitas tim.',
+              'A: Berikan 1 kerangka kerja prioritas yang pernah kamu pakai.',
+              'R: Kuatkan dengan contoh dampak finansial atau efisiensi waktu.'
+            ],
+            sampleId: 'Sebagai {role}, kunci utamanya adalah menghubungkan setiap output harian dengan metrik bisnis seperti retensi pelanggan dan efisiensi waktu tim. Saat proses inti dipercepat 25%, kapasitas tim terbuka untuk inisiatif pertumbuhan baru.',
+            sampleEn: 'A strong {role} connects daily execution to core business metrics like retention and team velocity. Cutting repetitive cycle time by 25% frees capacity for high-margin growth initiatives.'
+          },
+          {
+            id: 'Ceritakan pengalamanmu memengaruhi keputusan manajemen senior atau lintas divisi tanpa otoritas langsung.',
+            en: 'Share an example of how you influenced senior stakeholders or cross-functional teams without direct authority.',
+            tips: [
+              'S: Jelaskan perbedaan prioritas antar divisi.',
+              'T: Tunjukkan empati terhadap target masing-masing pihak.',
+              'A: Gunakan simulasi dampak & ringkasan eksekutif 1 halaman.',
+              'R: Soroti persetujuan yang didapat dan hasil kolaborasinya.'
+            ],
+            sampleId: 'Saya menyusun ringkasan 1 halaman berisi skenario biaya, risiko, dan potensi ROI sehingga tim operasional dan komersial menyepakati jadwal peluncuran bersama.',
+            sampleEn: 'I prepared a crisp one-page trade-off brief covering cost, risk, and projected ROI, helping commercial and ops leads align on a single rollout plan.'
+          },
+          {
+            id: 'Bagaimana kamu tetap menjaga performa dan fokus ketika terjadi perubahan arah strategi perusahaan secara cepat?',
+            en: 'How do you keep your work focused and high-impact when company priorities pivot rapidly?',
+            tips: [
+              'S: Tunjukkan ketenangan dan adaptabilitas tinggi.',
+              'T: Jelaskan cara memisahkan proyek yang harus dihentikan vs dilanjutkan.',
+              'A: Terapkan komunikasi transparan ke tim terkait.',
+              'R: Pastikan transisi berjalan mulus tanpa menurunkan kualitas.'
+            ],
+            sampleId: 'Saya segera mengklarifikasi ulang tujuan utama dengan pimpinan, mendokumentasikan poin yang harus diparkir sementara, lalu menyelaraskan ulang jadwal tim agar energi langsung fokus ke prioritas baru.',
+            sampleEn: 'I align immediately with leadership on updated success criteria, pause non-essential tasks cleanly, and re-sequence milestones so execution stays sharp.'
+          },
+          {
+            id: 'Berapa ekspektasi kompensasi kamu untuk posisi {role} ini, dan faktor apa saja yang menjadi pertimbanganmu?',
+            en: 'What are your compensation expectations for this {role} role, and how did you arrive at that range?',
+            tips: [
+              'S: Sebutkan rentang realistis berbasis riset pasar + nilai tambahmu.',
+              'T: Sertakan fleksibilitas terhadap paket total (bonus/tunjangan).',
+              'A: Jaga nada profesional dan percaya diri.',
+              'R: Kembalikan fokus pada kontribusi jangka panjang di perusahaan.'
+            ],
+            sampleId: 'Berdasarkan riset pasar untuk peran {role} dan rekam jejak kontribusi saya, ekspektasi saya berada di kisaran kompetitif Rp 10–13 juta per bulan, namun saya terbuka berdiskusi menyesuaikan struktur paket total perusahaan.',
+            sampleEn: 'Based on market benchmarks for {role} and my track record, I am targeting a competitive range around IDR 10–13M monthly, while staying open to the full compensation package.'
+          },
+          {
+            id: 'Mengapa kamu yakin tahun ini adalah momentum terbaik bagimu untuk bergabung dan berkembang bersama kami?',
+            en: 'Why do you believe this is the right moment in your career to grow with our company?',
+            tips: [
+              'S: Tautkan fase ekspansi perusahaan dengan kesiapan keahlianmu.',
+              'T: Tegaskan komitmen 2–3 tahun ke depan.',
+              'A: Soroti keunikan kombinasi skill yang jarang dimiliki kandidat lain.',
+              'R: Tutup dengan pernyataan kesiapan mulai berkontribusi cepat.'
+            ],
+            sampleId: 'Kombinasi pengalaman eksekusi langsung dan pemahaman metrik bisnis yang saya bangun siap saya terapkan di fase pertumbuhan perusahaan ini, sehingga saya bisa memberi kontribusi nyata sejak kuartal pertama.',
+            sampleEn: 'My mix of hands-on execution and business metric ownership aligns closely with your current growth stage, enabling me to add meaningful impact from quarter one.'
+          }
+        ]
+      };
+
+      var auth = null;
+      try {
+        auth = window.KarirAuth && window.KarirAuth.getAuth ? window.KarirAuth.getAuth() : null;
+      } catch (e) {}
+
+      var state = {
+        role: 'UI/UX Designer',
+        persona: 'hrd',
+        lang: 'id',
+        micOn: true,
+        camOn: true,
+        currentIndex: 0,
+        seconds: 0,
+        timerId: null,
+        speakTimerId: null,
+        voiceRecTimerId: null,
+        isRecording: false,
+        transcript: [],
+        answers: []
+      };
+
+      var el = {
+        lobby: document.getElementById('ivLobby'),
+        room: document.getElementById('ivRoom'),
+        summary: document.getElementById('ivSummary'),
+        lobbyImg: document.getElementById('ivLobbyImg'),
+        lobbyCamOff: document.getElementById('ivLobbyCamOff'),
+        lobbyWave: document.getElementById('ivLobbyWave'),
+        lobbyMicBtn: document.getElementById('ivLobbyMicBtn'),
+        lobbyMicLabel: document.getElementById('ivLobbyMicLabel'),
+        lobbyCamBtn: document.getElementById('ivLobbyCamBtn'),
+        lobbyCamLabel: document.getElementById('ivLobbyCamLabel'),
+        lobbyInitials: document.getElementById('ivLobbyInitials'),
+        pipInitials: document.getElementById('ivPipInitials'),
+        customRole: document.getElementById('ivCustomRole'),
+        startBtn: document.getElementById('ivStartCallBtn'),
+        roomMeta: document.getElementById('ivRoomMeta'),
+        stepDots: document.getElementById('ivStepDots'),
+        aiStatePill: document.getElementById('ivAiStatePill'),
+        callTimer: document.getElementById('ivCallTimer'),
+        endCallBtn: document.getElementById('ivEndCallBtn'),
+        hangupBtn: document.getElementById('ivHangupBtn'),
+        aiWave: document.getElementById('ivAiWave'),
+        interviewerName: document.getElementById('ivInterviewerName'),
+        interviewerRole: document.getElementById('ivInterviewerRole'),
+        pipImg: document.getElementById('ivPipImg'),
+        pipCamOff: document.getElementById('ivPipCamOff'),
+        pipMicDot: document.getElementById('ivPipMicDot'),
+        questionTag: document.getElementById('ivQuestionTag'),
+        subtitleLang: document.getElementById('ivSubtitleLang'),
+        liveQuestion: document.getElementById('ivLiveQuestion'),
+        micBtn: document.getElementById('ivMicBtn'),
+        micTxt: document.getElementById('ivMicTxt'),
+        camBtn: document.getElementById('ivCamBtn'),
+        camTxt: document.getElementById('ivCamTxt'),
+        speakBtn: document.getElementById('ivSpeakBtn'),
+        speakTxt: document.getElementById('ivSpeakTxt'),
+        replayBtn: document.getElementById('ivReplayBtn'),
+        transcriptList: document.getElementById('ivTranscriptList'),
+        answerInput: document.getElementById('ivAnswerInput'),
+        fillStarBtn: document.getElementById('ivFillStarBtn'),
+        sendAnswerBtn: document.getElementById('ivSendAnswerBtn'),
+        coachTips: document.getElementById('ivCoachTips'),
+        liveScoreVal: document.getElementById('ivLiveScoreVal'),
+        liveScoreBar: document.getElementById('ivLiveScoreBar'),
+        toast: document.getElementById('ivToast'),
+        restartBtn: document.getElementById('ivRestartBtn')
+      };
+
+      if (auth && auth.initials) {
+        if (el.lobbyInitials) el.lobbyInitials.textContent = auth.initials;
+        if (el.pipInitials) el.pipInitials.textContent = auth.initials;
+      }
+
+      var toastTimer = null;
+      function showToast(msg) {
+        if (!el.toast) return;
+        el.toast.textContent = msg;
+        el.toast.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { el.toast.hidden = true; }, 2600);
+      }
+
+      function esc(str) {
+        return String(str).replace(/[&<>"']/g, function (s) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s];
+        });
+      }
+
+      function formatTime(sec) {
+        var m = Math.floor(sec / 60);
+        var s = sec % 60;
+        return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+      }
+
+      function getCurrentBank() {
+        return QUESTIONS_BY_PERSONA[state.persona] || QUESTIONS_BY_PERSONA.hrd;
+      }
+
+      function formatPrompt(template) {
+        return String(template || '').replace(/\{role\}/g, state.role);
+      }
+
+      function syncMediaUI() {
+        var micTitle = state.micOn ? 'Mikrofon Aktif (Klik untuk bisukan)' : 'Mikrofon Mati (Klik untuk nyalakan)';
+        var camTitle = state.camOn ? 'Kamera Aktif (Klik untuk matikan)' : 'Kamera Mati (Klik untuk nyalakan)';
+        if (el.lobbyMicBtn) {
+          el.lobbyMicBtn.classList.toggle('is-on', state.micOn);
+          el.lobbyMicBtn.setAttribute('aria-pressed', String(state.micOn));
+          el.lobbyMicBtn.setAttribute('aria-label', micTitle);
+          el.lobbyMicBtn.setAttribute('title', micTitle);
+        }
+        if (el.lobbyWave) el.lobbyWave.classList.toggle('is-muted', !state.micOn);
+
+        if (el.lobbyCamBtn) {
+          el.lobbyCamBtn.classList.toggle('is-on', state.camOn);
+          el.lobbyCamBtn.setAttribute('aria-pressed', String(state.camOn));
+          el.lobbyCamBtn.setAttribute('aria-label', camTitle);
+          el.lobbyCamBtn.setAttribute('title', camTitle);
+        }
+        if (el.lobbyImg) el.lobbyImg.hidden = !state.camOn;
+        if (el.lobbyCamOff) el.lobbyCamOff.hidden = state.camOn;
+
+        if (el.micBtn) {
+          el.micBtn.classList.toggle('is-on', state.micOn);
+          el.micBtn.setAttribute('aria-pressed', String(state.micOn));
+        }
+        if (el.micTxt) el.micTxt.textContent = state.micOn ? 'Mikrofon' : 'Mati';
+        if (el.pipMicDot) el.pipMicDot.classList.toggle('is-muted', !state.micOn);
+
+        if (el.camBtn) {
+          el.camBtn.classList.toggle('is-on', state.camOn);
+          el.camBtn.setAttribute('aria-pressed', String(state.camOn));
+        }
+        if (el.camTxt) el.camTxt.textContent = state.camOn ? 'Kamera' : 'Kamera Mati';
+        if (el.pipImg) el.pipImg.hidden = !state.camOn;
+        if (el.pipCamOff) el.pipCamOff.hidden = state.camOn;
+      }
+
+      function syncLobbyPass() {
+        var pInfo = PERSONA_INFO[state.persona] || PERSONA_INFO.hrd;
+        var hostName = document.getElementById('ivLobbyHostName');
+        var hostRole = document.getElementById('ivLobbyHostRole');
+        var pDesc = document.getElementById('ivPersonaDesc');
+        var teaserTitle = document.getElementById('ivTeaserTitle');
+        var teaserGrid = document.getElementById('ivTeaserGrid');
+        if (hostName) hostName.textContent = pInfo.name;
+        if (hostRole) hostRole.textContent = pInfo.title;
+        if (pDesc) pDesc.textContent = pInfo.desc;
+        if (teaserTitle) teaserTitle.textContent = 'Contoh Pertanyaan untuk ' + state.role + ' (' + pInfo.label + ')';
+        if (teaserGrid) {
+          var previewBank = getCurrentBank().slice(0, 3);
+          teaserGrid.innerHTML = previewBank.map(function (q, idx) {
+            var qText = formatPrompt(state.lang === 'en' ? q.en : q.id);
+            return (
+              '<div class="ki-iv-teaser__card">' +
+                '<span class="ki-iv-teaser__num tnum">0' + (idx + 1) + '</span>' +
+                '<p>' + esc(qText) + '</p>' +
+              '</div>'
+            );
+          }).join('');
+        }
+      }
+
+      // Lobby controls
+      document.querySelectorAll('.ki-iv-role-chip[data-iv-role]').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          document.querySelectorAll('.ki-iv-role-chip[data-iv-role]').forEach(function (c) { c.classList.remove('is-active'); });
+          chip.classList.add('is-active');
+          state.role = chip.getAttribute('data-iv-role') || 'UI/UX Designer';
+          if (el.customRole) el.customRole.value = '';
+          syncLobbyPass();
+        });
+      });
+
+      if (el.customRole) {
+        el.customRole.addEventListener('input', function () {
+          var v = el.customRole.value.trim();
+          if (v) {
+            state.role = v;
+            document.querySelectorAll('.ki-iv-role-chip[data-iv-role]').forEach(function (c) { c.classList.remove('is-active'); });
+          } else {
+            var fallback = document.querySelector('.ki-iv-role-chip[data-iv-role="UI/UX Designer"]');
+            if (fallback) fallback.classList.add('is-active');
+            state.role = 'UI/UX Designer';
+          }
+          syncLobbyPass();
+        });
+      }
+
+      document.querySelectorAll('.ki-iv-persona[data-iv-persona]').forEach(function (card) {
+        card.addEventListener('click', function () {
+          document.querySelectorAll('.ki-iv-persona[data-iv-persona]').forEach(function (p) { p.classList.remove('is-active'); });
+          card.classList.add('is-active');
+          state.persona = card.getAttribute('data-iv-persona') || 'hrd';
+          syncLobbyPass();
+        });
+      });
+
+      document.querySelectorAll('.ki-cv-seg-pill[data-iv-lang]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.ki-cv-seg-pill[data-iv-lang]').forEach(function (b) { b.classList.remove('is-active'); });
+          btn.classList.add('is-active');
+          state.lang = btn.getAttribute('data-iv-lang') || 'id';
+          syncLobbyPass();
+        });
+      });
+
+      if (el.lobbyMicBtn) el.lobbyMicBtn.addEventListener('click', function () { state.micOn = !state.micOn; syncMediaUI(); });
+      if (el.lobbyCamBtn) el.lobbyCamBtn.addEventListener('click', function () { state.camOn = !state.camOn; syncMediaUI(); });
+      if (el.micBtn) el.micBtn.addEventListener('click', function () { state.micOn = !state.micOn; syncMediaUI(); showToast(state.micOn ? 'Mikrofon dinyalakan.' : 'Mikrofon dimatikan.'); });
+      if (el.camBtn) el.camBtn.addEventListener('click', function () { state.camOn = !state.camOn; syncMediaUI(); showToast(state.camOn ? 'Kamera dinyalakan.' : 'Kamera dimatikan.'); });
+
+      // Copilot Rail Tabs
+      document.querySelectorAll('.ki-iv-rail-tab[data-iv-rail-tab]').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var target = tab.getAttribute('data-iv-rail-tab');
+          document.querySelectorAll('.ki-iv-rail-tab[data-iv-rail-tab]').forEach(function (t) {
+            var active = t === tab;
+            t.classList.toggle('is-active', active);
+            t.setAttribute('aria-selected', String(active));
+          });
+          document.querySelectorAll('.ki-iv-rail-panel[data-iv-rail-panel]').forEach(function (p) {
+            p.hidden = p.getAttribute('data-iv-rail-panel') !== target;
+          });
+        });
+      });
+
+      var cueOpenStarBtn = document.getElementById('ivCueOpenStarBtn');
+      if (cueOpenStarBtn) {
+        cueOpenStarBtn.addEventListener('click', function () {
+          var coachTab = document.querySelector('.ki-iv-rail-tab[data-iv-rail-tab="coach"]');
+          if (coachTab) coachTab.click();
+        });
+      }
+
+      function renderStepDots() {
+        if (!el.stepDots) return;
+        var bank = getCurrentBank();
+        el.stepDots.innerHTML = bank.map(function (_, idx) {
+          var cls = 'ki-iv-step-dot';
+          if (idx < state.currentIndex) cls += ' is-done';
+          else if (idx === state.currentIndex) cls += ' is-current';
+          return '<span class="' + cls + ' tnum">Q' + (idx + 1) + '</span>';
+        }).join('');
+      }
+
+      function renderTranscript() {
+        if (!el.transcriptList) return;
+        el.transcriptList.innerHTML = state.transcript.map(function (msg) {
+          return (
+            '<div class="ki-iv-msg ki-iv-msg--' + msg.who + '">' +
+              '<div class="ki-iv-msg__head">' +
+                '<strong>' + esc(msg.label) + '</strong>' +
+                '<span class="tnum">' + esc(msg.time) + '</span>' +
+              '</div>' +
+              '<p>' + esc(msg.text) + '</p>' +
+            '</div>'
+          );
+        }).join('');
+        el.transcriptList.scrollTop = el.transcriptList.scrollHeight;
+      }
+
+      function renderCoachTips() {
+        var q = getCurrentBank()[state.currentIndex];
+        if (!q || !el.coachTips) return;
+        var letters = ['S', 'T', 'A', 'R'];
+        el.coachTips.innerHTML = q.tips.map(function (t, idx) {
+          var formatted = formatPrompt(t).replace(/^[STAR]\s*:\s*/i, '');
+          return (
+            '<div class="ki-iv-star-item">' +
+              '<span class="ki-iv-star-letter">' + (letters[idx] || 'i') + '</span>' +
+              '<span>' + esc(formatted) + '</span>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function triggerAiSpeaking(durationMs) {
+        clearTimeout(state.speakTimerId);
+        if (el.aiWave) el.aiWave.classList.add('is-speaking');
+        if (el.aiStatePill) {
+          el.aiStatePill.textContent = 'AI Sedang Bertanya';
+          el.aiStatePill.classList.add('is-ai-speaking');
+        }
+        state.speakTimerId = setTimeout(function () {
+          if (el.aiWave) el.aiWave.classList.remove('is-speaking');
+          if (el.aiStatePill) {
+            el.aiStatePill.textContent = 'Giliran Kamu Menjawab';
+            el.aiStatePill.classList.remove('is-ai-speaking');
+          }
+        }, durationMs || 1500);
+      }
+
+      function presentQuestion(idx) {
+        var bank = getCurrentBank();
+        var q = bank[idx];
+        var pInfo = PERSONA_INFO[state.persona] || PERSONA_INFO.hrd;
+        var promptText = formatPrompt(state.lang === 'en' ? q.en : q.id);
+
+        if (el.questionTag) el.questionTag.textContent = 'PERTANYAAN ' + (idx + 1) + ' / ' + bank.length;
+        if (el.subtitleLang) el.subtitleLang.textContent = state.lang === 'en' ? 'EN' : 'ID';
+        if (el.liveQuestion) el.liveQuestion.textContent = promptText;
+
+        state.transcript.push({
+          who: 'ai',
+          label: pInfo.name + ' (AI)',
+          time: formatTime(state.seconds),
+          text: promptText
+        });
+
+        renderStepDots();
+        renderCoachTips();
+        renderTranscript();
+        triggerAiSpeaking(1600);
+      }
+
+      function startInterview() {
+        clearInterval(state.timerId);
+        clearTimeout(state.voiceRecTimerId);
+        state.isRecording = false;
+        state.currentIndex = 0;
+        state.seconds = 0;
+        state.transcript = [];
+        state.answers = [];
+        if (el.answerInput) el.answerInput.value = '';
+
+        var pInfo = PERSONA_INFO[state.persona] || PERSONA_INFO.hrd;
+        if (el.roomMeta) el.roomMeta.textContent = state.role + ' · ' + pInfo.label;
+        if (el.interviewerName) el.interviewerName.textContent = pInfo.name + ' · ' + pInfo.title;
+        if (el.callTimer) el.callTimer.textContent = '00:00';
+        if (el.liveScoreVal) el.liveScoreVal.textContent = '82%';
+        if (el.liveScoreBar) el.liveScoreBar.style.width = '82%';
+
+        el.lobby.hidden = true;
+        el.summary.hidden = true;
+        el.room.hidden = false;
+        syncMediaUI();
+
+        state.timerId = setInterval(function () {
+          state.seconds++;
+          if (el.callTimer) el.callTimer.textContent = formatTime(state.seconds);
+        }, 1000);
+
+        presentQuestion(0);
+        showToast('Sesi dimulai (100 Poin / sesi · mode simulasi interaktif).');
+      }
+
+      function stopVoiceCapture(fillSample) {
+        clearTimeout(state.voiceRecTimerId);
+        state.isRecording = false;
+        if (el.speakBtn) el.speakBtn.classList.remove('is-recording');
+        if (el.speakTxt) el.speakTxt.textContent = 'Jawab via Suara';
+        if (fillSample && el.answerInput) {
+          var q = getCurrentBank()[state.currentIndex];
+          if (q) {
+            el.answerInput.value = formatPrompt(state.lang === 'en' ? q.sampleEn : q.sampleId);
+            el.answerInput.focus();
+            showToast('Transkrip suara siap ditinjau. Klik Kirim Jawaban.');
+          }
+        }
+      }
+
+      if (el.speakBtn) {
+        el.speakBtn.addEventListener('click', function () {
+          if (!state.micOn) {
+            state.micOn = true;
+            syncMediaUI();
+          }
+          if (state.isRecording) {
+            stopVoiceCapture(true);
+            return;
+          }
+          state.isRecording = true;
+          el.speakBtn.classList.add('is-recording');
+          if (el.speakTxt) el.speakTxt.textContent = 'Mendengarkan... Klik Selesai';
+          state.voiceRecTimerId = setTimeout(function () {
+            if (state.isRecording) stopVoiceCapture(true);
+          }, 2600);
+        });
+      }
+
+      if (el.replayBtn) {
+        el.replayBtn.addEventListener('click', function () {
+          triggerAiSpeaking(1400);
+          showToast('Memutar ulang pertanyaan AI.');
+        });
+      }
+
+      if (el.fillStarBtn) {
+        el.fillStarBtn.addEventListener('click', function () {
+          var q = getCurrentBank()[state.currentIndex];
+          if (q && el.answerInput) {
+            el.answerInput.value = formatPrompt(state.lang === 'en' ? q.sampleEn : q.sampleId);
+            el.answerInput.focus();
+          }
+        });
+      }
+
+      function scoreAnswer(text) {
+        var len = text.trim().length;
+        var hasNumber = /\d/.test(text);
+        var base = 76;
+        if (len > 140) base += 10;
+        else if (len > 60) base += 6;
+        if (hasNumber) base += 7;
+        return Math.min(96, base);
+      }
+
+      function submitCurrentAnswer() {
+        if (state.isRecording) stopVoiceCapture(false);
+        var text = el.answerInput ? el.answerInput.value.trim() : '';
+        if (!text) {
+          showToast('Tulis atau rekam jawabanmu terlebih dahulu.');
+          if (el.answerInput) el.answerInput.focus();
+          return;
+        }
+
+        var bank = getCurrentBank();
+        var q = bank[state.currentIndex];
+        var sc = scoreAnswer(text);
+
+        state.transcript.push({
+          who: 'user',
+          label: auth ? auth.name : 'Kamu',
+          time: formatTime(state.seconds),
+          text: text
+        });
+
+        var hasNumber = /\d/.test(text);
+        var hasAction = text.length > 70;
+        var hasContext = text.length > 35;
+
+        state.answers.push({
+          question: formatPrompt(state.lang === 'en' ? q.en : q.id),
+          answer: text,
+          sample: formatPrompt(state.lang === 'en' ? q.sampleEn : q.sampleId),
+          score: sc,
+          hasContext: hasContext,
+          hasAction: hasAction,
+          hasMetric: hasNumber,
+          feedback: hasNumber
+            ? 'Bagus — kamu sudah menyertakan angka/dampak terukur dengan alur yang jelas.'
+            : 'Jawaban sudah relevan; tambahkan metrik angka hasil kerja agar lebih meyakinkan HRD.'
+        });
+
+        if (el.answerInput) el.answerInput.value = '';
+
+        var avg = Math.round(state.answers.reduce(function (a, b) { return a + b.score; }, 0) / state.answers.length);
+        if (el.liveScoreVal) el.liveScoreVal.textContent = avg + '%';
+        if (el.liveScoreBar) el.liveScoreBar.style.width = avg + '%';
+
+        if (state.currentIndex + 1 < bank.length) {
+          state.currentIndex++;
+          presentQuestion(state.currentIndex);
+        } else {
+          finishInterview();
+        }
+      }
+
+      if (el.sendAnswerBtn) el.sendAnswerBtn.addEventListener('click', submitCurrentAnswer);
+      if (el.answerInput) {
+        el.answerInput.addEventListener('keydown', function (e) {
+          if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+            e.preventDefault();
+            submitCurrentAnswer();
+          }
+        });
+      }
+
+      var activeReviewIdx = 0;
+
+      function renderReviewDeck(idx) {
+        var tabsBox = document.getElementById('ivReviewTabs');
+        var stageBox = document.getElementById('ivReviewStage');
+        var prevBtn = document.getElementById('ivRevPrev');
+        var nextBtn = document.getElementById('ivRevNext');
+        var total = state.answers.length;
+
+        if (total === 0) {
+          if (tabsBox) tabsBox.innerHTML = '';
+          if (prevBtn) prevBtn.disabled = true;
+          if (nextBtn) nextBtn.disabled = true;
+          if (stageBox) {
+            stageBox.innerHTML = '<div class="ki-kcol__empty"><strong>Belum ada jawaban terekam</strong><span>Ulangi sesi dan jawab minimal 1 pertanyaan untuk melihat perbandingan jawaban &amp; saran AI Coach.</span></div>';
+          }
+          return;
+        }
+
+        activeReviewIdx = Math.max(0, Math.min(total - 1, idx));
+        if (prevBtn) prevBtn.disabled = (activeReviewIdx === 0);
+        if (nextBtn) nextBtn.disabled = (activeReviewIdx === total - 1);
+
+        if (tabsBox) {
+          tabsBox.innerHTML = state.answers.map(function (item, i) {
+            var active = i === activeReviewIdx;
+            return '<button type="button" class="ki-iv-rev-tab' + (active ? ' is-active' : '') + ' tnum" data-rev-idx="' + i + '" role="tab" aria-selected="' + String(active) + '">Q' + (i + 1) + ' &middot; ' + item.score + '</button>';
+          }).join('');
+          tabsBox.querySelectorAll('[data-rev-idx]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              renderReviewDeck(Number(btn.getAttribute('data-rev-idx') || 0));
+            });
+          });
+        }
+
+        var item = state.answers[activeReviewIdx];
+        if (stageBox && item) {
+          var numLabel = (activeReviewIdx + 1 < 10 ? '0' : '') + (activeReviewIdx + 1);
+          stageBox.innerHTML = (
+            '<div class="ki-iv-rev-qhead">' +
+              '<span class="ki-kcol__badge tnum">' + numLabel + '</span>' +
+              '<h3>' + esc(item.question) + '</h3>' +
+              '<span class="ki-kcard__match tnum">' + item.score + '/100</span>' +
+            '</div>' +
+            '<div class="ki-iv-compare">' +
+              '<div class="ki-iv-compare__card ki-iv-compare__ans">' +
+                '<div class="ki-iv-compare__lbl"><span>Jawaban Kamu</span></div>' +
+                '<p>' + esc(item.answer) + '</p>' +
+                '<div class="ki-iv-signals">' +
+                  '<span class="ki-iv-signal ' + (item.hasContext ? 'is-hit' : 'is-miss') + '">Konteks Spesifik</span>' +
+                  '<span class="ki-iv-signal ' + (item.hasAction ? 'is-hit' : 'is-miss') + '">Alur Jelas</span>' +
+                  '<span class="ki-iv-signal ' + (item.hasMetric ? 'is-hit' : 'is-miss') + '">Ada Angka/Dampak</span>' +
+                '</div>' +
+              '</div>' +
+              '<div class="ki-iv-compare__card ki-iv-compare__coach">' +
+                '<div class="ki-iv-compare__lbl"><span class="ki-adm-delta is-crimson">Saran AI Coach</span></div>' +
+                '<p>' + esc(item.feedback) + '</p>' +
+                '<div class="ki-iv-sample-box">' +
+                  '<span>Contoh Penguat</span>' +
+                  '<p>' + esc(item.sample) + '</p>' +
+                '</div>' +
+              '</div>' +
+            '</div>'
+          );
+        }
+      }
+
+      function finishInterview() {
+        clearInterval(state.timerId);
+        clearTimeout(state.speakTimerId);
+        clearTimeout(state.voiceRecTimerId);
+        state.isRecording = false;
+
+        var bank = getCurrentBank();
+        var pInfo = PERSONA_INFO[state.persona] || PERSONA_INFO.hrd;
+        var totalAnswered = state.answers.length;
+        var avgScore = totalAnswered > 0
+          ? Math.round(state.answers.reduce(function (a, b) { return a + b.score; }, 0) / totalAnswered)
+          : 78;
+
+        var starPct = Math.min(96, avgScore + 1);
+        var clarityPct = Math.max(75, avgScore - 1);
+        var relPct = Math.min(97, avgScore + 2);
+        var metricCount = state.answers.filter(function (a) { return a.hasMetric; }).length;
+
+        document.getElementById('ivFinalDuration').textContent = formatTime(state.seconds);
+        document.getElementById('ivFinalAnswered').textContent = totalAnswered + ' / ' + bank.length;
+        document.getElementById('ivFinalPersona').textContent = pInfo.label;
+        document.getElementById('ivFinalScore').textContent = String(avgScore);
+        document.getElementById('ivSummaryTitle').textContent = 'Evaluasi Sesi: ' + state.role;
+
+        var arc = document.getElementById('ivScoreArc');
+        if (arc) {
+          arc.setAttribute('stroke-dashoffset', String(Math.round(314 - (314 * avgScore / 100))));
+        }
+
+        var badgeEl = document.getElementById('ivVerdictBadge');
+        var sumEl = document.getElementById('ivVerdictSummary');
+        var strEl = document.getElementById('ivStrengthText');
+        var impEl = document.getElementById('ivImproveText');
+
+        if (avgScore >= 86) {
+          if (badgeEl) badgeEl.textContent = 'Siap Hadapi HRD';
+          if (sumEl) sumEl.textContent = 'Struktur jawabanmu solid dan langsung menjawab inti pertanyaan dengan percaya diri.';
+        } else if (avgScore >= 80) {
+          if (badgeEl) badgeEl.textContent = 'Hampir Siap';
+          if (sumEl) sumEl.textContent = 'Poin utamamu sudah tepat sasaran, tinggal perkuat hasil terukur agar makin meyakinkan.';
+        } else {
+          if (badgeEl) badgeEl.textContent = 'Perlu Latihan Lagi';
+          if (sumEl) sumEl.textContent = 'Kembangkan cerita menggunakan alur Situasi, Aksi nyata, dan Hasil terukur.';
+        }
+
+        if (strEl) {
+          strEl.textContent = totalAnswered > 0
+            ? 'Kamu menyelesaikan ' + totalAnswered + ' pertanyaan untuk peran ' + state.role + ' dengan relevansi tinggi.'
+            : 'Kamu sudah mencoba ruang persiapan dan siap menguji alur jawaban penuh.';
+        }
+        if (impEl) {
+          impEl.textContent = metricCount === totalAnswered && totalAnswered > 0
+            ? 'Pertahankan penggunaan metrik angka, lalu persingkat durasi pembuka agar lebih padat.'
+            : 'Tambahkan minimal 1 angka dampak (persen, waktu, atau target) pada setiap cerita.';
+        }
+
+        document.getElementById('ivMetricStar').textContent = starPct + '%';
+        document.getElementById('ivMetricStarBar').style.width = starPct + '%';
+        document.getElementById('ivMetricClarity').textContent = clarityPct + '%';
+        document.getElementById('ivMetricClarityBar').style.width = clarityPct + '%';
+        document.getElementById('ivMetricRel').textContent = relPct + '%';
+        document.getElementById('ivMetricRelBar').style.width = relPct + '%';
+
+        renderReviewDeck(0);
+
+        el.room.hidden = true;
+        el.lobby.hidden = true;
+        el.summary.hidden = false;
+      }
+
+      var revPrev = document.getElementById('ivRevPrev');
+      var revNext = document.getElementById('ivRevNext');
+      if (revPrev) revPrev.addEventListener('click', function () { renderReviewDeck(activeReviewIdx - 1); });
+      if (revNext) revNext.addEventListener('click', function () { renderReviewDeck(activeReviewIdx + 1); });
+
+      if (el.startBtn) el.startBtn.addEventListener('click', startInterview);
+      if (el.endCallBtn) el.endCallBtn.addEventListener('click', finishInterview);
+      if (el.hangupBtn) el.hangupBtn.addEventListener('click', finishInterview);
+      if (el.restartBtn) {
+        el.restartBtn.addEventListener('click', function () {
+          el.summary.hidden = true;
+          el.room.hidden = true;
+          el.lobby.hidden = false;
+        });
+      }
+
+      syncLobbyPass();
+      syncMediaUI();
+    })();
+  </script>
+</body>
+</html>

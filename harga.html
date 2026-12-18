@@ -2,28 +2,31 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Harga Transparan, Bonus +30 Poin &amp; Tanya Jawab — Karir Info</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Harga Transparan, Bonus +30 Poin &amp; Tanya Jawab — Latih Karir</title>
+  <link rel="icon" type="image/svg+xml" href="assets/svg/favicon.svg" />
+  <link rel="apple-touch-icon" href="assets/png-hd/app-icon-192.png" />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="mobile-tablet.css?v=20261219-5" />
 </head>
 <body class="ki-body ki-subpage">
 
-  <!-- TOP PROMO & PORTAL UPDATE ANNOUNCEMENT BAR -->
-  <div class="ki-topbar" role="region" aria-label="Informasi Promo &amp; Pembaruan">
+  <!-- TOP PROMO & BILLING CLARITY BAR -->
+  <div class="ki-topbar" role="region" aria-label="Informasi Harga &amp; Pembayaran">
     <div class="container ki-topbar__inner">
       <div class="ki-topbar__msg">
-        <span class="ki-topbar__tag">BONUS AKUN BARU</span>
-        <span>Daftar gratis pakai Google &amp; langsung klaim +30 Poin untuk Surat Lamaran &amp; Persiapan Interview.</span>
+        <span class="ki-topbar__tag">BAYAR SESUAI PAKAI</span>
+        <span>Tanpa langganan bulanan &middot; Sisa poin aktif selamanya &amp; otomatis kembali 100% jika analisis gagal.</span>
       </div>
       <div class="ki-topbar__right">
         <span class="ki-topbar__meta">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M12 22c5.52 0 10-4.48 10-10S17.52 2 12 2 2 6.48 2 12s4.48 10 10 10z" stroke="currentColor" stroke-width="2"/>
-            <path d="M12 6v6l4 2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="2" y="5" width="20" height="14" rx="3" stroke="currentColor" stroke-width="2"/>
+            <path d="M2 10h20M16 14h2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
           </svg>
-          <span>Update lowongan baru tiap jam</span>
+          <span>QRIS &middot; GoPay &middot; ShopeePay &middot; VA</span>
         </span>
-        <a href="login.html" class="ki-topbar__cta">
+        <a href="login.html?intent=start" class="ki-topbar__cta">
           <span>Klaim +30 Poin</span>
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -39,12 +42,9 @@
       <div class="dl-nav__left">
         <a href="index.html" class="dl-brand">
           <span class="dl-brand__mark" aria-hidden="true">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
-              <path d="M5 17L15 7M15 7H8.5M15 7v6.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-              <circle cx="18.5" cy="17.5" r="2.2" fill="currentColor"/>
-            </svg>
+            <img src="assets/svg/lk-icon-borderless.svg" alt="" width="20" height="20" class="lk-brand-icon" />
           </span>
-          <span class="dl-brand__name">Karir Info</span>
+          <span class="dl-brand__name">Latih Karir</span>
         </a>
 
         <span class="dl-nav__sep" aria-hidden="true"></span>
@@ -53,6 +53,10 @@
           <a href="index.html#loker-terbaru" class="dl-link">Loker</a>
           <a href="cv.html" class="dl-link">
             <span>Cek CV</span>
+            <sup class="dl-link__sup">AI</sup>
+          </a>
+          <a href="wawancara.html" class="dl-link">
+            <span>Wawancara</span>
             <sup class="dl-link__sup">AI</sup>
           </a>
           <a href="tracker.html" class="dl-link">Tracker</a>
@@ -99,6 +103,7 @@
         <div class="mobile-group">
           <div class="mobile-group__label">Persiapan Karier</div>
           <a href="cv.html#cek-cv" class="mobile-link" data-close-mobile>Cek CV AI</a>
+          <a href="wawancara.html" class="mobile-link" data-close-mobile>Latihan Wawancara Video AI</a>
           <a href="tracker.html" class="mobile-link" data-close-mobile>Pelacak Lamaran (Tracker)</a>
           <a href="panduan.html" class="mobile-link" data-close-mobile>Panduan</a>
           <a href="harga.html" class="mobile-link" data-close-mobile>Harga</a>
@@ -110,267 +115,521 @@
     </div>
   </header>
 
-  <!-- VIEWPORT 1: COMPACT 2-TIER BENTO HERO (COMPOSITION D) -->
-  <section class="vp-section--hero vp-atmo-lime-soft">
+  <!-- SECTION 1: ARCHITECTURAL PRICING STAGE -->
+  <section class="ki-pr-stage" id="paket-poin">
     <div class="container">
-      <div class="hero-bento-price">
-        <div class="hero-price-stage">
-          <div>
-            <span class="pill pill-lavender">TANPA LANGGANAN BULANAN</span>
-            <h1 class="ed-title" style="font-size:clamp(30px,3.6vw,46px);">
-              Cari kerja <span class="hl-lav">gratis selamanya</span>. Bayar poin hanya saat butuh.
-            </h1>
-            <p class="ed-sub" style="font-size:15px;">
-              Tidak ada tagihan berulang otomatis. Poin berlaku seumur hidup, dan otomatis kembali 100% jika analisis CV mengalami kendala.
-            </p>
-          </div>
+      <div class="ki-pr-hero-card">
+        <svg class="ki-pr-band__bg" viewBox="0 0 1440 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g stroke="rgba(255, 255, 255, 0.1)" stroke-width="1" fill="none">
+            <line x1="-60" y1="360" x2="300" y2="0" />
+            <line x1="220" y1="360" x2="580" y2="0" />
+            <line x1="880" y1="360" x2="1240" y2="0" />
+            <line x1="1160" y1="360" x2="1520" y2="0" />
+            <circle cx="1280" cy="80" r="140" />
+            <circle cx="1280" cy="80" r="230" />
+          </g>
+          <path d="M980 0L1440 0L1440 240L1180 360L840 360Z" fill="rgba(255, 255, 255, 0.05)" />
+        </svg>
 
-          <div style="display:flex;flex-direction:column;gap:14px;">
-            <div style="display:flex;flex-wrap:wrap;gap:12px;">
-              <a href="login.html?intent=start" class="btn btn-dark">
-                Klaim +30 Poin Gratis
-                <span class="btn-arrow-circle" aria-hidden="true">&rarr;</span>
+        <div class="ki-pr-band__inner">
+          <div class="ki-pr-band__grid">
+            <div class="ki-pr-band__copy">
+              <span class="ki-pr-eyebrow">HARGA POIN TRANSPARAN</span>
+              <h1 class="ki-pr-title">Satu Saldo Poin. Aktif Selamanya.</h1>
+              <p class="ki-pr-desc">Cari loker, tracker &amp; template surat gratis 0 poin. Isi poin hanya saat kamu butuh fitur AI.</p>
+            </div>
+
+            <aside class="ki-pr-welcome" aria-label="Bonus Akun Baru Gratis">
+              <div class="ki-pr-welcome__top">
+                <span class="ki-pr-welcome__label">COBA TANPA BAYAR</span>
+                <span class="ki-pr-welcome__free tnum">Rp 0</span>
+              </div>
+              <div class="ki-pr-welcome__pts tnum">+30 Poin</div>
+              <p class="ki-pr-welcome__meta">+20 Daftar Google &middot; +10 Lengkapi Profil</p>
+              <a href="login.html?intent=start" class="ki-pr-welcome__cta">
+                <span>Klaim Gratis</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
               </a>
-              <a href="#paket-poin" class="btn btn-outline">Lihat Daftar Paket</a>
-            </div>
-            <div class="trust-strip-mini" style="margin-top:0;">
-              <span>QRIS Instan</span>
-              <span>GoPay</span>
-              <span>ShopeePay</span>
-              <span>Virtual Account Bank</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="bonus-ticket-card">
-          <div>
-            <figure class="sec-photo-strip" style="height:132px;margin-bottom:14px;">
-              <img src="assets/genz-career-win.jpg" alt="Pencari kerja muda merayakan undangan wawancara" loading="lazy" />
-              <figcaption class="sec-photo-badge">Bonus Pengguna Baru</figcaption>
-            </figure>
-            <span class="pill" style="background:#FFFFFF;color:#C50000;">BONUS PENGGUNA BARU</span>
-            <div class="tnum" style="font-size:48px;font-weight:800;line-height:1;letter-spacing:-0.03em;margin-top:14px;">+30 Poin</div>
-            <div style="font-size:14px;font-weight:700;margin-top:6px;">Langsung aktif setelah buat akun gratis</div>
-          </div>
-
-          <div class="bonus-ticket-divider"></div>
-
-          <div style="display:flex;flex-direction:column;gap:8px;font-size:13.5px;font-weight:700;">
-            <div style="display:flex;justify-content:space-between;"><span>Poin Awal Pendaftaran</span><span class="tnum">+20 Poin</span></div>
-            <div style="display:flex;justify-content:space-between;"><span>Bonus Lengkapi Profil</span><span class="tnum">+10 Poin</span></div>
-          </div>
-
-          <div class="bonus-ticket-footer">
-            &#10003; Cukup untuk 1x Bedah CV Lengkap (25 Poin) Gratis!
+            </aside>
           </div>
         </div>
       </div>
 
-      <div class="hero-mini-ribbon-4">
-        <div class="hero-mini-tile">
-          <strong class="tnum" style="font-size:19px;">0 Poin</strong>
-          <small style="font-size:12.5px;color:var(--text-secondary);">Cari loker &amp; buat surat lamaran</small>
+      <div class="ki-pr-tiers">
+        <!-- Paket 1: Starter Point Pass -->
+        <article class="ki-pr-card">
+          <div class="ki-pr-card__cap">
+            <div class="ki-pr-card__cap-top">
+              <span class="ki-pr-tag">PEMULA</span>
+              <span class="ki-pr-pass-pts tnum"><strong>30</strong> Poin</span>
+            </div>
+            <h2 class="ki-pr-card__name">Paket Starter</h2>
+            <div class="ki-pr-card__price-row">
+              <span class="ki-pr-card__price tnum">Rp 15.000</span>
+              <span class="ki-pr-card__unit tnum">Rp 500 / poin</span>
+            </div>
+          </div>
+
+          <div class="ki-pr-card__seam" aria-hidden="true"></div>
+
+          <div class="ki-pr-card__body">
+            <div class="ki-pr-meter">
+              <div class="ki-pr-meter__top">
+                <span>Nilai Dasar</span>
+                <strong class="tnum">1.0x</strong>
+              </div>
+              <div class="ki-pr-meter__track"><span class="ki-pr-meter__fill" style="width:52%;"></span></div>
+            </div>
+
+            <ul class="ki-pr-card__list">
+              <li>
+                <span class="ki-pr-check" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span><strong>1x Cek &amp; Bedah CV</strong> Lengkap (25 Poin)</span>
+              </li>
+              <li>
+                <span class="ki-pr-check" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span><strong>1x Cari Bahasa Sendiri</strong> (5 Poin)</span>
+              </li>
+              <li>
+                <span class="ki-pr-check" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span>Aktif selamanya + garansi refund 100%</span>
+              </li>
+            </ul>
+
+            <a href="poin.html" class="ki-btn ki-btn--ghost ki-pr-card__btn">Pilih Paket Starter &rarr;</a>
+          </div>
+        </article>
+
+        <!-- Paket 2: Pejuang Kerja Point Pass (Featured) -->
+        <article class="ki-pr-card is-featured">
+          <div class="ki-pr-card__cap">
+            <svg class="ki-pr-card__cap-bg" viewBox="0 0 420 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <g stroke="rgba(255, 255, 255, 0.08)" stroke-width="1" fill="none">
+                <line x1="-20" y1="180" x2="140" y2="0" />
+                <line x1="100" y1="180" x2="260" y2="0" />
+                <line x1="220" y1="180" x2="380" y2="0" />
+                <circle cx="360" cy="36" r="68" />
+                <circle cx="360" cy="36" r="112" />
+              </g>
+            </svg>
+            <div class="ki-pr-card__cap-top">
+              <div class="ki-pr-card__badges">
+                <span class="ki-pr-badge">PALING DIPILIH</span>
+                <span class="ki-pr-tag is-save">Hemat 17%</span>
+              </div>
+              <span class="ki-pr-pass-pts is-light tnum"><strong>70</strong> Poin</span>
+            </div>
+            <h2 class="ki-pr-card__name">Paket Pejuang Kerja</h2>
+            <div class="ki-pr-card__price-row">
+              <span class="ki-pr-card__price tnum">Rp 29.000</span>
+              <span class="ki-pr-card__unit tnum">Rp 414 / poin</span>
+            </div>
+          </div>
+
+          <div class="ki-pr-card__seam" aria-hidden="true"></div>
+
+          <div class="ki-pr-card__body">
+            <div class="ki-pr-meter is-dark">
+              <div class="ki-pr-meter__top">
+                <span>Lebih Hemat</span>
+                <strong class="tnum">1.2x</strong>
+              </div>
+              <div class="ki-pr-meter__track"><span class="ki-pr-meter__fill" style="width:76%;"></span></div>
+            </div>
+
+            <ul class="ki-pr-card__list">
+              <li>
+                <span class="ki-pr-check" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span><strong>2x Cek &amp; Bedah CV</strong> Lengkap (50 Poin)</span>
+              </li>
+              <li>
+                <span class="ki-pr-check" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span><strong>2x Perbaiki CV / Tips HRD</strong> (20 Poin)</span>
+              </li>
+              <li>
+                <span class="ki-pr-check" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span>Ideal untuk melamar ke 2&ndash;3 bidang berbeda</span>
+              </li>
+            </ul>
+
+            <a href="poin.html" class="ki-btn ki-btn--crimson ki-pr-card__btn">Pilih Pejuang Kerja &rarr;</a>
+          </div>
+        </article>
+
+        <!-- Paket 3: All-Out Karier Point Pass -->
+        <article class="ki-pr-card is-best">
+          <div class="ki-pr-card__cap">
+            <div class="ki-pr-card__cap-top">
+              <span class="ki-pr-tag is-best-tag">TERHEMAT 26% &middot; SIAP WAWANCARA AI</span>
+              <span class="ki-pr-pass-pts is-crimson tnum"><strong>160</strong> Poin</span>
+            </div>
+            <h2 class="ki-pr-card__name">Paket All-Out Karier</h2>
+            <div class="ki-pr-card__price-row">
+              <span class="ki-pr-card__price tnum">Rp 59.000</span>
+              <span class="ki-pr-card__unit tnum">Rp 369 / poin</span>
+            </div>
+          </div>
+
+          <div class="ki-pr-card__seam" aria-hidden="true"></div>
+
+          <div class="ki-pr-card__body">
+            <div class="ki-pr-meter is-best">
+              <div class="ki-pr-meter__top">
+                <span>Paling Hemat</span>
+                <strong class="tnum">1.35x</strong>
+              </div>
+              <div class="ki-pr-meter__track"><span class="ki-pr-meter__fill" style="width:100%;"></span></div>
+            </div>
+
+            <ul class="ki-pr-card__list">
+              <li>
+                <span class="ki-pr-check" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span><strong>1x Wawancara Video AI</strong> (100 Poin)</span>
+              </li>
+              <li>
+                <span class="ki-pr-check" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span><strong>2x Cek &amp; Bedah CV</strong> Lengkap (50 Poin)</span>
+              </li>
+              <li>
+                <span class="ki-pr-check" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span><strong>Sisa 10 Poin</strong> untuk Perbaiki CV / Tips HRD</span>
+              </li>
+            </ul>
+
+            <a href="poin.html" class="ki-btn ki-btn--dark ki-pr-card__btn">Pilih Paket All-Out &rarr;</a>
+          </div>
+        </article>
+      </div>
+
+      <!-- 2 Paket Volume Besar (> 160 Poin · Hubungi Admin) -->
+      <div class="ki-pr-custom-wrap">
+        <div class="ki-pr-custom-head">
+          <span class="ki-pr-custom-head__eyebrow">BUTUH LEBIH DARI 160 POIN?</span>
+          <span class="ki-pr-custom-head__sub">Aktivasi paket volume besar dibantu langsung oleh admin (bukan checkout otomatis).</span>
         </div>
-        <div class="hero-mini-tile">
-          <strong style="font-size:19px;">Aktif Selamanya</strong>
-          <small style="font-size:12.5px;color:var(--text-secondary);">Sisa poin tidak pernah hangus</small>
+
+        <div class="ki-pr-custom-grid">
+          <article class="ki-pr-custom-card">
+            <div class="ki-pr-custom-card__top">
+              <span class="ki-pr-tag is-best-tag">&gt; 160 POIN &middot; HUBUNGI ADMIN</span>
+              <span class="ki-pr-pass-pts tnum"><strong>350</strong> Poin</span>
+            </div>
+            <div class="ki-pr-custom-card__mid">
+              <h3>Paket Pro Intensif</h3>
+              <ul class="ki-pr-card__list">
+                <li>
+                  <span class="ki-pr-check" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                  <span><strong>3x Wawancara Video AI</strong> (300 Poin) + <strong>2x Bedah CV</strong> (50 Poin)</span>
+                </li>
+                <li>
+                  <span class="ki-pr-check" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                  <span>Aktivasi saldo dibantu admin tanpa biaya tambahan</span>
+                </li>
+              </ul>
+            </div>
+            <div class="ki-pr-custom-card__foot">
+              <div class="ki-pr-custom-price">
+                <strong>Harga Khusus</strong>
+                <span class="tnum">~Rp 340 / poin &middot; Aktivasi via Admin</span>
+              </div>
+              <a href="mailto:halo@latihkarir.id?subject=Request%20Paket%20Pro%20Intensif%20350%20Poin" class="ki-btn ki-btn--dark">Hubungi Admin &rarr;</a>
+            </div>
+          </article>
+
+          <article class="ki-pr-custom-card is-enterprise">
+            <svg class="ki-pr-card__cap-bg" viewBox="0 0 520 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <g stroke="rgba(255, 255, 255, 0.08)" stroke-width="1" fill="none">
+                <line x1="-20" y1="220" x2="180" y2="0" />
+                <line x1="140" y1="220" x2="340" y2="0" />
+                <line x1="300" y1="220" x2="500" y2="0" />
+                <circle cx="460" cy="40" r="76" />
+                <circle cx="460" cy="40" r="126" />
+              </g>
+            </svg>
+            <div class="ki-pr-custom-card__top">
+              <span class="ki-pr-badge">CUSTOM VOLUME &middot; HUBUNGI ADMIN</span>
+              <span class="ki-pr-pass-pts is-light tnum"><strong>1.000+</strong> Poin</span>
+            </div>
+            <div class="ki-pr-custom-card__mid">
+              <h3>Paket Kampus &amp; Komunitas</h3>
+              <ul class="ki-pr-card__list">
+                <li>
+                  <span class="ki-pr-check" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                  <span><strong>Distribusi voucher poin massal</strong> untuk peserta kampus / bootcamp</span>
+                </li>
+                <li>
+                  <span class="ki-pr-check" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                  <span><strong>10+ sesi Wawancara AI &amp; Bedah CV</strong> + pendampingan admin khusus</span>
+                </li>
+              </ul>
+            </div>
+            <div class="ki-pr-custom-card__foot">
+              <div class="ki-pr-custom-price">
+                <strong>Custom Volume</strong>
+                <span>Diskon grosir hingga 40% &middot; Invoice resmi</span>
+              </div>
+              <a href="mailto:halo@latihkarir.id?subject=Request%20Paket%20Kampus%201000%2B%20Poin" class="ki-btn ki-btn--white">Konsultasi Admin &rarr;</a>
+            </div>
+          </article>
         </div>
-        <div class="hero-mini-tile hero-mini-tile--dark">
-          <strong class="tnum" style="font-size:19px;color:var(--lime-400);">100% Refund</strong>
-          <small style="font-size:12.5px;color:#cbd5e1;">Poin kembali otomatis jika error</small>
+      </div>
+
+      <!-- Quiet Single Trust & Payment Bar -->
+      <div class="ki-pr-trust">
+        <div class="ki-pr-trust__methods">
+          <span class="ki-pr-trust__label">Metode Pembayaran</span>
+          <div class="ki-pr-trust__chips">
+            <span>QRIS Instan</span>
+            <span>GoPay</span>
+            <span>ShopeePay</span>
+            <span>Virtual Account</span>
+          </div>
         </div>
-        <div class="hero-mini-tile">
-          <strong class="tnum" style="font-size:19px;">Mulai Rp 15rb</strong>
-          <small style="font-size:12.5px;color:var(--text-secondary);">Sekali bayar tanpa langganan</small>
+        <div class="ki-pr-trust__guarantees">
+          <span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Poin Aktif Selamanya
+          </span>
+          <span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Refund 100% Jika Error
+          </span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- VIEWPORT 2: REF #3 DARK OBSIDIAN PRICING STAGE -->
-  <section class="vp-section vp-atmo-obsidian-mesh" id="paket-poin">
+  <!-- SECTION 2: INTERACTIVE TARIFF LEDGER & LIVE POINT CALCULATOR -->
+  <section class="ki-pr-ledger-sec">
     <div class="container">
-      <div class="pricing-stage-dark">
-        <div class="sec-visual-banner" style="margin-bottom:32px;">
-          <div>
-            <span class="pill pill-dark">PILIH SESUAI KEBUTUHANMU</span>
-            <h2 class="ed-title" style="color:var(--white);margin-bottom:8px;">Paket Poin Fleksibel &amp; Transparan</h2>
-            <p class="ed-sub" style="color:#cbd5e1;margin-bottom:0;">Sekali isi, aktif selamanya. Bayar mudah via QRIS, GoPay, ShopeePay, dan Virtual Account bank Indonesia.</p>
+      <div class="ki-pr-sec-head">
+        <span class="ki-sub-hero__eyebrow">RINCIAN TARIF PER FITUR</span>
+        <h2 class="ki-pr-sec-title">Tahu Persis Biaya Setiap Fitur Sebelum Pakai</h2>
+        <p class="ki-pr-sec-sub">Atur jumlah pemakaian di buku tarif sebelah kiri untuk melihat estimasi poin dan paket paling hemat secara otomatis.</p>
+      </div>
+
+      <div class="ki-pr-ledger-grid">
+        <!-- Left: Interactive Tariff Ledger -->
+        <div class="ki-pr-ledger">
+          <div class="ki-pr-group">
+            <div class="ki-pr-group__head">
+              <span>SELALU GRATIS &middot; 0 POIN</span>
+            </div>
+            <div class="ki-pr-row is-free">
+              <div class="ki-pr-row__info">
+                <strong>Katalog 16.912+ Loker &amp; Pelacak Lamaran</strong>
+                <small>Saring 9 portal resmi, simpan loker &amp; catat jadwal wawancara</small>
+              </div>
+              <span class="ki-spec-pill is-free tnum">0 Poin</span>
+            </div>
+            <div class="ki-pr-row is-free">
+              <div class="ki-pr-row__info">
+                <strong>Buat CV PDF Siap HRD &amp; Surat Lamaran</strong>
+                <small>3 template ATS + draf surat lamaran ID / EN tanpa batas</small>
+              </div>
+              <span class="ki-spec-pill is-free tnum">0 Poin</span>
+            </div>
           </div>
-          <figure class="sec-photo-card">
-            <img src="assets/hero-workspace.jpg" alt="Profesional muda bekerja di kantor modern" loading="lazy" />
-            <figcaption class="sec-photo-badge">Aktif Selamanya &middot; Tanpa Hangus</figcaption>
-          </figure>
+
+          <div class="ki-pr-group">
+            <div class="ki-pr-group__head">
+              <span>FITUR AI &middot; KLIK + / &minus; UNTUK SIMULASI</span>
+            </div>
+
+            <div class="ki-pr-row" data-key="interview" data-pts="100" data-label="Wawancara Video AI">
+              <div class="ki-pr-row__info">
+                <strong>Wawancara Video AI (5 Pertanyaan)</strong>
+                <small>Simulasi tatap muka 2 arah + transkrip live &amp; rapor STAR &middot; <span class="ki-pr-rate tnum">100 Poin / sesi</span></small>
+              </div>
+              <div class="ki-pr-stepper" aria-label="Jumlah sesi Wawancara Video AI">
+                <button type="button" class="ki-pr-step-btn" data-step="-1" aria-label="Kurangi Wawancara Video AI">&minus;</button>
+                <span class="ki-pr-step-val tnum" data-qty>0</span>
+                <button type="button" class="ki-pr-step-btn" data-step="1" aria-label="Tambah Wawancara Video AI">+</button>
+              </div>
+            </div>
+
+            <div class="ki-pr-row" data-key="cv" data-pts="25" data-label="Cek &amp; Bedah CV">
+              <div class="ki-pr-row__info">
+                <strong>Cek &amp; Bedah CV Lengkap</strong>
+                <small>Nilai 4 pilar CV + 30 rekomendasi lowongan paling cocok &middot; <span class="ki-pr-rate tnum">25 Poin / analisis</span></small>
+              </div>
+              <div class="ki-pr-stepper" aria-label="Jumlah analisis Cek dan Bedah CV">
+                <button type="button" class="ki-pr-step-btn" data-step="-1" aria-label="Kurangi Cek dan Bedah CV">&minus;</button>
+                <span class="ki-pr-step-val tnum" data-qty>1</span>
+                <button type="button" class="ki-pr-step-btn" data-step="1" aria-label="Tambah Cek dan Bedah CV">+</button>
+              </div>
+            </div>
+
+            <div class="ki-pr-row" data-key="polish" data-pts="10" data-label="Perbaiki CV / Tips HRD">
+              <div class="ki-pr-row__info">
+                <strong>Perbaiki Kalimat CV / Tips Wawancara</strong>
+                <small>Saran perbaikan kalimat nyata atau bocoran pertanyaan HR &middot; <span class="ki-pr-rate tnum">10 Poin / sesi</span></small>
+              </div>
+              <div class="ki-pr-stepper" aria-label="Jumlah sesi Perbaiki CV atau Tips HRD">
+                <button type="button" class="ki-pr-step-btn" data-step="-1" aria-label="Kurangi Perbaiki CV atau Tips HRD">&minus;</button>
+                <span class="ki-pr-step-val tnum" data-qty>0</span>
+                <button type="button" class="ki-pr-step-btn" data-step="1" aria-label="Tambah Perbaiki CV atau Tips HRD">+</button>
+              </div>
+            </div>
+
+            <div class="ki-pr-row" data-key="search" data-pts="5" data-label="Cari Bahasa Sendiri">
+              <div class="ki-pr-row__info">
+                <strong>Cari Loker Pakai Bahasa Sendiri</strong>
+                <small>Pencarian cerdas berbasis kriteria kalimat sehari-hari &middot; <span class="ki-pr-rate tnum">5 Poin / pencarian</span></small>
+              </div>
+              <div class="ki-pr-stepper" aria-label="Jumlah pencarian Bahasa Sendiri">
+                <button type="button" class="ki-pr-step-btn" data-step="-1" aria-label="Kurangi Cari Bahasa Sendiri">&minus;</button>
+                <span class="ki-pr-step-val tnum" data-qty>0</span>
+                <button type="button" class="ki-pr-step-btn" data-step="1" aria-label="Tambah Cari Bahasa Sendiri">+</button>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <div class="pricing-3" style="color:var(--obsidian-900);">
-          <div class="price-card">
-            <div style="display:flex;justify-content:space-between;align-items:center;">
-              <strong style="font-size:16px;">Paket Starter</strong>
+        <!-- Right: Live Point Estimator Console -->
+        <aside class="ki-pr-calc" id="hargaEstimator" aria-label="Kalkulator Estimasi Poin">
+          <div class="ki-pr-calc__display">
+            <svg class="ki-pr-calc__bg" viewBox="0 0 420 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <g stroke="rgba(255, 255, 255, 0.08)" stroke-width="1" fill="none">
+                <line x1="-20" y1="200" x2="140" y2="0" />
+                <line x1="120" y1="200" x2="280" y2="0" />
+                <line x1="260" y1="200" x2="420" y2="0" />
+                <circle cx="370" cy="34" r="64" />
+                <circle cx="370" cy="34" r="108" />
+              </g>
+            </svg>
+
+            <div class="ki-pr-calc__head">
+              <span class="ki-pr-calc__eyebrow">
+                <span class="ki-pr-calc__dot" aria-hidden="true"></span>
+                SIMULATOR KEBUTUHAN
+              </span>
+              <button type="button" class="ki-pr-calc__reset" id="hargaEstReset">Atur Ulang</button>
             </div>
-            <div class="price-card__amount tnum">Rp 15.000</div>
-            <div style="font-size:13px;font-weight:600;color:var(--text-muted);">30 Poin &middot; Hemat 10%</div>
-            <a href="login.html?intent=pricing" class="btn btn-dark" style="width:100%;">Pilih Paket Ini &rarr;</a>
-            <ul>
-              <li>&#10003; 1x Cek &amp; Bedah CV Lengkap (25 Poin)</li>
-              <li>&#10003; 1x Cari Pakai Bahasa Sendiri</li>
-              <li>&#10003; 30 Rekomendasi Lowongan Cocok</li>
-              <li>&#10003; Poin aktif selamanya</li>
-            </ul>
+
+            <div class="ki-pr-calc__readout">
+              <div>
+                <span class="ki-pr-calc__sublabel">Estimasi Saldo</span>
+                <strong class="ki-pr-calc__total tnum" id="hargaEstTotal">25 Poin</strong>
+              </div>
+              <span class="ki-pr-calc__price-pill tnum" id="hargaEstPrice">Rp 0</span>
+            </div>
+
+            <div class="ki-pr-gauge" aria-hidden="true">
+              <div class="ki-pr-gauge__track">
+                <span class="ki-pr-gauge__fill" id="hargaEstBarFill" style="width:28%;"></span>
+              </div>
+              <div class="ki-pr-gauge__stops">
+                <span class="ki-pr-gauge__stop is-reached" data-tier="30">30 Gratis</span>
+                <span class="ki-pr-gauge__stop" data-tier="70">70 Pejuang</span>
+                <span class="ki-pr-gauge__stop" data-tier="160">160 All-Out</span>
+              </div>
+            </div>
           </div>
 
-          <div class="price-card price-card--lime">
-            <div style="display:flex;justify-content:space-between;align-items:center;">
-              <strong style="font-size:16px;">Paket Pejuang Kerja</strong>
-              <span class="pill" style="background:#FFFFFF;color:#C50000;">Paling Populer</span>
+          <div class="ki-pr-calc__body">
+            <div class="ki-pr-presets" role="group" aria-label="Contoh skenario pemakaian">
+              <button type="button" class="ki-pr-preset is-active" data-preset="trial" data-pts="25">
+                <strong>Coba Gratis</strong>
+                <span class="tnum">25 Poin</span>
+              </button>
+              <button type="button" class="ki-pr-preset" data-preset="apply" data-pts="60">
+                <strong>Siap Lamar</strong>
+                <span class="tnum">60 Poin</span>
+              </button>
+              <button type="button" class="ki-pr-preset" data-preset="interview" data-pts="125">
+                <strong>Full Interview</strong>
+                <span class="tnum">125 Poin</span>
+              </button>
             </div>
-            <div class="price-card__amount tnum">Rp 29.000</div>
-            <div style="font-size:13px;font-weight:600;color:#FFFFFF;">70 Poin &middot; Hemat 26%</div>
-            <a href="login.html?intent=pricing" class="btn btn-dark" style="width:100%;">Pilih Paket Ini &rarr;</a>
-            <ul style="color:var(--obsidian-900);">
-              <li>&#10003; 2x Cek &amp; Bedah CV Lengkap (50 Poin)</li>
-              <li>&#10003; 2x Tips Lolos &amp; Bocoran Wawancara</li>
-              <li>&#10003; Poin otomatis kembali jika error</li>
-              <li>&#10003; Bayar via QRIS, GoPay, ShopeePay &amp; VA</li>
-            </ul>
-          </div>
 
-          <div class="price-card">
-            <div style="display:flex;justify-content:space-between;align-items:center;">
-              <strong style="font-size:16px;">Paket All-Out Karier</strong>
-              <span class="pill pill-lavender">Terhemat</span>
+            <div class="ki-pr-calc__items" id="hargaEstItems">
+              <div class="ki-pr-calc__item">
+                <span class="ki-pr-calc__item-left"><span class="ki-pr-calc__qty tnum">1x</span><span>Cek &amp; Bedah CV</span></span>
+                <strong class="tnum">25 Poin</strong>
+              </div>
             </div>
-            <div class="price-card__amount tnum">Rp 59.000</div>
-            <div style="font-size:13px;font-weight:600;color:var(--text-muted);">160 Poin &middot; Hemat 34%</div>
-            <a href="login.html?intent=pricing" class="btn btn-dark" style="width:100%;">Pilih Paket Ini &rarr;</a>
-            <ul>
-              <li>&#10003; 6x Cek CV untuk Berbagai Posisi</li>
-              <li>&#10003; Susun Ulang CV Otomatis Siap HRD</li>
-              <li>&#10003; Bebas cek kecocokan banyak lowongan</li>
-              <li>&#10003; Poin aktif selamanya</li>
-            </ul>
+
+            <div class="ki-pr-rec-box">
+              <span class="ki-pr-rec-box__label">Rekomendasi Paling Hemat</span>
+              <strong class="ki-pr-rec-box__title" id="hargaEstRec">Bonus Akun Baru (+30 Poin) &middot; Rp 0</strong>
+              <span class="ki-pr-rec-box__remain tnum" id="hargaEstRemain">Sisa +5 Poin tetap aktif selamanya</span>
+            </div>
+
+            <a href="login.html?intent=start" class="ki-btn ki-btn--crimson ki-pr-calc__cta" id="hargaEstCta">Klaim +30 Poin Gratis &rarr;</a>
           </div>
-        </div>
+        </aside>
       </div>
     </div>
   </section>
 
-  <!-- VIEWPORT 3: REF #5 SPEC ROWS (GRATIS VS PAKAI POIN) + SIMULATOR -->
-  <section class="vp-section vp-atmo-lavender-mist">
+  <!-- SECTION 3: FOCUSED BILLING & POINT FAQ -->
+  <section class="ki-pr-faq-sec" id="faq">
     <div class="container">
-      <div class="ed-split-2">
-        <div>
-          <span class="pill pill-lime-soft">RINCIAN BIAYA TRANSPARAN</span>
-          <h2 class="ed-title">Apa yang <span class="hl-lime">Gratis 0 Poin</span> &amp; Apa yang Memakai Poin?</h2>
-          <p class="ed-sub">Kami pisahkan dengan jujur supaya kamu tahu persis fitur mana yang selalu gratis tanpa batas.</p>
+      <div class="ki-pr-faq-grid">
+        <div class="ki-pr-faq-intro">
+          <span class="ki-sub-hero__eyebrow">TANYA JAWAB HARGA &amp; POIN</span>
+          <h2 class="ki-pr-sec-title">Pertanyaan Seputar Poin &amp; Pembayaran</h2>
+          <p class="ki-pr-sec-sub">Semua hal tentang saldo poin, pengembalian otomatis, pembayaran QRIS, dan keamanan data CV pribadimu.</p>
 
-          <figure class="sec-photo-strip">
-            <img src="assets/genz-jobsearch.jpg" alt="Kandidat muda mengecek lowongan dan estimasi poin" loading="lazy" />
-            <figcaption class="sec-photo-badge">Cari Loker 0 Poin Selamanya</figcaption>
-          </figure>
-
-          <div class="point-estimator" id="hargaEstimator" style="background:var(--white);">
-            <div style="font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:0.05em;color:var(--text-muted);">Hitung Kebutuhan Poinmu</div>
-            <div class="est-chips">
-              <button type="button" class="est-chip is-active" data-pts="25">Bedah CV (25 Poin)</button>
-              <button type="button" class="est-chip" data-pts="10">Perbaiki CV (10 Poin)</button>
-              <button type="button" class="est-chip" data-pts="10">Tips Wawancara (10 Poin)</button>
-              <button type="button" class="est-chip" data-pts="5">Bahasa Sendiri (5 Poin)</button>
+          <div class="ki-pr-support-card">
+            <div class="ki-pr-support-card__icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
             </div>
-            <div class="est-summary">
-              <strong class="tnum" id="hargaEstTotal">Total: 25 Poin</strong>
-              <span id="hargaEstNote" style="color:var(--lime-600);font-weight:700;">Gratis dengan +30 Poin Awal!</span>
+            <div class="ki-pr-support-card__body">
+              <strong>Garansi 100% Pengembalian Poin</strong>
+              <p>Jika analisis CV gagal atau sesi wawancara terputus karena kendala sistem, poinmu dikembalikan otomatis dalam hitungan detik.</p>
             </div>
+            <a href="mailto:halo@latihkarir.id" class="ki-btn ki-btn--ghost" style="width:100%;justify-content:center;">Hubungi halo@latihkarir.id</a>
           </div>
         </div>
 
-        <div class="spec-row-list">
-          <div class="spec-row">
-            <div><strong>Cari 16.912+ Lowongan 9 Portal</strong><small>Saring, simpan loker &amp; pantau jadwal wawancara</small></div>
-            <span class="pill pill-lime tnum">0 Poin</span>
-          </div>
-          <div class="spec-row">
-            <div><strong>Buat CV PDF &amp; Surat Lamaran</strong><small>3 tampilan siap HRD + draf surat ID/EN</small></div>
-            <span class="pill pill-lime tnum">0 Poin</span>
-          </div>
-          <div class="spec-row">
-            <div><strong>Cek &amp; Bedah CV Lengkap</strong><small>Nilai 4 bagian + 30 rekomendasi loker cocok</small></div>
-            <span class="pill pill-dark tnum">25 Poin</span>
-          </div>
-          <div class="spec-row">
-            <div><strong>Perbaiki Kalimat CV &amp; Tips Wawancara</strong><small>Saran kalimat nyata &amp; bocoran pertanyaan HR</small></div>
-            <span class="pill pill-lavender tnum">10 Poin</span>
-          </div>
-          <div class="spec-row">
-            <div><strong>Cari Pakai Bahasa Sendiri</strong><small>Pencarian cerdas dengan kalimat sehari-hari</small></div>
-            <span class="pill pill-lavender tnum">5 Poin</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- VIEWPORT 4: MINIMAL HAIRLINE FAQ -->
-  <section class="vp-section vp-atmo-clean-glow" id="faq">
-    <div class="container">
-      <div class="faq-split-layout">
-        <div>
-          <div class="ed-header" style="margin-bottom:20px;">
-            <span class="pill pill-lavender">TANYA JAWAB (FAQ)</span>
-            <h2 class="ed-title">Pertanyaan yang Sering Diajukan</h2>
-          </div>
-          <div class="faq-help-card">
-            <figure class="sec-photo-card" style="height:210px;">
-              <img src="assets/advisor-portrait.jpg" alt="Tim pendukung Karir Info" loading="lazy" />
-              <figcaption class="sec-photo-badge">Garansi 100% Pengembalian Poin</figcaption>
-            </figure>
-            <p>Masih ada pertanyaan seputar sistem poin, pembayaran QRIS, atau cara baca CV PDF/Canva? Tim kami siap membantu.</p>
-            <a href="mailto:halo@karirinfo.id" class="btn btn-outline" style="width:100%;justify-content:center;">Hubungi halo@karirinfo.id</a>
-          </div>
-        </div>
-
-        <div class="faq-minimal" id="faqList">
-          <div class="faq-item">
-            <button type="button" class="faq-q" aria-expanded="true">
+        <div class="ki-pr-faq-list" id="faqList">
+          <div class="ki-pr-faq-item">
+            <button type="button" class="ki-pr-faq-q" aria-expanded="true">
               <span>Apakah mencari lowongan kerja dan membuat surat lamaran benar-benar gratis?</span>
               <span class="faq-toggle-circle">&minus;</span>
             </button>
-            <div class="faq-a">Ya, 100% gratis tanpa biaya poin. Kamu bisa mencari lowongan dari 9 portal resmi, menyimpan lowongan, mencatat progres wawancara, dan menyalin surat lamaran kapan saja.</div>
+            <div class="ki-pr-faq-a">Ya, 100% gratis tanpa biaya poin. Kamu bisa mencari 16.912+ lowongan dari 9 portal resmi, menyimpan loker, memantau progres di Tracker, membuat CV PDF siap HRD, dan menyalin surat lamaran ID/EN kapan saja.</div>
           </div>
-          <div class="faq-item">
-            <button type="button" class="faq-q" aria-expanded="false">
-              <span>Apakah sisa poin punya masa berlaku atau bisa hangus?</span>
-              <span class="faq-toggle-circle">+</span>
-            </button>
-            <div class="faq-a" hidden>Tidak. Poin yang kamu miliki aktif selamanya dan tidak mengenal masa kedaluwarsa ataupun biaya langganan bulanan.</div>
-          </div>
-          <div class="faq-item">
-            <button type="button" class="faq-q" aria-expanded="false">
-              <span>Bagaimana kalau CV PDF dari Canva gagal terbaca sistem?</span>
-              <span class="faq-toggle-circle">+</span>
-            </button>
-            <div class="faq-a" hidden>Sistem kami membaca CV desain Canva dengan akurasi hingga 92%. Jika terjadi kegagalan analisis atau error, poin yang terpotong akan otomatis dikembalikan 100% ke akunmu.</div>
-          </div>
-          <div class="faq-item">
-            <button type="button" class="faq-q" aria-expanded="false">
-              <span>Apakah aman masuk menggunakan akun Google?</span>
-              <span class="faq-toggle-circle">+</span>
-            </button>
-            <div class="faq-a" hidden>Aman. Kami hanya membaca nama dan alamat email untuk membuat akun pribadimu, tidak pernah mengirim email promosi atau mengakses file Google Drive milikmu. File CV bersifat pribadi dan dapat kamu hapus permanen kapan saja dalam 1 klik.</div>
-          </div>
-        </div>
-      </div>
 
-      <div class="campaign-banner" style="margin-top:34px;">
-        <div>
-          <span class="pill pill-lime">MASIH RAGU? COBA DULU GRATIS</span>
-          <h3 style="margin:10px 0 4px;font-size:22px;font-weight:800;">Gunakan +30 Poin Awal Tanpa Perlu Kartu Kredit</h3>
-          <p style="margin:0;color:#cbd5e1;font-size:14px;">Daftar gratis dan lihat langsung kecocokan CV-mu dengan 16.912+ lowongan resmi.</p>
+          <div class="ki-pr-faq-item">
+            <button type="button" class="ki-pr-faq-q" aria-expanded="false">
+              <span>Apakah sisa poin punya masa berlaku atau ada biaya langganan otomatis?</span>
+              <span class="faq-toggle-circle">+</span>
+            </button>
+            <div class="ki-pr-faq-a" hidden>Tidak ada langganan bulanan dan tidak ada penagihan berulang. Poin yang kamu beli atau dapatkan dari bonus aktif selamanya tanpa masa kedaluwarsa.</div>
+          </div>
+
+          <div class="ki-pr-faq-item">
+            <button type="button" class="ki-pr-faq-q" aria-expanded="false">
+              <span>Kenapa Wawancara Video AI memakai 100 Poin per sesi?</span>
+              <span class="faq-toggle-circle">+</span>
+            </button>
+            <div class="ki-pr-faq-a" hidden>Satu sesi Wawancara Video AI mencakup 5 pertanyaan terstruktur dari pewawancara AI, transkrip suara dua arah secara real-time, serta evaluasi lengkap berbasis metode STAR. Membeli Paket All-Out Karier (160 Poin) langsung mencukupi 1x wawancara penuh plus 2x bedah CV.</div>
+          </div>
+
+          <div class="ki-pr-faq-item">
+            <button type="button" class="ki-pr-faq-q" aria-expanded="false">
+              <span>Bagaimana jika CV PDF dari Canva gagal terbaca atau sesi error?</span>
+              <span class="faq-toggle-circle">+</span>
+            </button>
+            <div class="ki-pr-faq-a" hidden>Sistem kami membaca CV desain Canva maupun PDF standar dengan akurasi hingga 92%. Jika terjadi kegagalan pembacaan file atau error sistem, poin yang terpotong otomatis dikembalikan 100% ke saldomu.</div>
+          </div>
+
+          <div class="ki-pr-faq-item">
+            <button type="button" class="ki-pr-faq-q" aria-expanded="false">
+              <span>Apakah aman masuk menggunakan akun Google dan bagaimana privasi file CV?</span>
+              <span class="faq-toggle-circle">+</span>
+            </button>
+            <div class="ki-pr-faq-a" hidden>Aman. Kami hanya membaca nama dan alamat email untuk akun pribadimu, tidak pernah mengirim email spam atau mengakses Google Drive. File CV bersifat privat dan bisa dihapus permanen kapan saja dalam 1 klik.</div>
+          </div>
         </div>
-        <a href="login.html?intent=start" class="btn btn-lime">
-          Mulai Gratis (+30 Poin)
-          <span class="btn-arrow-circle" aria-hidden="true">&rarr;</span>
-        </a>
       </div>
     </div>
   </section>
@@ -417,24 +676,21 @@
           <div class="ki-footer__brand-wrap">
             <a href="index.html" class="ki-footer__brand-link">
               <span class="ki-footer__mark" aria-hidden="true">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
-                  <path d="M5 17L15 7M15 7H8.5M15 7v6.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                  <circle cx="18.5" cy="17.5" r="2.2" fill="currentColor"/>
-                </svg>
+                <img src="assets/svg/lk-icon-borderless.svg" alt="" width="20" height="20" class="lk-brand-icon" />
               </span>
-              <span>Karir Info</span>
+              <span>Latih Karir</span>
             </a>
             <p class="ki-footer__tagline">Portal agregator lowongan kerja resmi dari 9 sumber terverifikasi di Indonesia.</p>
           </div>
 
           <div class="ki-footer__social">
-            <a href="index.html#loker-terbaru" aria-label="Instagram Karir Info">
+            <a href="index.html#loker-terbaru" aria-label="Instagram Latih Karir">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/></svg>
             </a>
-            <a href="index.html#loker-terbaru" aria-label="LinkedIn Karir Info">
+            <a href="index.html#loker-terbaru" aria-label="LinkedIn Latih Karir">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" stroke="currentColor" stroke-width="2"/><rect x="2" y="9" width="4" height="12" stroke="currentColor" stroke-width="2"/><circle cx="4" cy="4" r="2" stroke="currentColor" stroke-width="2"/></svg>
             </a>
-            <a href="mailto:halo@karirinfo.id" aria-label="Email Karir Info">
+            <a href="mailto:halo@latihkarir.id" aria-label="Email Latih Karir">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="2"/><path d="M3 7l9 6 9-6" stroke="currentColor" stroke-width="2"/></svg>
             </a>
           </div>
@@ -466,7 +722,7 @@
             <a href="masukan.html">Beri Masukan</a>
             <a href="harga.html#faq">Tanya Jawab (FAQ)</a>
             <a href="login.html">Masuk dengan Google</a>
-            <a href="mailto:halo@karirinfo.id">halo@karirinfo.id</a>
+            <a href="mailto:halo@latihkarir.id">halo@latihkarir.id</a>
           </div>
 
           <div class="ki-footer__panel">
@@ -487,11 +743,11 @@
         </div>
 
         <!-- Oversized Subtle Editorial Watermark -->
-        <div class="ki-footer__watermark" aria-hidden="true">KARIR INFO</div>
+        <div class="ki-footer__watermark" aria-hidden="true">LATIH KARIR</div>
 
         <!-- Bottom Legal Row -->
         <div class="ki-footer__bottom">
-          <span>&copy; 2026 Karir Info. Seluruh hak cipta dilindungi.</span>
+          <span>&copy; 2026 Latih Karir. Seluruh hak cipta dilindungi.</span>
           <div class="ki-footer__legal">
             <a href="harga.html#faq">Syarat &amp; Ketentuan</a>
             <a href="harga.html#faq">Kebijakan Privasi</a>
@@ -503,12 +759,13 @@
   </footer>
 
   <script src="nav.js"></script>
+  <script src="mobile-app.js?v=20261219-5"></script>
   <script>
     (function () {
-      document.querySelectorAll('#faqList .faq-q').forEach(btn => {
+      document.querySelectorAll('#faqList .ki-pr-faq-q').forEach(btn => {
         btn.addEventListener('click', () => {
           const item = btn.parentElement;
-          const ans = item.querySelector('.faq-a');
+          const ans = item.querySelector('.ki-pr-faq-a');
           const icon = btn.querySelector('.faq-toggle-circle');
           const willOpen = ans.hidden;
           ans.hidden = !willOpen;
@@ -517,25 +774,157 @@
         });
       });
 
-      const estRoot = document.getElementById('hargaEstimator');
-      if (estRoot) {
-        const chips = estRoot.querySelectorAll('.est-chip');
-        const totalEl = document.getElementById('hargaEstTotal');
-        const noteEl = document.getElementById('hargaEstNote');
-        const updateEst = () => {
-          let sum = 0;
-          chips.forEach(c => { if (c.classList.contains('is-active')) sum += Number(c.getAttribute('data-pts')); });
-          if (totalEl) totalEl.textContent = 'Total: ' + sum + ' Poin';
-          if (noteEl) {
-            if (sum === 0) noteEl.textContent = 'Cari loker & surat lamaran selalu 0 Poin';
-            else if (sum <= 30) noteEl.textContent = 'Gratis pakai Bonus +30 Poin Awal!';
-            else if (sum <= 70) noteEl.textContent = 'Pas dengan Paket Pejuang Kerja (70 Poin)';
-            else noteEl.textContent = 'Hemat pakai Paket All-Out (160 Poin)';
+      const rows = Array.from(document.querySelectorAll('.ki-pr-row[data-key]'));
+      const presets = Array.from(document.querySelectorAll('.ki-pr-preset'));
+      const itemsEl = document.getElementById('hargaEstItems');
+      const totalEl = document.getElementById('hargaEstTotal');
+      const priceEl = document.getElementById('hargaEstPrice');
+      const barFillEl = document.getElementById('hargaEstBarFill');
+      const stops = Array.from(document.querySelectorAll('.ki-pr-gauge__stop[data-tier]'));
+      const recEl = document.getElementById('hargaEstRec');
+      const remainEl = document.getElementById('hargaEstRemain');
+      const ctaEl = document.getElementById('hargaEstCta');
+      const resetBtn = document.getElementById('hargaEstReset');
+
+      const state = { interview: 0, cv: 1, polish: 0, search: 0 };
+      const presetMap = {
+        trial: { interview: 0, cv: 1, polish: 0, search: 0 },
+        apply: { interview: 0, cv: 2, polish: 1, search: 0 },
+        interview: { interview: 1, cv: 1, polish: 0, search: 0 }
+      };
+
+      const calcGaugePct = (pts) => {
+        if (pts <= 0) return 0;
+        if (pts <= 30) return Math.round((pts / 30) * 33.33);
+        if (pts <= 70) return Math.round(33.33 + ((pts - 30) / 40) * 33.33);
+        if (pts <= 160) return Math.round(66.66 + ((pts - 70) / 90) * 33.34);
+        return 100;
+      };
+
+      const renderEstimator = () => {
+        let total = 0;
+        const activeRows = [];
+
+        rows.forEach(row => {
+          const key = row.getAttribute('data-key');
+          const pts = Number(row.getAttribute('data-pts')) || 0;
+          const label = row.getAttribute('data-label') || '';
+          const qty = state[key] || 0;
+          const qtyEl = row.querySelector('[data-qty]');
+          const decBtn = row.querySelector('[data-step="-1"]');
+
+          if (qtyEl) qtyEl.textContent = String(qty);
+          if (decBtn) decBtn.disabled = qty <= 0;
+          row.classList.toggle('is-selected', qty > 0);
+
+          if (qty > 0) {
+            const sub = qty * pts;
+            total += sub;
+            activeRows.push({ label, qty, sub });
           }
-        };
-        chips.forEach(c => c.addEventListener('click', () => { c.classList.toggle('is-active'); updateEst(); }));
-        updateEst();
+        });
+
+        presets.forEach(p => {
+          const key = p.getAttribute('data-preset');
+          const target = presetMap[key];
+          const isMatch = target && Object.keys(target).every(k => target[k] === state[k]);
+          p.classList.toggle('is-active', Boolean(isMatch));
+        });
+
+        if (itemsEl) {
+          if (activeRows.length === 0) {
+            itemsEl.innerHTML = '<div class="ki-pr-calc__empty">Belum ada fitur AI dipilih. Pencarian loker &amp; surat lamaran tetap <strong>0 Poin</strong>.</div>';
+          } else {
+            itemsEl.innerHTML = activeRows.map(r => (
+              '<div class="ki-pr-calc__item">' +
+              '<span class="ki-pr-calc__item-left"><span class="ki-pr-calc__qty tnum">' + r.qty + 'x</span><span>' + r.label + '</span></span>' +
+              '<strong class="tnum">' + r.sub + ' Poin</strong>' +
+              '</div>'
+            )).join('');
+          }
+        }
+
+        if (totalEl) totalEl.textContent = total + ' Poin';
+        if (barFillEl) barFillEl.style.width = calcGaugePct(total) + '%';
+        stops.forEach(s => {
+          const tier = Number(s.getAttribute('data-tier')) || 0;
+          const reached = (tier === 30 && total > 0) || (tier === 70 && total > 30) || (tier === 160 && total > 70);
+          s.classList.toggle('is-reached', reached);
+        });
+
+        if (recEl && remainEl && ctaEl) {
+          if (total === 0) {
+            if (priceEl) priceEl.textContent = 'Rp 0';
+            recEl.textContent = 'Gratis Selamanya \u00b7 Rp 0';
+            remainEl.textContent = 'Cari loker, tracker & CV ATS PDF tanpa poin';
+            ctaEl.textContent = 'Mulai Gratis (+30 Poin) \u2192';
+            ctaEl.href = 'login.html?intent=start';
+          } else if (total <= 30) {
+            const left = 30 - total;
+            if (priceEl) priceEl.textContent = 'Rp 0';
+            recEl.textContent = 'Bonus Akun Baru (+30 Poin) \u00b7 Rp 0';
+            remainEl.textContent = 'Sisa +' + left + ' Poin tetap aktif selamanya';
+            ctaEl.textContent = 'Klaim +30 Poin Gratis \u2192';
+            ctaEl.href = 'login.html?intent=start';
+          } else if (total <= 70) {
+            const left = 70 - total;
+            if (priceEl) priceEl.textContent = 'Rp 29.000';
+            recEl.textContent = 'Paket Pejuang Kerja \u00b7 70 Poin (Rp 29.000)';
+            remainEl.textContent = 'Sisa +' + left + ' Poin tetap aktif selamanya';
+            ctaEl.textContent = 'Pilih Paket Pejuang Kerja \u2192';
+            ctaEl.href = 'poin.html';
+          } else if (total <= 160) {
+            const left = 160 - total;
+            if (priceEl) priceEl.textContent = 'Rp 59.000';
+            recEl.textContent = 'Paket All-Out Karier \u00b7 160 Poin (Rp 59.000)';
+            remainEl.textContent = 'Sisa +' + left + ' Poin tetap aktif selamanya';
+            ctaEl.textContent = 'Pilih Paket All-Out Karier \u2192';
+            ctaEl.href = 'poin.html';
+          } else if (total <= 350) {
+            const left = 350 - total;
+            if (priceEl) priceEl.textContent = 'Hubungi Admin';
+            recEl.textContent = 'Paket Pro Intensif \u00b7 350 Poin (Via Admin)';
+            remainEl.textContent = 'Sisa +' + left + ' Poin \u00b7 aktivasi dibantu admin';
+            ctaEl.textContent = 'Hubungi Admin (350 Poin) \u2192';
+            ctaEl.href = 'mailto:halo@latihkarir.id?subject=Request%20Paket%20Pro%20Intensif%20350%20Poin';
+          } else {
+            if (priceEl) priceEl.textContent = 'Custom';
+            recEl.textContent = 'Paket Kampus & Custom \u00b7 1.000+ Poin';
+            remainEl.textContent = 'Kebutuhan > 350 Poin dibantu langsung oleh admin';
+            ctaEl.textContent = 'Konsultasi Admin (Custom) \u2192';
+            ctaEl.href = 'mailto:halo@latihkarir.id?subject=Request%20Paket%20Kampus%201000%2B%20Poin';
+          }
+        }
+      };
+
+      rows.forEach(row => {
+        const key = row.getAttribute('data-key');
+        row.querySelectorAll('.ki-pr-step-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const delta = Number(btn.getAttribute('data-step')) || 0;
+            state[key] = Math.max(0, Math.min(20, (state[key] || 0) + delta));
+            renderEstimator();
+          });
+        });
+      });
+
+      presets.forEach(p => {
+        p.addEventListener('click', () => {
+          const target = presetMap[p.getAttribute('data-preset')];
+          if (!target) return;
+          Object.keys(state).forEach(k => { state[k] = target[k] || 0; });
+          renderEstimator();
+        });
+      });
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          Object.keys(state).forEach(k => { state[k] = 0; });
+          renderEstimator();
+        });
       }
+
+      renderEstimator();
     })();
   </script>
 </body>

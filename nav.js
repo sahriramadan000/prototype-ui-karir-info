@@ -29,7 +29,7 @@
 
   function setAuth(user) {
     const cleanName = (user.name || '').trim() || (user.email ? user.email.split('@')[0] : 'Pengguna');
-    const cleanEmail = (user.email || '').trim() || 'pengguna@karirinfo.id';
+    const cleanEmail = (user.email || '').trim() || 'pengguna@latihkarir.id';
     const next = {
       name: cleanName,
       email: cleanEmail,
@@ -60,6 +60,11 @@
 
   function updateHeaderAuth() {
     const user = getAuth();
+    // Hide Tracker link in main nav when guest to prevent confusion with Tersimpan
+    document.querySelectorAll('.dl-links a[href="tracker.html"]').forEach(link => {
+      link.hidden = !user;
+    });
+
     const navRight = document.querySelector('.dl-nav__right');
     if (navRight) {
       const savedBtn = navRight.querySelector('.dl-nav-saved');
@@ -82,23 +87,50 @@
             '</svg>' +
             '<span class="tnum" id="dlNavPointsVal">' + escHtml(user.points) + ' Poin</span>' +
           '</a>' +
-          '<a href="admin.html" class="dl-nav-admin" title="Executive Control Center Admin">Admin</a>' +
-          '<a href="profil.html" class="dl-nav-profile" title="Profil &amp; Pengaturan Akun (' + escHtml(user.email) + ')">' +
-            '<span class="dl-nav-avatar">' + escHtml(user.initials) + '</span>' +
-            '<span class="dl-nav-uname">' + escHtml(user.name) + '</span>' +
-          '</a>' +
-          '<button type="button" class="dl-nav-logout" id="dlLogoutBtn" title="Keluar dari akun">' +
-            '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
-              '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>' +
-            '</svg>' +
-            '<span>Keluar</span>' +
-          '</button>';
+          '<div class="dl-user-menu" id="dlUserMenu">' +
+            '<button type="button" class="dl-nav-profile" id="dlUserMenuBtn" aria-expanded="false" aria-haspopup="menu" title="Menu Akun (' + escHtml(user.email) + ')">' +
+              '<span class="dl-nav-avatar">' + escHtml(user.initials) + '</span>' +
+              '<span class="dl-nav-uname">' + escHtml(user.name) + '</span>' +
+              '<svg class="dl-nav-chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
+                '<path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>' +
+              '</svg>' +
+            '</button>' +
+            '<div class="dl-user-dropdown" id="dlUserDropdown" role="menu" hidden>' +
+              '<div class="dl-user-dropdown__head">' +
+                '<strong>' + escHtml(user.name) + '</strong>' +
+                '<small>' + escHtml(user.email) + '</small>' +
+              '</div>' +
+              '<a href="profil.html" class="dl-user-dropdown__item" role="menuitem">Profil &amp; Preferensi</a>' +
+              '<a href="tracker.html" class="dl-user-dropdown__item" role="menuitem">Pelacak Lamaran (Tracker)</a>' +
+              '<a href="wawancara.html" class="dl-user-dropdown__item" role="menuitem">Latihan Wawancara AI</a>' +
+              '<a href="poin.html" class="dl-user-dropdown__item" role="menuitem">Dompet Poin &amp; Check-In</a>' +
+              '<a href="admin.html" class="dl-user-dropdown__item" role="menuitem">Admin Control Center</a>' +
+              '<hr class="dl-user-dropdown__sep" />' +
+              '<button type="button" class="dl-user-dropdown__logout" id="dlLogoutBtn" role="menuitem">' +
+                '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
+                  '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>' +
+                '</svg>' +
+                '<span>Keluar dari Akun</span>' +
+              '</button>' +
+            '</div>' +
+          '</div>';
 
         const mobileToggleBtn = navRight.querySelector('.dl-mobile-toggle');
         if (mobileToggleBtn) {
           navRight.insertBefore(authWrap, mobileToggleBtn);
         } else {
           navRight.appendChild(authWrap);
+        }
+
+        const menuBtn = authWrap.querySelector('#dlUserMenuBtn');
+        const menuDrop = authWrap.querySelector('#dlUserDropdown');
+        if (menuBtn && menuDrop) {
+          menuBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const willOpen = menuDrop.hidden;
+            menuDrop.hidden = !willOpen;
+            menuBtn.setAttribute('aria-expanded', String(willOpen));
+          });
         }
 
         const logoutBtn = authWrap.querySelector('#dlLogoutBtn');
@@ -208,6 +240,12 @@
     if (!e.target.closest('[data-dropdown]')) {
       closeAllDropdowns(null);
     }
+    if (!e.target.closest('#dlUserMenu')) {
+      const dd = document.getElementById('dlUserDropdown');
+      const btn = document.getElementById('dlUserMenuBtn');
+      if (dd) dd.hidden = true;
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+    }
 
     // Auth gate for Cek CV AI, Tracker, Poin, Profil, and Admin links when user is not signed in
     const cvLink = e.target.closest('a[href]');
@@ -238,6 +276,10 @@
     if (e.key === 'Escape') {
       closeAllDropdowns(null);
       setMobileOpen(false);
+      const dd = document.getElementById('dlUserDropdown');
+      const btn = document.getElementById('dlUserMenuBtn');
+      if (dd) dd.hidden = true;
+      if (btn) btn.setAttribute('aria-expanded', 'false');
     }
   });
 

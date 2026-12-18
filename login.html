@@ -2,9 +2,12 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Masuk atau Daftar Akun — Karir Info</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Masuk atau Daftar Akun — Latih Karir</title>
+  <link rel="icon" type="image/svg+xml" href="assets/svg/favicon.svg" />
+  <link rel="apple-touch-icon" href="assets/png-hd/app-icon-192.png" />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="mobile-tablet.css?v=20261219-5" />
 </head>
 <body class="auth-body">
 
@@ -16,16 +19,13 @@
   <!-- Clean Floating Split-Card Showcase Shell -->
   <main class="auth-modal-shell">
     <!-- Left Clean Auth Pane -->
-    <section class="auth-left-pane" aria-label="Masuk dan Daftar Akun Karir Info">
+    <section class="auth-left-pane" aria-label="Masuk dan Daftar Akun Latih Karir">
       <div class="auth-left-top">
         <a href="index.html" class="auth-brand-link">
           <span class="auth-brand-link__mark" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-              <path d="M5 17L15 7M15 7H8.5M15 7v6.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-              <circle cx="18.5" cy="17.5" r="2.2" fill="currentColor"/>
-            </svg>
+            <img src="assets/svg/lk-icon-borderless-dark.svg" alt="" width="19" height="19" class="lk-brand-icon" />
           </span>
-          <span>Karir Info</span>
+          <span>Latih Karir</span>
         </a>
         <a href="index.html" class="auth-back-link">&larr; Beranda</a>
       </div>
@@ -40,7 +40,7 @@
         </div>
 
         <div id="kiPrimaryAuthView">
-        <h1 class="auth-card__title auth-card__title--compact" id="kiAuthHeading">Masuk ke Karir Info</h1>
+        <h1 class="auth-card__title auth-card__title--compact" id="kiAuthHeading">Masuk ke Latih Karir</h1>
         <p class="auth-subtitle-clean">Satu akun untuk AI CV Review &amp; lamar kerja lebih cepat.</p>
 
         <!-- Clean 2-Tab Switcher: Masuk | Daftar Akun -->
@@ -155,7 +155,7 @@
         <div class="ki-auth-subview" id="kiForgotView" hidden>
           <span class="ki-auth-subview__badge">ATUR ULANG SANDI</span>
           <h1 class="auth-card__title auth-card__title--compact">Lupa Kata Sandi?</h1>
-          <p class="auth-subtitle-clean">Masukkan email akun Karir Info kamu. Kami akan mengirimkan tautan aman untuk membuat kata sandi baru.</p>
+          <p class="auth-subtitle-clean">Masukkan email akun Latih Karir kamu. Kami akan mengirimkan tautan aman untuk membuat kata sandi baru.</p>
 
           <div class="ki-auth-feedback" id="kiForgotFeedback" hidden></div>
 
@@ -231,7 +231,7 @@
     </section>
 
     <!-- Right Editorial Photo Stage with Inverted White Cutout -->
-    <aside class="auth-right-pane" aria-label="Sorotan Ekosistem Karir Info">
+    <aside class="auth-right-pane" aria-label="Sorotan Ekosistem Latih Karir">
       <div class="auth-photo-stage">
         <img src="assets/login-journey.jpg" alt="Kandidat muda profesional di gedung perkantoran Jakarta" class="auth-photo-stage__img" />
         <div class="auth-photo-stage__scrim" aria-hidden="true"></div>
@@ -245,12 +245,9 @@
 
         <div class="auth-photo-brand">
           <span class="auth-brand-link__mark" aria-hidden="true">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
-              <path d="M5 17L15 7M15 7H8.5M15 7v6.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-              <circle cx="18.5" cy="17.5" r="2.2" fill="currentColor"/>
-            </svg>
+            <img src="assets/svg/lk-icon-borderless-dark.svg" alt="" width="19" height="19" class="lk-brand-icon" />
           </span>
-          <span>Karir Info</span>
+          <span>Latih Karir</span>
         </div>
 
         <div class="auth-photo-overlay">
@@ -276,6 +273,7 @@
   </main>
 
   <script src="nav.js"></script>
+  <script src="mobile-app.js?v=20261219-5"></script>
   <script>
     (function () {
       const params = new URLSearchParams(window.location.search);
@@ -287,7 +285,7 @@
         'tracker.html': '<strong>Pelacak Lamaran (Tracker)</strong>',
         'poin.html': '<strong>Dompet Poin &amp; Check-In</strong>',
         'profil.html': '<strong>Profil &amp; Pengaturan Akun</strong>',
-        'admin.html': '<strong>Dashboard Admin Karir Info</strong>'
+        'admin.html': '<strong>Dashboard Admin Latih Karir</strong>'
       };
       if (noticeEl && nextParam && noticeLabels[nextParam]) {
         const span = noticeEl.querySelector('span');
@@ -336,7 +334,7 @@
         formLogin.hidden = !isLogin;
         formReg.hidden = isLogin;
         if (headingEl) {
-          headingEl.textContent = isLogin ? 'Masuk ke Karir Info' : 'Buat Akun Baru';
+          headingEl.textContent = isLogin ? 'Masuk ke Latih Karir' : 'Buat Akun Baru';
         }
         clearFeedback();
       }

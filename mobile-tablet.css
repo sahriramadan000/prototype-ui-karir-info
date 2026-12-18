@@ -1,0 +1,3275 @@
+/* ==========================================================================
+   KARIR INFO — ADAPTIVE MOBILE & TABLET EDITORIAL APP SHELL
+   Architecture: 1 Codebase, 3 Tailored Experiences
+     - Desktop (> 1120px)    : 100% Untouched (Preserves Existing Web UI/UX)
+     - Tablet (769–1120px)   : Compact Top Nav, 2-Pane Split, Slide-Over Filter,
+                               Horizontal Snap-Scroll Kanban
+     - Mobile (<= 768px)     : Sculptural Floating Bottom Dock, Compact App Bar,
+                               Bottom Sheet Drawers, Sticky Conversion Docks
+   Design DNA: Crimson Editorial (#C50000/#E70000) + Pure White (#FFFFFF)
+               + Cool Light Gray (#F3F4F6) + Obsidian Ink (#141414)
+   ========================================================================== */
+
+:root {
+  --ki-m-crimson: #C50000;
+  --ki-m-crimson-bright: #E70000;
+  --ki-m-crimson-soft: #FFF5F4;
+  --ki-m-crimson-border: #FCD5D5;
+  --ki-m-obsidian: #141414;
+  --ki-m-surface: #FFFFFF;
+  --ki-m-canvas: #F3F4F6;
+  --ki-m-hairline: #E4E6EB;
+  --ki-m-muted: #6B7280;
+  --ki-m-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ki-m-dock-h: 72px;
+  --ki-m-safe-b: env(safe-area-inset-bottom, 0px);
+}
+
+/* ==========================================================================
+   0. DESKTOP GUARD — Hide Mobile/Tablet-Only App Components Above 1120px
+   ========================================================================== */
+.ki-mb-dock,
+.ki-mb-applydock,
+.ki-mb-seg,
+.ki-mb-filterbar,
+.ki-mb-cv-preview-fab,
+.ki-mb-cv-jumps,
+.ki-mb-auth-banner,
+.ki-mb-kcard-act,
+.ki-sheet-backdrop,
+.ki-sheet,
+.ki-rail-sheet-head,
+.ki-rail-sheet-foot,
+.ki-cv-sheet-head {
+  display: none;
+}
+
+.ki-srail {
+  display: contents;
+}
+
+.ki-srail__btn {
+  display: none !important;
+}
+
+.ki-mb-detail-share,
+.ki-mb-iv-more-btn {
+  display: none;
+}
+
+.ki-rail-sheet-scroll,
+.ki-footer__col-links {
+  display: contents;
+}
+
+/* Global Contrast Polish (Matches Signature Crimson Editorial System) */
+.ki-subpage .hero-campus-dark .ed-hero-stage__title span {
+  display: inline-block;
+  background: #FFFFFF;
+  color: #C50000;
+  padding: 1px 11px 3px;
+  border-radius: 10px;
+  line-height: 1.12;
+}
+
+/* Clip decorative background SVGs / blurred auth backdrop so they never exceed viewport bounds */
+.auth-backdrop {
+  overflow: hidden !important;
+}
+
+.ki-cv-score-card,
+.ki-cv-upload-dock {
+  overflow: hidden !important;
+}
+/* ==========================================================================
+   1. SHARED TABLET & MOBILE ENGINE (<= 1120px)
+   ========================================================================== */
+@media (max-width: 1120px) {
+  html,
+  body {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .container {
+    width: 100%;
+    padding: 0 24px;
+  }
+
+  /* Smooth scrollbars on horizontal snap rails */
+  .ki-snap-x {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .ki-snap-x::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Lock scroll when an editorial sheet or drawer is open */
+  body.ki-sheet-open {
+    overflow: hidden;
+    touch-action: none;
+  }
+
+  /* ------------------------------------------------------------------------
+     1A. EDITORIAL SHEET & DRAWER SYSTEM (Shared by Hub, Filter, Stage, CV)
+     ------------------------------------------------------------------------ */
+  .ki-sheet-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 1200;
+    background: rgba(20, 20, 20, 0.52);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 220ms var(--ki-m-spring);
+  }
+
+  .ki-sheet-backdrop.is-open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .ki-sheet {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1210;
+    max-height: 88dvh;
+    background: var(--ki-m-surface);
+    border-radius: 26px 26px 0 0;
+    border-top: 1px solid rgba(20, 20, 20, 0.08);
+    box-shadow: 0 -20px 60px rgba(20, 20, 20, 0.24);
+    transform: translateY(104%);
+    transition: transform 280ms var(--ki-m-spring);
+    overflow: hidden;
+    padding-bottom: var(--ki-m-safe-b);
+  }
+
+  .ki-sheet.is-open {
+    transform: translateY(0);
+  }
+
+  .ki-sheet__handle {
+    width: 40px;
+    height: 4px;
+    border-radius: 9999px;
+    background: #D4D6DC;
+    margin: 10px auto 4px;
+    flex-shrink: 0;
+  }
+
+  .ki-sheet__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 20px 14px;
+    border-bottom: 1px solid var(--ki-m-hairline);
+    flex-shrink: 0;
+  }
+
+  .ki-sheet__title-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .ki-sheet__eyebrow {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ki-m-crimson);
+  }
+
+  .ki-sheet__title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--ki-m-obsidian);
+  }
+
+  .ki-sheet__close {
+    width: 36px;
+    height: 36px;
+    border-radius: 9999px;
+    border: 1px solid var(--ki-m-hairline);
+    background: var(--ki-m-canvas);
+    color: var(--ki-m-obsidian);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 160ms ease, transform 160ms ease;
+  }
+
+  .ki-sheet__close:active {
+    transform: scale(0.94);
+    background: #E5E7EB;
+  }
+
+  .ki-sheet__body {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 16px 20px 20px;
+  }
+
+  /* Hub Sheet User Card */
+  .ki-hub-user {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: 18px;
+    background: var(--ki-m-obsidian);
+    color: #FFFFFF;
+    margin-bottom: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .ki-hub-user::after {
+    content: "";
+    position: absolute;
+    right: -24px;
+    top: -24px;
+    width: 96px;
+    height: 96px;
+    border-radius: 9999px;
+    background: radial-gradient(circle, rgba(231, 0, 0, 0.36) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .ki-hub-user__left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .ki-hub-user__avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #E70000 0%, #C50000 100%);
+    color: #FFFFFF;
+    font-weight: 800;
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .ki-hub-user__meta {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .ki-hub-user__meta strong {
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ki-hub-user__meta span {
+    font-size: 12px;
+    color: #A1A1AA;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ki-hub-user__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 14px;
+    border-radius: 9999px;
+    background: var(--ki-m-crimson-bright);
+    color: #FFFFFF;
+    font-size: 12.5px;
+    font-weight: 800;
+    white-space: nowrap;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Hub Sheet Grid of Menu Tiles */
+  .ki-hub-sec-label {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ki-m-muted);
+    margin: 0 0 10px;
+  }
+
+  .ki-hub-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .ki-hub-tile {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 13px 14px;
+    border-radius: 16px;
+    border: 1px solid var(--ki-m-hairline);
+    background: var(--ki-m-surface);
+    color: var(--ki-m-obsidian);
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 160ms ease, background 160ms ease, transform 140ms ease;
+  }
+
+  .ki-hub-tile:active {
+    transform: scale(0.98);
+    background: var(--ki-m-canvas);
+  }
+
+  .ki-hub-tile.is-current {
+    border-color: var(--ki-m-crimson);
+    background: var(--ki-m-crimson-soft);
+  }
+
+  .ki-hub-tile__ico {
+    width: 34px;
+    height: 34px;
+    border-radius: 11px;
+    background: var(--ki-m-canvas);
+    color: var(--ki-m-obsidian);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .ki-hub-tile.is-current .ki-hub-tile__ico {
+    background: var(--ki-m-crimson);
+    color: #FFFFFF;
+  }
+
+  .ki-hub-tile__txt {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .ki-hub-tile__txt strong {
+    font-size: 13.5px;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+  }
+
+  .ki-hub-tile__txt small {
+    font-size: 11.5px;
+    color: var(--ki-m-muted);
+    line-height: 1.3;
+  }
+
+  .ki-hub-logout {
+    width: 100%;
+    height: 44px;
+    border-radius: 14px;
+    border: 1px solid #FECACA;
+    background: #FFF5F5;
+    color: #B91C1C;
+    font-size: 13.5px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+  }
+
+  /* Stage Picker Sheet (Tracker) */
+  .ki-stage-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ki-stage-opt {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: 15px;
+    border: 1px solid var(--ki-m-hairline);
+    background: #FFFFFF;
+    color: var(--ki-m-obsidian);
+    font-size: 14.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 140ms ease, border-color 140ms ease;
+  }
+
+  .ki-stage-opt:active {
+    transform: scale(0.985);
+  }
+
+  .ki-stage-opt.is-selected {
+    border-color: var(--ki-m-crimson);
+    background: var(--ki-m-crimson-soft);
+    color: var(--ki-m-crimson);
+    font-weight: 800;
+  }
+
+  .ki-stage-opt__left {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .ki-stage-opt__dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 9999px;
+    background: #9CA3AF;
+  }
+
+  .ki-stage-opt[data-stage="Disimpan"] .ki-stage-opt__dot { background: #6B7280; }
+  .ki-stage-opt[data-stage="Dilamar"] .ki-stage-opt__dot { background: #C50000; }
+  .ki-stage-opt[data-stage="Wawancara"] .ki-stage-opt__dot { background: #D97706; }
+  .ki-stage-opt[data-stage="Penawaran"] .ki-stage-opt__dot { background: #16A34A; }
+  .ki-stage-opt[data-stage="Ditolak"] .ki-stage-opt__dot { background: #991B1B; }
+
+  /* ------------------------------------------------------------------------
+     1B. INDEX.HTML — FILTER DRAWER (Slide-Over on Tablet, Sheet on Mobile)
+     ------------------------------------------------------------------------ */
+  .ki-mb-filterbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    padding: 10px 0;
+    position: sticky;
+    top: 64px;
+    z-index: 60;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--ki-m-hairline);
+  }
+
+  /* Eliminate double sticky bar overlap below 1120px — replaced by compact Search button inside Filter Bar */
+  .ki-sticky-search {
+    display: none !important;
+  }
+
+  .ki-mb-search-jump {
+    width: 38px;
+    height: 38px;
+    border-radius: 9999px;
+    border: 1px solid var(--ki-m-hairline);
+    background: #FFFFFF;
+    color: var(--ki-m-obsidian);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    cursor: pointer;
+    transition: transform 140ms ease, border-color 140ms ease, color 140ms ease;
+  }
+
+  .ki-mb-search-jump:active {
+    transform: scale(0.94);
+    border-color: var(--ki-m-crimson);
+    color: var(--ki-m-crimson);
+  }
+
+  .ki-mb-filter-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 38px;
+    padding: 0 14px;
+    border-radius: 9999px;
+    border: 1.5px solid var(--ki-m-obsidian);
+    background: var(--ki-m-obsidian);
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 800;
+    white-space: nowrap;
+    flex-shrink: 0;
+    cursor: pointer;
+    transition: transform 140ms ease, background 140ms ease;
+  }
+
+  .ki-mb-filter-trigger:active {
+    transform: scale(0.96);
+  }
+  .ki-mb-filter-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 19px;
+    height: 19px;
+    padding: 0 5px;
+    border-radius: 9999px;
+    background: var(--ki-m-crimson-bright);
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 800;
+  }
+
+  .ki-mb-filter-badge[hidden] {
+    display: none !important;
+  }
+
+  .ki-mb-cat-strip {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    flex: 1 1 auto;
+    min-width: 0;
+    padding-right: 4px;
+  }
+
+  .ki-mb-cat-strip::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ki-mb-cat-chip {
+    height: 36px;
+    padding: 0 13px;
+    border-radius: 9999px;
+    border: 1px solid var(--ki-m-hairline);
+    background: var(--ki-m-canvas);
+    color: var(--ki-m-obsidian);
+    font-size: 12.5px;
+    font-weight: 700;
+    white-space: nowrap;
+    flex-shrink: 0;
+    cursor: pointer;
+    transition: background 150ms ease, color 150ms ease, border-color 150ms ease;
+  }
+
+  .ki-mb-cat-chip.is-active {
+    background: var(--ki-m-crimson-soft);
+    border-color: var(--ki-m-crimson);
+    color: var(--ki-m-crimson);
+    font-weight: 800;
+  }
+
+  /* Transform .ki-explorer__rail into an interactive slide-over drawer (Tablet) / bottom sheet (Mobile) */
+  .ki-explorer {
+    grid-template-columns: 1fr !important;
+  }
+
+  .ki-explorer__rail {
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: min(380px, 90vw);
+    z-index: 1220;
+    background: #FFFFFF;
+    padding: 0 !important;
+    margin: 0 !important;
+    border-radius: 0 24px 24px 0;
+    box-shadow: 24px 0 60px rgba(20, 20, 20, 0.24);
+    display: flex !important;
+    flex-direction: column;
+    overflow: hidden;
+    transform: translateX(-106%);
+    transition: transform 280ms var(--ki-m-spring);
+  }
+
+  .ki-explorer__rail.is-drawer-open {
+    transform: translateX(0);
+  }
+
+  .ki-rail-sheet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--ki-m-hairline);
+    background: #FFFFFF;
+    flex-shrink: 0;
+  }
+
+  .ki-rail-sheet-head strong {
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--ki-m-obsidian);
+  }
+
+  .ki-rail-sheet-scroll {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .ki-explorer__rail .ki-rail-box {
+    border: 1px solid var(--ki-m-hairline);
+    border-radius: 16px;
+    padding: 14px;
+    background: #FFFFFF;
+    box-shadow: none;
+  }
+
+  .ki-rail-sheet-foot {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 20px calc(12px + var(--ki-m-safe-b));
+    border-top: 1px solid var(--ki-m-hairline);
+    background: #FFFFFF;
+    flex-shrink: 0;
+  }
+
+  .ki-rail-sheet-reset {
+    height: 44px;
+    padding: 0 16px;
+    border-radius: 9999px;
+    border: 1px solid var(--ki-m-hairline);
+    background: var(--ki-m-canvas);
+    color: var(--ki-m-obsidian);
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .ki-rail-sheet-apply {
+    flex: 1;
+    height: 44px;
+    padding: 0 18px;
+    border-radius: 9999px;
+    border: 0;
+    background: linear-gradient(135deg, #E70000 0%, #C50000 100%);
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(197, 0, 0, 0.28);
+  }
+
+  /* Admin Sidebar Workspace (Latih Karir): Keep horizontal nav strictly contained within viewport */
+  .ki-adm-shell {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .ki-adm-shell > * {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .ki-adm-sidebar {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+  }
+
+  .ki-adm-nav {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .ki-adm-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ki-adm-nav-group {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-shrink: 0 !important;
+    gap: 6px;
+  }
+
+  /* ------------------------------------------------------------------------
+     1C. ADMIN & DATA TABLES — Sticky First Column + Smooth Horizontal Cue
+     ------------------------------------------------------------------------ */
+  .ki-adm-tabs {
+    display: flex;
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 6px;
+    padding: 6px 0;
+    position: sticky;
+    top: 64px;
+    z-index: 45;
+    background: rgba(243, 244, 246, 0.94);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  .ki-adm-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ki-adm-tab {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .ki-adm-table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    position: relative;
+  }
+
+  .ki-adm-table th:first-child,
+  .ki-adm-table td:first-child {
+    position: sticky;
+    left: 0;
+    background: #FFFFFF;
+    z-index: 2;
+    box-shadow: 4px 0 10px -6px rgba(20, 20, 20, 0.14);
+  }
+
+  .ki-adm-table thead th:first-child {
+    background: #F8F9FA;
+    z-index: 3;
+  }
+}
+
+/* ==========================================================================
+   2. TABLET-SPECIFIC ADAPTIVE REFINEMENTS (769px – 1120px)
+   ========================================================================== */
+@media (min-width: 861px) and (max-width: 1120px) {
+  /* Restore crisp compact horizontal nav on Tablet Landscape (861–1120px) */
+  .dl-links {
+    display: inline-flex !important;
+    gap: 14px;
+  }
+
+  .dl-link {
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  .dl-mobile-toggle {
+    display: none !important;
+  }
+
+  .dl-nav-saved:not([style*="display: none"]) {
+    display: inline-flex !important;
+    padding: 0 10px;
+    font-size: 12.5px;
+  }
+
+  .dl-nav__right:has(.dl-nav-auth) .dl-nav-saved,
+  .dl-nav__right:has(.dl-nav-auth) .dl-nav-cta {
+    display: none !important;
+  }
+
+  .dl-nav-auth {
+    gap: 6px;
+  }
+
+  .dl-nav-uname {
+    max-width: 96px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 860px) {
+  /* Hide desktop horizontal nav links below 860px (handled by Hub Sheet & Mobile Bottom Dock) */
+  .dl-links {
+    display: none !important;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 860px) {
+  /* Tablet Portrait (768–860px): Keep Saved counter (guest) and Points badge (logged-in) visible */
+  .dl-nav-saved:not([style*="display: none"]) {
+    display: inline-flex !important;
+    padding: 0 10px;
+  }
+
+  .dl-nav-points {
+    display: inline-flex !important;
+  }
+
+  .dl-nav__right:has(.dl-nav-auth) .dl-nav-saved,
+  .dl-nav__right:has(.dl-nav-auth) .dl-nav-cta {
+    display: none !important;
+  }
+
+  .dl-nav-saved > span:first-of-type {
+    display: none;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1120px) {
+  .ki-topbar__inner {
+    flex-wrap: nowrap !important;
+    gap: 12px;
+  }
+
+  .ki-topbar__msg {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    flex: 1 1 auto;
+    overflow: hidden;
+  }
+
+  .ki-topbar__msg > span:not(.ki-topbar__tag) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    min-width: 0;
+  }
+
+  .ki-topbar__meta {
+    display: none !important;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1120px) {
+  /* Index Feed: Spacious 2-Column Job Grid on Tablet */
+  .ki-explorer__feed .ki-jobs-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 16px;
+  }
+
+  .ki-hero-v2__grid {
+    grid-template-columns: 1fr !important;
+    gap: 24px;
+  }
+
+  .ki-hero-v2__stage {
+    max-width: 680px;
+  }
+
+  /* Tracker: Horizontal Snap-Scroll Kanban Board (iPad App Feel!) */
+  .ki-tr-stage-tabs {
+    display: none !important;
+  }
+
+  .ki-kanban {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    gap: 14px;
+    padding-bottom: 14px;
+    margin: 0 -24px;
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  .ki-kcol {
+    flex: 0 0 308px;
+    scroll-snap-align: start;
+    min-height: 440px !important;
+  }
+
+  /* Profil: Preserve 2-Column Master-Detail down to 768px */
+  .ki-prof-grid {
+    grid-template-columns: 260px minmax(0, 1fr) !important;
+    gap: 18px;
+  }
+
+  /* Login: Clean Centered Split or Single Card */
+  .auth-modal-shell {
+    min-height: auto !important;
+  }
+}
+
+@media (min-width: 920px) and (max-width: 1120px) {
+  /* Detail Page: Keep 2-Column Split on Tablet Landscape (>= 920px) */
+  .ki-detail-grid {
+    grid-template-columns: minmax(0, 1fr) 330px !important;
+    gap: 20px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 900px) {
+  .auth-modal-shell {
+    max-width: 520px !important;
+    margin: 0 auto;
+  }
+
+  .auth-right-pane {
+    display: none !important;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 960px) {
+  /* CV Builder: Slide-up preview FAB on Tablet Portrait (768–960px) */
+  .ki-cv-builder-preview-col {
+    position: fixed;
+    inset: 0;
+    z-index: 1225;
+    background: #F3F4F6;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    transform: translateY(104%);
+    transition: transform 280ms var(--ki-m-spring);
+  }
+
+  .ki-cv-builder-preview-col.is-preview-open {
+    transform: translateY(0);
+  }
+
+  .ki-cv-builder-preview-col .ki-cv-ats-preview {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    border-radius: 0;
+    border: 0;
+  }
+
+  .ki-cv-sheet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 20px;
+    background: #141414;
+    color: #FFFFFF;
+    flex-shrink: 0;
+  }
+
+  .ki-cv-sheet-head strong {
+    font-size: 14.5px;
+    font-weight: 800;
+  }
+
+  .ki-cv-sheet-close {
+    height: 34px;
+    padding: 0 12px;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    background: rgba(255, 255, 255, 0.12);
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .ki-mb-cv-preview-fab {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 950;
+    height: 48px;
+    padding: 0 20px;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: #141414;
+    color: #FFFFFF;
+    font-size: 13.5px;
+    font-weight: 800;
+    box-shadow: 0 14px 32px rgba(20, 20, 20, 0.34);
+    cursor: pointer;
+  }
+
+  .ki-mb-cv-preview-fab[hidden] {
+    display: none !important;
+  }
+}
+
+/* ==========================================================================
+   3. MOBILE APP-LIKE EXPERIENCE (<= 767px)
+   ========================================================================== */
+@media (max-width: 767px) {
+  .container {
+    width: 100%;
+    padding: 0 16px;
+  }
+
+  /* Anti-Zoom Input Ergonomics on iOS Safari */
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="search"],
+  input[type="tel"],
+  input[type="number"],
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+
+  /* Hide legacy top dropdown drawer since we upgraded to Editorial Hub Sheet */
+  .nav-mobile-drawer {
+    display: none !important;
+  }
+
+  /* ------------------------------------------------------------------------
+     3A. COMPACT MOBILE TOPBAR & 56px EDITORIAL APP HEADER
+     ------------------------------------------------------------------------ */
+  .ki-topbar {
+    min-height: 32px;
+    padding: 5px 0;
+  }
+
+  .ki-topbar__inner {
+    gap: 8px;
+    min-height: 24px;
+    flex-wrap: nowrap !important;
+  }
+
+  .ki-topbar__msg {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    min-width: 0;
+    flex: 1 1 auto;
+    overflow: hidden;
+  }
+
+  .ki-topbar__msg > span:not(.ki-topbar__tag) {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
+
+  .ki-topbar__tag {
+    font-size: 10px !important;
+    padding: 2px 7px;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .ki-topbar__meta {
+    display: none !important;
+  }
+
+  .ki-topbar__cta {
+    font-size: 11px;
+    padding: 3px 9px;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .dl-nav {
+    border-bottom: 1px solid var(--ki-m-hairline);
+  }
+
+  .dl-nav__inner {
+    height: 56px !important;
+    min-height: 56px !important;
+    gap: 8px;
+  }
+
+  .dl-brand {
+    gap: 8px;
+  }
+
+  .dl-brand__mark {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+  }
+
+  .dl-brand__name {
+    font-size: 16px;
+    letter-spacing: -0.025em;
+  }
+
+  .dl-nav__sep {
+    display: none !important;
+  }
+
+  .dl-nav__right {
+    gap: 6px;
+  }
+
+  /* Keep compact saved counter & CTA crisp on crimson mobile header for GUESTS only */
+  .dl-nav-saved:not([style*="display: none"]) {
+    display: inline-flex !important;
+    height: 34px;
+    padding: 0 9px;
+    gap: 5px;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.16);
+    color: #FFFFFF;
+  }
+
+  .dl-nav-saved > span:first-of-type {
+    display: none;
+  }
+
+  .dl-nav-cta:not([style*="display: none"]) {
+    display: inline-flex !important;
+    height: 34px;
+    padding: 0 11px;
+    font-size: 11.5px;
+    white-space: nowrap;
+  }
+
+  .dl-nav-cta__icon {
+    display: none !important;
+  }
+
+  /* Strictly hide guest buttons whenever logged-in .dl-nav-auth is present */
+  .dl-nav__right:has(.dl-nav-auth) .dl-nav-saved,
+  .dl-nav__right:has(.dl-nav-auth) .dl-nav-cta {
+    display: none !important;
+  }
+
+  /* Logged-in compact header pills: show live Points pill + Avatar only (Admin/Logout live in Hub Sheet) */
+  .dl-nav-auth {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .dl-nav-points {
+    display: inline-flex !important;
+    height: 34px;
+    padding: 0 10px;
+    font-size: 11.5px;
+    gap: 4px;
+    background: var(--ki-m-crimson-soft);
+    border: 1px solid var(--ki-m-crimson-border);
+    color: var(--ki-m-crimson);
+  }
+
+  .dl-nav-admin,
+  .dl-nav-logout,
+  .dl-nav-uname {
+    display: none !important;
+  }
+
+  .dl-nav-profile {
+    padding: 2px !important;
+    border-radius: 9999px;
+  }
+
+  .dl-nav-avatar {
+    width: 32px;
+    height: 32px;
+    font-size: 11.5px;
+  }
+
+  .dl-mobile-toggle {
+    display: inline-flex !important;
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    border: 1px solid var(--ki-m-hairline);
+    background: #FFFFFF;
+    color: var(--ki-m-obsidian);
+  }
+
+  /* ------------------------------------------------------------------------
+     3B. SIGNATURE FLOATING BOTTOM APP DOCK (.ki-mb-dock)
+     ------------------------------------------------------------------------ */
+  body.ki-has-mb-dock {
+    padding-bottom: calc(var(--ki-m-dock-h) + 18px + var(--ki-m-safe-b));
+  }
+
+  .ki-mb-dock {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    align-items: center;
+    position: fixed;
+    left: 10px;
+    right: 10px;
+    bottom: calc(10px + var(--ki-m-safe-b));
+    z-index: 1050;
+    height: 64px;
+    padding: 5px 6px;
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(20, 20, 20, 0.09);
+    box-shadow:
+      0 14px 36px -10px rgba(20, 20, 20, 0.24),
+      0 2px 8px rgba(20, 20, 20, 0.06);
+  }
+
+  .ki-mb-dock__item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    height: 52px;
+    border-radius: 16px;
+    border: 0;
+    background: transparent;
+    color: #52525B;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 180ms var(--ki-m-spring), color 180ms ease, transform 140ms ease;
+    padding: 0 2px;
+  }
+
+  .ki-mb-dock__item:active {
+    transform: scale(0.94);
+  }
+
+  .ki-mb-dock__item.is-active {
+    background: var(--ki-m-crimson-soft);
+    color: var(--ki-m-crimson);
+    font-weight: 800;
+  }
+
+  /* Signature Top Crimson Editorial Notch on Active Tab */
+  .ki-mb-dock__item.is-active::before {
+    content: "";
+    position: absolute;
+    top: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 22px;
+    height: 3px;
+    border-radius: 0 0 4px 4px;
+    background: linear-gradient(90deg, #E70000 0%, #C50000 100%);
+  }
+
+  .ki-mb-dock__ico {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 22px;
+  }
+
+  .ki-mb-dock__badge {
+    position: absolute;
+    top: -4px;
+    right: -10px;
+    min-width: 16px;
+    height: 15px;
+    padding: 0 4px;
+    border-radius: 9999px;
+    background: var(--ki-m-crimson-bright);
+    color: #FFFFFF;
+    font-size: 9px;
+    font-weight: 800;
+    line-height: 15px;
+    text-align: center;
+    border: 1.5px solid #FFFFFF;
+  }
+
+  .ki-mb-dock__badge--ai {
+    background: var(--ki-m-obsidian);
+    color: #FFFFFF;
+    font-size: 8px;
+    letter-spacing: 0.03em;
+    right: -12px;
+  }
+
+  .ki-mb-dock__badge[hidden] {
+    display: none !important;
+  }
+
+  /* ------------------------------------------------------------------------
+     3C. MENU 1 — LOKER (index.html) MOBILE APP EXPERIENCE
+     ------------------------------------------------------------------------ */
+  .ki-sticky-search {
+    top: 56px !important;
+    padding: 8px 0 !important;
+  }
+
+  .ki-sticky-search__inner {
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 8px !important;
+  }
+
+  .ki-sticky-search__form {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .ki-sticky-search__field input {
+    font-size: 14px !important;
+  }
+
+  .ki-sticky-search__btn {
+    padding: 0 12px !important;
+    font-size: 12px !important;
+    white-space: nowrap;
+  }
+
+  .ki-sticky-search__meta {
+    display: none !important;
+  }
+
+  /* Sculptural Compact Crimson Hero on Mobile (Fast Path to Search & Jobs) */
+  .ki-hero-v2__band {
+    padding: 20px 0 24px !important;
+  }
+
+  .ki-hero-v2__grid {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+  }
+
+  .ki-hero-v2__live {
+    font-size: 11.5px;
+    padding: 4px 10px 4px 4px;
+    margin-bottom: 10px;
+  }
+
+  .ki-hero-v2__title {
+    font-size: clamp(26px, 7.2vw, 34px) !important;
+    line-height: 1.12 !important;
+    margin-bottom: 8px !important;
+  }
+
+  .ki-hero-v2__sub {
+    font-size: 13.5px !important;
+    line-height: 1.48 !important;
+    margin-bottom: 14px !important;
+  }
+
+  .ki-mode-bar {
+    gap: 4px;
+  }
+
+  .ki-mode-btn {
+    padding: 7px 12px !important;
+    font-size: 12px !important;
+  }
+
+  .ki-search-body {
+    padding: 10px !important;
+    border-radius: 0 16px 16px 16px !important;
+  }
+
+  .ki-hero-v2__search .ki-cmd-form {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ki-hero-v2__search .ki-cmd-field {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .ki-hero-v2__search .ki-cmd-submit {
+    width: 100%;
+    height: 44px;
+    justify-content: center;
+  }
+
+  /* Horizontal snap quick chips on hero */
+  .ki-quick-chips {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 7px !important;
+    margin-top: 12px !important;
+    padding-bottom: 2px;
+    margin-left: -16px;
+    margin-right: -16px;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .ki-quick-chips::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ki-quick-chip {
+    flex-shrink: 0;
+    white-space: nowrap;
+    font-size: 12px !important;
+    padding: 7px 12px !important;
+  }
+
+  /* Hide bulky desktop photo collage on mobile; keep crisp 9-Portal Marquee Trust Dock! */
+  .ki-stage-frame,
+  .ki-stage-spotlight::before {
+    display: none !important;
+  }
+
+  .ki-hero-v2__stage {
+    margin-top: 0 !important;
+  }
+
+  .ki-stage-spotlight {
+    padding: 0 !important;
+    gap: 10px !important;
+  }
+
+  .ki-stage-ticker {
+    padding: 9px 12px !important;
+    border-radius: 14px !important;
+  }
+
+  .ki-stage-portals {
+    margin-top: 0 !important;
+  }
+
+  /* Board Section & Sticky Mobile Filter Bar */
+  .ki-board-section {
+    padding: 24px 0 36px !important;
+  }
+
+  .ki-board-head {
+    margin-bottom: 10px !important;
+    gap: 10px !important;
+  }
+
+  .ki-board-title {
+    font-size: 22px !important;
+    line-height: 1.2 !important;
+  }
+
+  .ki-board-head__actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .ki-mb-filterbar {
+    top: 56px;
+    margin-left: -16px;
+    margin-right: -16px;
+    padding: 10px 16px;
+  }
+
+  /* Filter Rail turns into a Slide-Up Bottom Sheet on Mobile */
+  .ki-explorer__rail {
+    top: auto !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100% !important;
+    max-height: 86dvh;
+    border-radius: 26px 26px 0 0 !important;
+    box-shadow: 0 -20px 60px rgba(20, 20, 20, 0.28) !important;
+    transform: translateY(105%) !important;
+  }
+
+  .ki-explorer__rail.is-drawer-open {
+    transform: translateY(0) !important;
+  }
+
+  .ki-explorer__feed .ki-jobs-grid {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+
+  .ki-job-card {
+    border-radius: 18px !important;
+    padding: 16px !important;
+  }
+
+  .ki-feed-bar {
+    flex-direction: column;
+    align-items: stretch !important;
+    gap: 8px !important;
+  }
+
+  /* Featured Companies & Toolkit & Directory on Mobile */
+  .ki-companies-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .ki-toolkit-grid {
+    grid-template-columns: 1fr !important;
+    gap: 18px !important;
+  }
+
+  .ki-dir-tabs {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    flex-wrap: nowrap !important;
+    gap: 6px;
+  }
+
+  .ki-dir-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ki-dir-tab {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  /* ------------------------------------------------------------------------
+     3D. MENU 2 — DETAIL LOWONGAN (loker-detail.html) MOBILE APP EXPERIENCE
+     ------------------------------------------------------------------------ */
+  body.ki-detail-body {
+    padding-bottom: calc(84px + var(--ki-m-safe-b));
+  }
+
+  /* Hide standard bottom dock on detail page — replaced by high-conversion Sticky Apply Dock */
+  body.ki-detail-body .ki-mb-dock {
+    display: none !important;
+  }
+
+  .ki-detail-page {
+    padding: 14px 0 36px !important;
+  }
+
+  .ki-detail-crumb {
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    margin-bottom: 12px !important;
+    font-size: 12px !important;
+  }
+
+  .ki-detail-back span {
+    max-width: 150px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ki-detail-origin {
+    font-size: 11.5px;
+    white-space: nowrap;
+  }
+
+  /* Mobile Segmented Switcher: Detail | AI Match & Copilot | Serupa */
+  .ki-mb-seg {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+    padding: 4px;
+    margin-bottom: 14px;
+    border-radius: 15px;
+    background: #E5E7EB;
+    position: sticky;
+    top: 62px;
+    z-index: 65;
+    box-shadow: 0 6px 18px -10px rgba(20, 20, 20, 0.2);
+  }
+
+  .ki-mb-seg__btn {
+    height: 38px;
+    border-radius: 12px;
+    border: 0;
+    background: transparent;
+    color: #52525B;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    transition: background 180ms var(--ki-m-spring), color 160ms ease, box-shadow 180ms ease;
+  }
+
+  .ki-mb-seg__btn.is-active {
+    background: #FFFFFF;
+    color: var(--ki-m-crimson);
+    box-shadow: 0 2px 8px rgba(20, 20, 20, 0.1);
+  }
+
+  .ki-mb-seg__dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: var(--ki-m-crimson-bright);
+  }
+
+  body.ki-detail-body[data-detail-tab="detail"] .ki-detail-rail,
+  body.ki-detail-body[data-detail-tab="detail"] .ki-kd-copilot,
+  body.ki-detail-body[data-detail-tab="detail"] .ki-related-sec {
+    display: none !important;
+  }
+
+  body.ki-detail-body[data-detail-tab="ai"] .ki-detail-main,
+  body.ki-detail-body[data-detail-tab="ai"] .ki-kd-brief,
+  body.ki-detail-body[data-detail-tab="ai"] .ki-related-sec {
+    display: none !important;
+  }
+
+  body.ki-detail-body[data-detail-tab="related"] .ki-detail-main,
+  body.ki-detail-body[data-detail-tab="related"] .ki-kd-brief,
+  body.ki-detail-body[data-detail-tab="related"] .ki-detail-rail,
+  body.ki-detail-body[data-detail-tab="related"] .ki-kd-copilot {
+    display: none !important;
+  }
+
+  .ki-detail-title {
+    font-size: 21px !important;
+    line-height: 1.22 !important;
+  }
+
+  .ki-detail-stats {
+    grid-template-columns: 1fr !important;
+    gap: 8px !important;
+  }
+
+  /* Sticky Bottom Conversion Dock on Detail Page */
+  .ki-mb-applydock {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1060;
+    padding: 10px 14px calc(10px + var(--ki-m-safe-b));
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-top: 1px solid var(--ki-m-hairline);
+    box-shadow: 0 -10px 30px rgba(20, 20, 20, 0.1);
+  }
+
+  .ki-mb-applydock__ico {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    border: 1.5px solid var(--ki-m-hairline);
+    background: #FFFFFF;
+    color: var(--ki-m-obsidian);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    cursor: pointer;
+    transition: background 150ms ease, border-color 150ms ease, color 150ms ease, transform 140ms ease;
+  }
+
+  .ki-mb-applydock__ico:active {
+    transform: scale(0.94);
+  }
+
+  .ki-mb-applydock__ico.is-saved {
+    background: var(--ki-m-crimson-soft);
+    border-color: var(--ki-m-crimson);
+    color: var(--ki-m-crimson);
+  }
+
+  .ki-mb-applydock__ai {
+    height: 46px;
+    padding: 0 13px;
+    border-radius: 14px;
+    border: 1.5px solid var(--ki-m-obsidian);
+    background: var(--ki-m-obsidian);
+    color: #FFFFFF;
+    font-size: 12.5px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+
+  .ki-mb-applydock__cta {
+    flex: 1;
+    height: 46px;
+    padding: 0 16px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #E70000 0%, #C50000 100%);
+    color: #FFFFFF;
+    font-size: 13.5px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    text-decoration: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    box-shadow: 0 8px 20px rgba(197, 0, 0, 0.28);
+  }
+
+  /* ------------------------------------------------------------------------
+     3E. MENU 3 — LOGIN / DAFTAR (login.html) CLEAN FULL-SCREEN AUTH
+     ------------------------------------------------------------------------ */
+  .auth-body {
+    padding: 12px !important;
+    min-height: 100dvh;
+    align-items: flex-start !important;
+  }
+
+  .auth-modal-shell {
+    grid-template-columns: 1fr !important;
+    min-height: auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    gap: 0 !important;
+    border-radius: 22px !important;
+    overflow: hidden;
+  }
+
+  /* Sculptural Compact Crimson Header Band replaces bulky 370px bottom photo */
+  .ki-mb-auth-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 14px 18px;
+    background: linear-gradient(135deg, #C50000 0%, #990000 100%);
+    color: #FFFFFF;
+  }
+
+  .ki-mb-auth-banner__left {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .ki-mb-auth-banner__left strong {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+
+  .ki-mb-auth-banner__left span {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.86);
+  }
+
+  .ki-mb-auth-banner__pill {
+    padding: 4px 10px;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    font-size: 11px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  .auth-left-pane {
+    padding: 18px 18px 22px !important;
+    gap: 14px !important;
+  }
+
+  .auth-right-pane {
+    display: none !important;
+  }
+
+  /* ------------------------------------------------------------------------
+     3F. MENU 4 — CEK CV AI & ATS BUILDER (cv.html)
+     ------------------------------------------------------------------------ */
+  .ki-cv-workspace {
+    padding: 16px 0 36px !important;
+  }
+
+  .ki-cv-bar {
+    gap: 12px !important;
+    margin-bottom: 14px !important;
+  }
+
+  .ki-cv-bar h1 {
+    font-size: 22px !important;
+  }
+
+  .ki-cv-bar__actions {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch !important;
+    gap: 8px;
+  }
+
+  .ki-cv-mode-tabs {
+    width: 100%;
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .ki-cv-mode-tab {
+    justify-content: center;
+    padding: 9px 10px !important;
+    font-size: 12.5px !important;
+  }
+
+  .ki-cv-rail {
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 8px !important;
+    padding: 10px 12px !important;
+  }
+
+  .ki-cv-rail::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ki-cv-rail__step {
+    flex-shrink: 0;
+  }
+
+  /* Quick Result Jump Pills on Mobile */
+  .ki-mb-cv-jumps {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 8px 0;
+    position: sticky;
+    top: 56px;
+    z-index: 45;
+    background: rgba(243, 244, 246, 0.94);
+    backdrop-filter: blur(10px);
+  }
+
+  .ki-mb-cv-jumps[hidden] {
+    display: none !important;
+  }
+
+  .ki-mb-cv-jumps::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ki-mb-cv-jump {
+    height: 32px;
+    padding: 0 12px;
+    border-radius: 9999px;
+    border: 1px solid var(--ki-m-hairline);
+    background: #FFFFFF;
+    color: var(--ki-m-obsidian);
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+
+  /* ATS Builder Preview transforms into a Full-Height Slide-Up Studio Sheet */
+  .ki-cv-builder-preview-col {
+    position: fixed;
+    inset: 0;
+    z-index: 1225;
+    background: #F3F4F6;
+    padding: 0 !important;
+    display: flex;
+    flex-direction: column;
+    transform: translateY(104%);
+    transition: transform 280ms var(--ki-m-spring);
+  }
+
+  .ki-cv-builder-preview-col.is-preview-open {
+    transform: translateY(0);
+  }
+
+  .ki-cv-builder-preview-col .ki-cv-ats-preview {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    border-radius: 0 !important;
+    border: 0 !important;
+    padding-bottom: calc(24px + var(--ki-m-safe-b)) !important;
+  }
+
+  .ki-cv-sheet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    background: #141414;
+    color: #FFFFFF;
+    flex-shrink: 0;
+  }
+
+  .ki-cv-sheet-head strong {
+    font-size: 14.5px;
+    font-weight: 800;
+  }
+
+  .ki-cv-sheet-close {
+    height: 34px;
+    padding: 0 12px;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    background: rgba(255, 255, 255, 0.12);
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .ki-mb-cv-preview-fab {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    position: fixed;
+    right: 14px;
+    bottom: calc(86px + var(--ki-m-safe-b));
+    z-index: 1020;
+    height: 44px;
+    padding: 0 16px;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: #141414;
+    color: #FFFFFF;
+    font-size: 12.5px;
+    font-weight: 800;
+    box-shadow: 0 14px 32px rgba(20, 20, 20, 0.32);
+    cursor: pointer;
+  }
+
+  .ki-mb-cv-preview-fab[hidden] {
+    display: none !important;
+  }
+
+  /* ------------------------------------------------------------------------
+     3G. MENU 5 — TRACKER LAMARAN (tracker.html)
+     ------------------------------------------------------------------------ */
+  .ki-tr-head {
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 12px !important;
+    margin-bottom: 14px !important;
+  }
+
+  .ki-tr-head .ki-detail-apply {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .ki-tr-title {
+    font-size: 22px !important;
+  }
+
+  /* 1-Row Horizontal Snap KPI Strip (Saves half a screen vertically!) */
+  .ki-tr-kpis {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 10px !important;
+    margin: 0 -16px 14px !important;
+    padding: 2px 16px 6px !important;
+  }
+
+  .ki-tr-kpis::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ki-tr-kpi {
+    flex: 0 0 156px;
+    scroll-snap-align: start;
+    padding: 12px 13px !important;
+    border-radius: 16px !important;
+  }
+
+  .ki-tr-kpi__val {
+    font-size: 22px !important;
+  }
+
+  /* Sticky Stage Tabs on Mobile */
+  .ki-tr-stage-tabs {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 6px;
+    position: sticky;
+    top: 56px;
+    z-index: 50;
+    padding: 8px 16px !important;
+    margin: 0 -16px 12px !important;
+    background: rgba(243, 244, 246, 0.95);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--ki-m-hairline);
+  }
+
+  .ki-tr-stage-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ki-tr-stage-tab {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  /* Mobile Tactile Stage Sheet Trigger inside Tracker Card */
+  .ki-kcard__stage {
+    display: none !important;
+  }
+
+  .ki-mb-kcard-act {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    height: 36px;
+    padding: 0 11px;
+    border-radius: 10px;
+    border: 1px solid var(--ki-m-hairline);
+    background: var(--ki-m-canvas);
+    color: var(--ki-m-obsidian);
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .ki-mb-kcard-act:active {
+    transform: scale(0.96);
+    border-color: var(--ki-m-crimson);
+  }
+
+  /* ------------------------------------------------------------------------
+     3H. MENU 6 — DOMPET POIN (poin.html) E-WALLET & CAROUSEL STREAK
+     ------------------------------------------------------------------------ */
+  .ki-wallet-hero {
+    border-radius: 22px !important;
+    padding: 18px 16px !important;
+    gap: 16px !important;
+    overflow: hidden;
+  }
+
+  .ki-wallet-left,
+  .ki-wallet-right {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .ki-wallet-badges {
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+  }
+
+  .ki-wallet-pill {
+    max-width: 100%;
+    white-space: normal !important;
+    line-height: 1.3;
+  }
+
+  .ki-wallet-bal strong {
+    font-size: 38px !important;
+  }
+
+  .ki-wallet-caps {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+
+  .ki-wallet-cap {
+    min-width: 0;
+    padding: 10px !important;
+  }
+
+  .ki-wallet-cta-row {
+    width: 100%;
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px;
+  }
+
+  .ki-wallet-cta-row button {
+    min-width: 0;
+    padding: 10px 8px !important;
+    font-size: 12.5px !important;
+    white-space: nowrap;
+  }
+
+  .ki-checkin-btn {
+    width: 100% !important;
+    padding: 12px 14px !important;
+    font-size: 13.5px !important;
+  }
+  /* 7-Day Check-In Carousel (No More Squeezed 7-Column Grid!) */
+  .ki-checkin-grid {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 8px !important;
+    padding-bottom: 4px;
+  }
+
+  .ki-checkin-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ki-checkin-day {
+    flex: 0 0 64px;
+    scroll-snap-align: start;
+    padding: 10px 6px !important;
+    border-radius: 14px !important;
+  }
+
+  .ki-checkin-day.is-bonus {
+    flex: 0 0 76px;
+  }
+
+  .ki-wallet-tabs {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 6px;
+    margin: 16px -16px 14px !important;
+    padding: 4px 16px !important;
+  }
+
+  .ki-wallet-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ki-wallet-tab {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  /* ------------------------------------------------------------------------
+     3I. MENU 7 — PROFIL & PENGATURAN (profil.html) STICKY PILL TABS
+     ------------------------------------------------------------------------ */
+  .ki-prof-head {
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 12px !important;
+    padding: 16px !important;
+    border-radius: 18px !important;
+  }
+
+  .ki-prof-head__actions {
+    width: 100%;
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .ki-prof-head__actions a {
+    justify-content: center;
+    font-size: 12.5px !important;
+    padding: 10px 10px !important;
+  }
+
+  /* Smart CSS Reordering: Sticky Tabs (1) -> Active Form Panel (2) -> Summary Cards (3) */
+  .ki-prof-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 14px !important;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .ki-prof-rail {
+    display: contents !important;
+  }
+
+  .ki-prof-nav {
+    order: 1;
+    display: flex !important;
+    flex-direction: row !important;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 7px !important;
+    width: calc(100% + 32px) !important;
+    max-width: 100vw !important;
+    min-width: 0 !important;
+    box-sizing: border-box;
+    padding: 8px 16px !important;
+    margin: 0 -16px !important;
+    position: sticky;
+    top: 56px;
+    z-index: 50;
+    background: rgba(243, 244, 246, 0.96);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--ki-m-hairline);
+    border-radius: 0 !important;
+    border-left: 0 !important;
+    border-right: 0 !important;
+    border-top: 0 !important;
+  }
+  .ki-prof-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ki-prof-nav-btn {
+    flex: 0 0 auto !important;
+    padding: 9px 14px !important;
+    border-radius: 9999px !important;
+    border: 1px solid var(--ki-m-hairline) !important;
+    background: #FFFFFF !important;
+    white-space: nowrap;
+  }
+
+  .ki-prof-nav-btn.is-active {
+    background: var(--ki-m-obsidian) !important;
+    border-color: var(--ki-m-obsidian) !important;
+    color: #FFFFFF !important;
+  }
+
+  .ki-prof-nav-btn.is-active strong {
+    color: #FFFFFF !important;
+  }
+
+  .ki-prof-nav-btn span {
+    display: none !important;
+  }
+
+  .ki-prof-content {
+    order: 2;
+  }
+
+  .ki-prof-side-card {
+    order: 3;
+  }
+
+  /* ------------------------------------------------------------------------
+     3J. MENU 8–12 — PANDUAN, HARGA, STATUS, MASUKAN, ADMIN
+     ------------------------------------------------------------------------ */
+  .ki-subpage .vp-section--hero {
+    padding: 24px 0 32px !important;
+  }
+
+  .ki-subpage .vp-section--hero h1 {
+    font-size: clamp(24px, 6.6vw, 29px) !important;
+    line-height: 1.18 !important;
+    letter-spacing: -0.025em !important;
+  }
+
+  /* Harmonized Mobile Typography Scale across all 12 pages */
+  .ki-subpage h2,
+  .ki-companies-section h2,
+  .ki-toolkit-section h2,
+  .ki-directory-section h2 {
+    font-size: clamp(20px, 5.4vw, 23px) !important;
+    line-height: 1.24 !important;
+    letter-spacing: -0.02em !important;
+  }
+
+  .ki-cv-bar h1,
+  .ki-tr-title,
+  .ki-prof-head h1,
+  .ki-status-head h1,
+  .ki-fb-head h1 {
+    font-size: 23px !important;
+    line-height: 1.22 !important;
+    letter-spacing: -0.025em !important;
+  }
+
+  .ki-cv-bar p,
+  .ki-tr-sub,
+  .ki-adm-sub,
+  .ki-status-sub,
+  .ki-fb-sub,
+  .ki-subpage .vp-section--hero p {
+    font-size: 13.5px !important;
+    line-height: 1.52 !important;
+  }
+
+  /* Elevate tiny micro-labels to crisp legible 11px minimum on mobile */
+  .ki-card-comp__label,
+  .ki-checkin-day small {
+    font-size: 11px !important;
+  }
+
+  .ki-co-badge--sm {
+    font-size: 11px !important;
+  }
+
+  /* Global Anti-Bablas Grid & Flex Discipline (Prevents 1fr Track Blowout on Panduan, Harga, CV, etc.) */
+  .interactive-demo-card,
+  .ed-split-2,
+  .faq-split-layout,
+  .hero-bento-campus,
+  .hero-bento-price,
+  .ki-hero-v2__grid,
+  .ki-detail-grid,
+  .ki-cv-stage,
+  .ki-cv-builder-grid,
+  .ki-wallet-hero,
+  .ki-fb-grid,
+  .ki-status-grid,
+  .ki-companies-grid,
+  .ki-toolkit-grid,
+  .ki-kd-grid,
+  .ki-iv-studio,
+  .ki-iv-stage,
+  .ki-iv-teaser__grid,
+  .ki-iv-benefits,
+  .ki-pr-grid,
+  .ki-pr-split,
+  .ki-pr-cards {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .ki-kd-grid > *,
+  .ki-iv-studio > *,
+  .ki-iv-stage > *,
+  .ki-iv-teaser__grid > *,
+  .ki-iv-benefits > *,
+  .ki-pr-grid > *,
+  .ki-pr-split > *,
+  .ki-pr-cards > * {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+  .interactive-demo-card > *,
+  .ed-split-2 > *,
+  .faq-split-layout > *,
+  .hero-bento-campus > *,
+  .hero-bento-price > *,
+  .ki-cv-stage > *,
+  .ki-cv-builder-grid > *,
+  .ki-detail-grid > *,
+  .ki-fb-grid > *,
+  .ki-status-grid > * {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+
+  /* Panduan Interview Simulator Mobile Native Layout */
+  .interactive-demo-card {
+    padding: 18px 14px !important;
+    gap: 16px !important;
+    border-radius: 20px !important;
+  }
+
+  .prompt-btn-list {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .prompt-btn {
+    width: 100% !important;
+    white-space: normal !important;
+    text-align: left !important;
+    word-break: break-word;
+    padding: 12px 14px !important;
+    font-size: 13.5px !important;
+    line-height: 1.4 !important;
+  }
+
+  .demo-result-pane {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    padding: 16px 14px !important;
+    border-radius: 16px !important;
+  }
+
+  .pill {
+    max-width: 100%;
+    white-space: normal !important;
+    line-height: 1.3;
+  }
+
+  /* Harga Rincian Biaya & Point Estimator Mobile Native Layout */
+  .ed-split-2 {
+    gap: 20px !important;
+  }
+
+  .point-estimator {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    padding: 16px 14px !important;
+    border-radius: 18px !important;
+  }
+
+  .est-chips {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .est-chip {
+    white-space: normal !important;
+    text-align: left !important;
+    max-width: 100%;
+    font-size: 12.5px !important;
+    padding: 9px 12px !important;
+  }
+
+  .est-chip.is-active {
+    color: #FFFFFF !important;
+  }
+
+  .est-summary {
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+    padding: 12px !important;
+  }
+
+  .spec-row-list {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .spec-row {
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+    padding: 13px 14px !important;
+  }
+
+  .sec-photo-strip,
+  .sec-photo-strip img {
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+
+  .pricing-stage-dark .price-grid,
+  .pricing-grid,
+  .ki-price-grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 12px;
+    padding-bottom: 8px;
+  }
+
+  .price-card {
+    scroll-snap-align: center;
+  }
+
+  /* Status Portal: Asymmetric 1+2 Bento KPI Grid (Eliminates skinny 3-col towers!) */
+  .ki-status-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+
+  .ki-status-kpi {
+    padding: 14px 14px !important;
+    border-radius: 16px !important;
+  }
+
+  .ki-status-kpi:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .ki-status-kpi strong {
+    font-size: 21px !important;
+    line-height: 1.2 !important;
+  }
+
+  .ki-status-kpi:first-child strong {
+    font-size: 26px !important;
+  }
+
+  /* Masukan: Touch-friendly stars */
+  .ki-fb-star {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* Admin: Sticky Tabs at 56px + Swipeable Alerts + Crisp Non-Wrapping KPIs */
+  .ki-adm-tabs {
+    top: 56px;
+    margin: 0 -16px 14px;
+    padding: 8px 16px;
+    border-bottom: 1px solid var(--ki-m-hairline);
+  }
+
+  .ki-adm-head {
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 12px !important;
+  }
+
+  .ki-adm-title {
+    font-size: 22px !important;
+    line-height: 1.22 !important;
+  }
+
+  .ki-adm-kpi {
+    padding: 14px 13px !important;
+    border-radius: 16px !important;
+    min-width: 0;
+  }
+
+  .ki-adm-kpi strong {
+    font-size: clamp(16px, 4.4vw, 20px) !important;
+    white-space: nowrap;
+    letter-spacing: -0.02em;
+  }
+
+  .ki-adm-kpi small {
+    font-size: 11.5px !important;
+    line-height: 1.38 !important;
+  }
+
+  .ki-adm-alerts {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    gap: 10px !important;
+    margin: 0 -16px 14px !important;
+    padding: 2px 16px 6px !important;
+  }
+
+  .ki-adm-alerts::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ki-adm-alert {
+    flex: 0 0 84vw;
+    max-width: 320px;
+    scroll-snap-align: start;
+  }
+
+  .ki-adm-chart-card__head {
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 10px !important;
+  }
+
+  /* ------------------------------------------------------------------------
+     3K. FOOTER ACCORDION & SAFE BOTTOM CLEARANCE
+     ------------------------------------------------------------------------ */
+  .ki-footer--crimson {
+    padding-bottom: 0 !important;
+  }
+
+  .ki-footer__surface {
+    padding-bottom: calc(36px + var(--ki-m-safe-b)) !important;
+    border-radius: 26px 26px 0 0 !important;
+  }
+
+  .ki-footer__col.is-acc-enabled .ki-footer__col-head {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 0;
+    border: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    background: transparent;
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .ki-footer__col.is-acc-enabled .ki-footer__col-head svg {
+    transition: transform 200ms var(--ki-m-spring);
+  }
+
+  .ki-footer__col.is-acc-enabled.is-acc-open .ki-footer__col-head svg {
+    transform: rotate(180deg);
+  }
+
+  .ki-footer__col.is-acc-enabled .ki-footer__col-links {
+    display: none;
+    padding: 10px 0 6px;
+  }
+
+  .ki-footer__col.is-acc-enabled.is-acc-open .ki-footer__col-links {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  /* Keep toast above floating dock */
+  .ki-toast {
+    bottom: calc(88px + var(--ki-m-safe-b)) !important;
+    max-width: calc(100vw - 28px);
+  }
+}
+
+/* ==========================================================================
+   4. EXTRA-COMPACT PHONES (<= 390px)
+   ========================================================================== */
+@media (max-width: 430px) {
+  /* Compact Guest Header on <= 430px phones: hide redundant header bookmark (Tracker badge lives in Bottom Dock) */
+  .dl-nav-saved,
+  .dl-nav-saved:not([style*="display: none"]) {
+    display: none !important;
+  }
+
+  .dl-brand__name {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 390px) {
+  .ki-mb-dock {
+    left: 6px;
+    right: 6px;
+    height: 62px;
+  }
+
+  .ki-mb-dock__item {
+    font-size: 10px;
+  }
+
+  .ki-hub-tile {
+    padding: 11px 11px;
+    gap: 9px;
+  }
+
+  .ki-hub-tile__txt strong {
+    font-size: 12.5px;
+  }
+
+  .ki-hub-tile__txt small {
+    font-size: 10.5px;
+  }
+
+  .ki-mb-applydock__ai {
+    padding: 0 11px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 340px) {
+  .ki-hub-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ki-mb-applydock__ai span {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   5. PAKET 1–4 ENHANCEMENTS: SMART SCROLL-RAIL ARROWS (‹ ›), CANVA ATS RAIL,
+      IMMERSIVE WAWANCARA, COMPACT DETAIL HERO, & MOBILE-FIRST DENSITY
+   ========================================================================== */
+@media (max-width: 1120px) {
+  /* Global Scroll Margin so anchor/tab jumps never tuck behind 56–64px header */
+  [id],
+  section,
+  .ki-cv-score-card,
+  #hargaEstimator,
+  #simulasi-wawancara {
+    scroll-margin-top: 76px;
+  }
+
+  /* Reusable Smart Scroll-Rail Container (.ki-srail) with Frosted ‹ › Arrows */
+  .ki-srail {
+    display: block !important;
+    position: relative;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .ki-srail--flex {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .ki-srail__btn {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%) scale(0.88);
+    z-index: 12;
+    width: 28px;
+    height: 28px;
+    border-radius: 9999px;
+    border: 1px solid rgba(20, 20, 20, 0.14);
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: #141414;
+    box-shadow: 0 4px 12px rgba(20, 20, 20, 0.14);
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 180ms ease, transform 180ms var(--ki-m-spring), background 140ms ease;
+  }
+
+  .ki-srail__btn--prev {
+    left: 2px;
+  }
+
+  .ki-srail__btn--next {
+    right: 2px;
+  }
+
+  .ki-srail.has-left > .ki-srail__btn--prev,
+  .ki-srail.has-right > .ki-srail__btn--next {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(-50%) scale(1);
+  }
+
+  .ki-srail__btn:active {
+    transform: translateY(-50%) scale(0.92);
+    background: #FFF5F4;
+    color: #C50000;
+    border-color: #C50000;
+  }
+
+  /* Edge Fade Gradients when more items exist left/right */
+  .ki-srail::before,
+  .ki-srail::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 28px;
+    pointer-events: none;
+    z-index: 10;
+    opacity: 0;
+    transition: opacity 180ms ease;
+  }
+
+  .ki-srail::before {
+    left: 0;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0) 100%);
+  }
+
+  .ki-srail::after {
+    right: 0;
+    background: linear-gradient(270deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0) 100%);
+  }
+
+  .ki-srail.has-left::before,
+  .ki-srail.has-right::after {
+    opacity: 1;
+  }
+
+  /* Dark/Crimson Surface Variant (Quick Chips, CV Result Tabs, Canva Rail, Check-In) */
+  .ki-srail--dark > .ki-srail__btn {
+    background: rgba(20, 20, 20, 0.88);
+    border-color: rgba(255, 255, 255, 0.22);
+    color: #FFFFFF;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.34);
+  }
+
+  .ki-srail--dark::before {
+    background: linear-gradient(90deg, rgba(20, 20, 20, 0.65) 0%, rgba(20, 20, 20, 0) 100%);
+  }
+
+  .ki-srail--dark::after {
+    background: linear-gradient(270deg, rgba(20, 20, 20, 0.65) 0%, rgba(20, 20, 20, 0) 100%);
+  }
+
+  .ki-srail--crimson::before {
+    background: linear-gradient(90deg, rgba(185, 0, 0, 0.72) 0%, rgba(185, 0, 0, 0) 100%);
+  }
+
+  .ki-srail--crimson::after {
+    background: linear-gradient(270deg, rgba(185, 0, 0, 0.72) 0%, rgba(185, 0, 0, 0) 100%);
+  }
+
+  /* Soft Gray Canvas Surface Variant (Sticky Tracker / Profil Tabs) */
+  .ki-srail--canvas::before {
+    background: linear-gradient(90deg, rgba(243, 244, 246, 0.95) 0%, rgba(243, 244, 246, 0) 100%);
+  }
+
+  .ki-srail--canvas::after {
+    background: linear-gradient(270deg, rgba(243, 244, 246, 0.95) 0%, rgba(243, 244, 246, 0) 100%);
+  }
+
+  /* Canva ATS Builder Horizontal Pill Rail Fix (<= 960px — eliminates 2,244px giant full-width buttons!) */
+}
+
+@media (max-width: 960px) {
+    .ki-canva-body {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 12px !important;
+    }
+
+    .ki-ats-rail {
+      width: 100% !important;
+      max-width: 100% !important;
+      min-width: 0 !important;
+      padding: 8px 10px !important;
+      border-right: 0 !important;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+      overflow: hidden !important;
+    }
+
+    .ki-ats-steps {
+      display: flex !important;
+      flex-direction: row !important;
+      flex-wrap: nowrap !important;
+      overflow-x: auto !important;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      gap: 6px !important;
+      padding: 2px 32px 2px 2px !important;
+    }
+
+    .ki-ats-steps::-webkit-scrollbar {
+      display: none;
+    }
+
+    .ki-ats-step {
+      flex: 0 0 auto !important;
+      width: auto !important;
+      min-width: max-content !important;
+      flex-direction: row !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 6px !important;
+      padding: 8px 13px !important;
+      border-radius: 9999px !important;
+      font-size: 12px !important;
+      white-space: nowrap !important;
+    }
+
+    .ki-ats-step svg {
+      width: 14px !important;
+      height: 14px !important;
+      flex-shrink: 0;
+    }
+
+    /* Canva Live A4 Artboard transforms into Full-Height Slide-Up Studio Preview Sheet */
+    .ki-ats-artboard {
+      position: fixed !important;
+      inset: 0 !important;
+      z-index: 1225 !important;
+      background: #E5E7EB !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      display: flex !important;
+      flex-direction: column !important;
+      transform: translateY(104%) !important;
+      transition: transform 280ms var(--ki-m-spring) !important;
+      overflow: hidden !important;
+    }
+
+    .ki-ats-artboard.is-preview-open {
+      transform: translateY(0) !important;
+    }
+
+    .ki-ats-artboard .ki-a4-scale-box {
+      flex: 1 1 auto;
+      overflow: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 14px;
+      width: 100%;
+      max-width: 100%;
+    }
+
+    .ki-ats-artboard .ki-a4-sheet {
+      width: 100% !important;
+      min-width: 0 !important;
+      max-width: 100% !important;
+      transform: none !important;
+      padding: 18px 16px !important;
+      border-radius: 12px !important;
+    }
+}
+
+@media (max-width: 767px) {
+  /* 1. Clean Circular Avatar Pill on Mobile Header (hide redundant desktop chevron) */
+  .dl-nav-chevron {
+    display: none !important;
+  }
+
+  .dl-nav-profile {
+    background: transparent !important;
+    border: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .dl-nav-avatar {
+    width: 34px !important;
+    height: 34px !important;
+    border: 2px solid rgba(255, 255, 255, 0.85);
+  }
+
+  /* Sticky Scroll-Rails wrapper preserves sticky positioning cleanly */
+  .ki-srail--sticky {
+    position: sticky !important;
+    top: 56px;
+    z-index: 50;
+    margin: 0 -16px 12px !important;
+    width: calc(100% + 32px) !important;
+    max-width: 100vw !important;
+    background: rgba(243, 244, 246, 0.96);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--ki-m-hairline);
+  }
+
+  .ki-srail--sticky .ki-tr-stage-tabs,
+  .ki-srail--sticky .ki-prof-nav {
+    position: static !important;
+    margin: 0 !important;
+    width: 100% !important;
+    border-bottom: 0 !important;
+    background: transparent !important;
+    backdrop-filter: none !important;
+  }
+
+  .ki-srail--sticky.ki-srail--prof {
+    order: 1;
+  }
+
+  /* 2. LOKER-DETAIL.HTML — Compact Hero + Zero Duplicate CTAs + Top AI Copilot Switch */
+  .ki-mb-detail-share {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 9999px;
+    border: 1px solid var(--ki-m-hairline);
+    background: #FFFFFF;
+    color: var(--ki-m-obsidian);
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+
+  .ki-mb-detail-share:active {
+    transform: scale(0.94);
+    border-color: var(--ki-m-crimson);
+    color: var(--ki-m-crimson);
+  }
+
+  .ki-kd-hero__actions {
+    display: none !important;
+  }
+
+  .ki-kd-hero__card {
+    padding: 16px !important;
+    border-radius: 18px !important;
+  }
+
+  .ki-kd-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    margin-top: 12px !important;
+    padding-top: 12px !important;
+  }
+
+  .ki-kd-fact:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .ki-kd-fact {
+    padding: 9px 10px !important;
+  }
+
+  /* When user taps AI Copilot or Serupa tab, hide hero so content appears INSTANTLY at top! */
+  body.ki-detail-body[data-detail-tab="ai"] .ki-kd-hero,
+  body.ki-detail-body[data-detail-tab="related"] .ki-kd-hero {
+    display: none !important;
+  }
+
+  /* 3. CV.HTML — Compact Stepper (Fits 1 Line) + Hide Stepper in Builder Mode */
+  body.ki-cv-builder-mode .ki-cv-rail {
+    display: none !important;
+  }
+
+  .ki-cv-rail {
+    display: grid !important;
+    grid-template-columns: 1fr auto 1fr auto 1fr !important;
+    align-items: center !important;
+    gap: 6px !important;
+    padding: 9px 10px !important;
+    overflow: visible !important;
+  }
+
+  .ki-cv-rail__step {
+    gap: 5px !important;
+    min-width: 0;
+  }
+
+  .ki-cv-rail__label {
+    font-size: 11px !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ki-cv-res-tabs {
+    padding-right: 32px !important;
+  }
+
+  /* 4. WAWANCARA.HTML — Immersive Live Video Call + Collapsible Lobby + Symmetrical Debrief */
+  body.ki-iv-live-active .ki-mb-dock {
+    display: none !important;
+  }
+
+  body.ki-iv-live-active {
+    padding-bottom: calc(16px + var(--ki-m-safe-b)) !important;
+  }
+
+  /* Hide desktop keyboard shortcut cue (Ctrl + Enter) on touch phones */
+  .ki-iv-cue:has(.ki-iv-kbd-group) {
+    display: none !important;
+  }
+
+  .ki-iv-cues {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 10px !important;
+    padding-bottom: 4px;
+  }
+
+  .ki-iv-cues::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ki-iv-cue {
+    flex: 0 0 82%;
+    padding: 12px 14px !important;
+  }
+
+  /* Lobby Collapsible Teaser & Benefits Toggle */
+  .ki-mb-iv-more-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 13px 16px;
+    margin-top: 12px;
+    border-radius: 16px;
+    border: 1px solid var(--ki-m-hairline);
+    background: #FFFFFF;
+    color: var(--ki-m-obsidian);
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .ki-mb-iv-more-btn svg {
+    transition: transform 200ms var(--ki-m-spring);
+  }
+
+  .ki-mb-iv-more-btn[aria-expanded="true"] svg {
+    transform: rotate(180deg);
+  }
+
+  .ki-iv-lobby.is-mb-collapsed .ki-iv-teaser,
+  .ki-iv-lobby.is-mb-collapsed .ki-iv-benefits {
+    display: none !important;
+  }
+
+  /* Stage 3 Debrief Symmetrical CTA Grid */
+  .ki-iv-sum-actions {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    width: 100%;
+  }
+
+  .ki-iv-sum-actions > :first-child {
+    grid-column: 1 / -1;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .ki-iv-sum-actions > a,
+  .ki-iv-sum-actions > button {
+    justify-content: center;
+    text-align: center;
+    font-size: 12.5px !important;
+    padding: 10px 10px !important;
+  }
+
+  /* 5. INDEX.HTML — Concise AI Search Guide & 1-Row Compact Feed Bar */
+  .ki-ai-prompts {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    scrollbar-width: none;
+    align-items: center;
+    gap: 6px !important;
+  }
+
+  .ki-ai-prompts::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ki-ai-prompts__label,
+  .ki-ai-prompt-chip {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .ki-ai-steps {
+    display: none !important;
+  }
+
+  .ki-feed-bar {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: 10px 12px !important;
+    border-radius: 14px !important;
+    gap: 10px !important;
+  }
+
+  .ki-feed-meta {
+    min-width: 0 !important;
+    flex: 1 1 auto !important;
+  }
+
+  .ki-board-meta__dot,
+  .ki-feed-bar__sub,
+  .ki-feed-sync {
+    display: none !important;
+  }
+
+  .ki-feed-bar__left strong,
+  #dlResultSummary {
+    font-size: 12px !important;
+    line-height: 1.35 !important;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .ki-feed-sort,
+  .ki-sort-wrap {
+    flex-shrink: 0 !important;
+    width: auto !important;
+  }
+
+  .ki-feed-sort label,
+  .ki-sort-wrap label {
+    display: none !important;
+  }
+
+  .ki-feed-sort select,
+  .ki-sort-wrap select {
+    height: 34px !important;
+    width: auto !important;
+    font-size: 12.5px !important;
+    padding: 0 26px 0 10px !important;
+    border-radius: 10px !important;
+  }
+
+  /* Loker Detail AI Copilot 2-button CTA single-line fit */
+  .ki-kd-match-actions {
+    gap: 8px !important;
+  }
+
+  .ki-kd-match-btn {
+    font-size: 12px !important;
+    padding: 10px 8px !important;
+    white-space: nowrap !important;
+    justify-content: center !important;
+    text-align: center !important;
+  }
+  /* 6. TRACKER.HTML — Compact Slim Focus Banner */
+  .ki-tr-focus {
+    padding: 14px 15px !important;
+    border-radius: 18px !important;
+    gap: 8px !important;
+  }
+
+  .ki-tr-focus__tip {
+    padding: 10px 12px !important;
+    font-size: 12px !important;
+  }
+
+  /* 7. POIN.HTML — Compact Midtrans Package Cards */
+  .ki-pkg-card {
+    padding: 16px !important;
+    border-radius: 18px !important;
+  }
+
+  .ki-pkg-card__pts {
+    font-size: 28px !important;
+  }
+
+  /* 8. ADMIN.HTML — Compact 2-Column Executive KPI Grid on Mobile */
+  .ki-adm-kpis--exec {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+
+  .ki-adm-kpi--exec {
+    padding: 13px 12px !important;
+    border-radius: 16px !important;
+  }
+
+  .ki-adm-kpi--exec .ki-adm-kpi__top {
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 4px !important;
+  }
+
+  .ki-adm-kpi--exec strong {
+    font-size: clamp(16px, 4.4vw, 20px) !important;
+    white-space: nowrap;
+  }
+
+  /* 9. LOGIN.HTML — 1-Screen Crisp Register Form Fit */
+  .ki-auth-form {
+    gap: 9px !important;
+  }
+
+  .ki-auth-field input {
+    height: 40px !important;
+  }
+
+  .auth-left-pane {
+    padding: 14px 16px 16px !important;
+    gap: 10px !important;
+  }
+
+  /* 10. PANDUAN & HARGA — Tighter Mobile Section Rhythm */
+  .ki-subpage .vp-section,
+  .ki-subpage .ed-section {
+    padding: 26px 0 !important;
+  }
+
+  .sec-photo-strip img {
+    max-height: 175px;
+    object-fit: cover;
+  }
+}
